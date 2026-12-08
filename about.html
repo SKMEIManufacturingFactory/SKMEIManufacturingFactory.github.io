@@ -111,18 +111,34 @@
         /* ========================= 响应式 ========================= */
         @media(max-width:768px) {
             .top-bar { flex-wrap: wrap; padding: 6px 16px; min-height: 56px; align-items: center; gap: 6px; }
-            .hamburger { display: flex; order: 0; flex-shrink: 0; padding: 4px 6px; margin-right: 8px; }
+            .hamburger { display: none; /* 修改：隐藏汉堡菜单 */ }
             .top-left { flex: 1; order: 1; height: auto; padding: 0; justify-content: flex-start; font-size: 12px; gap: 4px; white-space: nowrap; letter-spacing: 0; }
             .top-left .icon { font-size: 16px; }
             .top-right { flex: 1; order: 2; height: auto; padding: 0; justify-content: flex-end; font-size: 12px; gap: 4px; white-space: nowrap; letter-spacing: 0; }
             .top-right .icon { font-size: 16px; }
             .top-center { flex: 1 1 100%; order: 3; margin: 4px 0 6px 0; gap: 2px; }
             .logo-img { height: 70px; width: auto; max-width: 100px; }
-            .nav-links { display: flex; flex-direction: column; gap: 6px; width: 100%; max-height: 0; overflow: hidden; opacity: 0; padding-top: 0; transition: max-height 0.35s ease, opacity 0.3s ease, padding 0.3s; order: 4; flex-basis: 100%; border-top: 1px solid rgba(0,0,0,0.05); margin-top: 6px; }
-            .nav-links.open { max-height: 400px; opacity: 1; padding-top: 12px; }
-            .nav-links a { font-size: 16px; text-align: center; padding: 8px 0; border-bottom: 1px solid rgba(0,0,0,0.03); }
+            /* 修改：将导航栏改为水平平铺显示 */
+            .nav-links { 
+                display: flex; 
+                flex-direction: row; 
+                justify-content: center; 
+                gap: 20px; 
+                width: 100%; 
+                max-height: none; 
+                overflow: visible; 
+                opacity: 1; 
+                padding-top: 8px; 
+                transition: none; 
+                order: 4; 
+                flex-basis: 100%; 
+                border-top: 1px solid rgba(0,0,0,0.05); 
+                margin-top: 6px; 
+            }
+            .nav-links.open { max-height: none; opacity: 1; padding-top: 8px; }
+            .nav-links a { font-size: 16px; text-align: center; padding: 4px 0; border-bottom: none; /* 修改：移除底边框 */ }
             .nav-links a:last-child { border-bottom: none; }
-            .nav-links a::after { display: none; }
+            .nav-links a::after { display: block; /* 修改：恢复下划线动画 */ }
             .breadcrumb { font-size: 12px; padding: 0 16px; }
             .about-intro { grid-template-columns: 1fr; margin: 25px 15px; padding: 25px 20px; }
             .photo-column { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
@@ -140,6 +156,7 @@
             .top-left, .top-right { font-size: 11px; }
             .logo-img { height: 60px; max-width: 80px; }
             .contact-image img { max-width: 95%; }
+            .nav-links { gap: 12px; } /* 适配极小屏幕，防止导航挤压换行 */
         }
     </style>
 </head>
