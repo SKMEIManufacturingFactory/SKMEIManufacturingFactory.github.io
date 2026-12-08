@@ -1002,6 +1002,49 @@
         });
 
         // ========================= 图片路径覆盖 =========================
+        
+        // ★★★ 新增补全：男士石英表系列（解决你截图中显示彩色块的问题）★★★
+        // 男士石英钢带
+        if (productData['men-quartz-ss']) {
+            const basePath = 'images_webp/products/men-quartz-ss/';
+            productData['men-quartz-ss'] = productData['men-quartz-ss'].map((item, index) => {
+                const num = String(index + 1).padStart(2, '0');
+                return { model: item.model, images: [`${basePath}${num}-1.webp`, `${basePath}${num}-2.webp`, `${basePath}${num}-3.webp`, `${basePath}${num}-4.webp`] };
+            });
+        }
+        // 男士石英皮带
+        if (productData['men-quartz-leather']) {
+            const basePath = 'images_webp/products/men-quartz-leather/';
+            productData['men-quartz-leather'] = productData['men-quartz-leather'].map((item, index) => {
+                const num = String(index + 1).padStart(2, '0');
+                return { model: item.model, images: [`${basePath}${num}-1.webp`, `${basePath}${num}-2.webp`, `${basePath}${num}-3.webp`, `${basePath}${num}-4.webp`] };
+            });
+        }
+        // 男士石英硅胶带
+        if (productData['men-quartz-silicone']) {
+            const basePath = 'images_webp/products/men-quartz-silicone/';
+            productData['men-quartz-silicone'] = productData['men-quartz-silicone'].map((item, index) => {
+                const num = String(index + 1).padStart(2, '0');
+                return { model: item.model, images: [`${basePath}${num}-1.webp`, `${basePath}${num}-2.webp`, `${basePath}${num}-3.webp`, `${basePath}${num}-4.webp`] };
+            });
+        }
+        // 男士石英尼龙带
+        if (productData['men-quartz-nylon']) {
+            const basePath = 'images_webp/products/men-quartz-nylon/';
+            productData['men-quartz-nylon'] = productData['men-quartz-nylon'].map((item, index) => {
+                const num = String(index + 1).padStart(2, '0');
+                return { model: item.model, images: [`${basePath}${num}-1.webp`, `${basePath}${num}-2.webp`, `${basePath}${num}-3.webp`, `${basePath}${num}-4.webp`] };
+            });
+        }
+        // 男士石英PU带
+        if (productData['men-quartz-pu']) {
+            const basePath = 'images_webp/products/men-quartz-pu/';
+            productData['men-quartz-pu'] = productData['men-quartz-pu'].map((item, index) => {
+                const num = String(index + 1).padStart(2, '0');
+                return { model: item.model, images: [`${basePath}${num}-1.webp`, `${basePath}${num}-2.webp`, `${basePath}${num}-3.webp`, `${basePath}${num}-4.webp`] };
+            });
+        }
+
         // 电子表钢带
         if (productData['digital-ss']) {
             const basePath = 'images_webp/products/digital-ss/';
