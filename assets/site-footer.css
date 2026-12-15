@@ -1,0 +1,81 @@
+/* =========================================================
+   SKMEI 统一页脚样式
+   用于 index / products / about / contact / privacy / 404
+   ========================================================= */
+
+.site-footer {
+    background: #1a2a3a;
+    color: #c8d2dc;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-top: 60px;
+}
+.site-footer a { color: #c8d2dc; text-decoration: none; transition: color .2s; }
+.site-footer a:hover { color: #f1c40f; }
+
+.sf-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 48px 24px 34px;
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
+    gap: 36px;
+}
+
+.sf-brand img { height: 52px; width: auto; max-width: 168px; object-fit: contain; margin-bottom: 14px; filter: brightness(0) invert(1); opacity: .92; }
+.sf-brand p { margin: 0 0 10px; color: #9fb0c0; font-size: 13.5px; }
+.sf-brand .sf-addr { color: #8296a8; font-size: 12.5px; line-height: 1.6; margin-bottom: 0; }
+
+.sf-col h3 {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #f1c40f;
+    margin: 0 0 14px;
+}
+.sf-col ul { list-style: none; margin: 0; padding: 0; }
+.sf-col li { margin-bottom: 9px; font-size: 13.5px; }
+.sf-contact li { word-break: break-word; }
+
+.sf-bottom {
+    border-top: 1px solid rgba(255, 255, 255, .1);
+    padding: 16px 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: 12.5px;
+    color: #8296a8;
+}
+.sf-bottom strong { color: #c8d2dc; font-weight: 600; }
+.sf-legal a { color: #8296a8; }
+.sf-legal a:hover { color: #f1c40f; }
+
+/* 产品页有吸底联系条，页脚底部留出空间避免被遮挡 */
+.site-footer.has-bar { padding-bottom: 56px; }
+
+@media (max-width: 1024px) {
+    .sf-inner { grid-template-columns: 1fr 1fr; gap: 30px; }
+}
+
+@media (max-width: 768px) {
+    .site-footer { margin-top: 44px; }
+    .sf-inner { padding: 36px 18px 26px; grid-template-columns: 1fr 1fr; gap: 26px 20px; }
+    .sf-brand { grid-column: 1 / -1; }
+    .sf-brand img { height: 44px; }
+    .sf-bottom { padding: 14px 18px; font-size: 12px; flex-direction: column; align-items: flex-start; gap: 8px; }
+}
+
+@media (max-width: 480px) {
+    /* 手机端保持双列，联系方式整行展开，避免页脚被拉成一长条 */
+    .sf-inner { grid-template-columns: 1fr 1fr; gap: 22px 16px; }
+    .sf-col h3 { font-size: 12px; letter-spacing: 1px; margin-bottom: 10px; }
+    .sf-col li { margin-bottom: 7px; font-size: 13px; }
+    .sf-col:last-child { grid-column: 1 / -1; }
+    .sf-contact li { font-size: 12.5px; }
+    .site-footer.has-bar { padding-bottom: 50px; }
+}

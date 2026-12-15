@@ -1,12 +1,15 @@
 <!DOCTYPE html>
-<html lang="zh-EN">
+<html lang="en">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-    <title>SKMEI - Products</title>
-    <meta name="description" content="Explore SKMEI's complete watch catalog: digital watches, quartz watches, mechanical watches, smart watches, and custom OEM/ODM services. Factory-direct quality since 2009." />
-    <meta name="keywords" content="SKMEI watches, OEM watch supplier, ODM watch manufacturer, digital watches, quartz watches, mechanical watches, watch catalog" />
+    <title>SKMEI Watch Catalog – Digital, Quartz, Mechanical | OEM</title>
+    <meta name="description" content="Browse SKMEI's complete watch catalog: digital, quartz, mechanical and dual-movement watches, plus custom OEM/ODM manufacturing. Factory-direct since 2009." />
     <link rel="canonical" href="https://www.skmeiglobal.com/products.html" />
 
     <meta property="og:title" content="SKMEI Watches – Complete Product Catalog | OEM & ODM Watch Factory" />
@@ -34,12 +37,23 @@
         }
     </script>
 
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.skmeiglobal.com/" },
+                { "@type": "ListItem", "position": 2, "name": "Products", "item": "https://www.skmeiglobal.com/products.html" }
+            ]
+        }
+    </script>
+
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-CG0RZ1T6ZR"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
-        gtag('config', 'G-F4YW5VR2JE');
+        gtag('config', 'G-CG0RZ1T6ZR');
     </script>
 
     <style>
@@ -83,7 +97,7 @@
             display: flex;
             justify-content: space-between;
             align-items: stretch;
-            padding: 16px 50px;
+            padding: 10px 50px;
             background: rgba(255, 255, 255, 0.92);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
@@ -94,13 +108,13 @@
             z-index: 100;
             flex-wrap: nowrap;
             gap: 10px;
-            min-height: 120px;
+            min-height: 76px;
             transition: box-shadow 0.3s;
         }
         .top-bar:hover { box-shadow: 0 6px 32px rgba(0, 0, 0, 0.06); }
         .top-left {
             flex: 1;
-            height: 110px;
+            height: auto;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -121,10 +135,11 @@
             gap: 4px;
         }
         .logo-img {
-            height: 150px;
+            height: 64px;
             width: auto;
-            max-width: 180px;
+            max-width: 200px;
             object-fit: contain;
+            object-position: center;
             display: block;
             transition: transform 0.3s ease;
             filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.04));
@@ -161,7 +176,7 @@
         .nav-links a.active::after { width: 100%; }
         .top-right {
             flex: 1;
-            height: 110px;
+            height: auto;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -230,7 +245,7 @@
             max-height: 80vh;
             overflow-y: auto;
             position: sticky;
-            top: 160px;
+            top: 140px;
         }
         .product-nav h3 {
             font-size: 22px;
@@ -427,6 +442,9 @@
             position: relative;
         }
         .product-item:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+        /* ★ 详情页卡片：整张卡可点击，只显示一张主图 */
+        a.product-item { display: block; text-decoration: none; color: inherit; cursor: pointer; }
+        a.product-item .product-name { padding: 12px 14px 14px; }
         .product-item .image-container {
             position: relative;
             width: 100%;
@@ -497,6 +515,29 @@
             border-top: 1px solid rgba(0,0,0,0.02);
             letter-spacing: 0.3px;
         }
+        /* ★ 卡片上的询价入口：把型号带进 contact.html */
+        .product-item .inquire-btn {
+            display: block;
+            margin: 0 12px 12px;
+            padding: 8px 10px;
+            text-align: center;
+            border-radius: 30px;
+            border: 1px solid rgba(212, 160, 23, 0.45);
+            background: rgba(212, 160, 23, 0.06);
+            color: #8a6d10;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.25s, color 0.25s, border-color 0.25s;
+        }
+        .product-item .inquire-btn:hover { background: #d4a017; color: #fff; border-color: #d4a017; }
+
+        /* ★ 图片弹窗底部：型号 + 询价按钮 */
+        .modal-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 4px 2px; }
+        .modal-model { font-size: 15px; font-weight: 700; color: #1a2a3a; letter-spacing: 0.3px; }
+        .modal-inquire { display: inline-flex; align-items: center; gap: 6px; padding: 9px 18px; border-radius: 40px; background: linear-gradient(135deg, #f1c40f, #d4a017); color: #1a2a3a !important; font-size: 14px; font-weight: 700; text-decoration: none; box-shadow: 0 6px 18px rgba(241,196,15,.3); transition: transform .25s; }
+        .modal-inquire:hover { transform: translateY(-1px); }
+
         .no-products { text-align: center; color: #7f8c8d; font-size: 18px; padding: 60px 0; }
 
         .modal-overlay {
@@ -577,6 +618,89 @@
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
         @keyframes scaleIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
+        /* ========================= CONTACT SECTION（与首页/About 完全一致） ========================= */
+        .contact-section { background: linear-gradient(145deg, #1a2a3a, #0f1a24); padding: 60px 20px 40px; border-top: 4px solid #d4a017; position: relative; z-index: 1; }
+        .contact-container { max-width: 1100px; margin: auto; display: grid; grid-template-columns: 1fr 1.6fr; gap: 50px; align-items: center; }
+        .contact-info h3 { font-size: 28px; font-weight: 700; margin-bottom: 28px; color: #f1c40f; letter-spacing: 1px; position: relative; display: inline-block; }
+        .contact-info h3::after { content: ''; position: absolute; bottom: -6px; left: 0; width: 60px; height: 3px; background: #f1c40f; border-radius: 2px; }
+        .contact-info p { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; padding: 6px 0; font-size: 17px; color: #e8e8e8; border-bottom: 1px solid rgba(255,255,255,.05); }
+        .contact-info .label { color: #f1c40f; font-weight: 700; min-width: 80px; letter-spacing: .5px; }
+        .contact-info .label+span { word-break: break-word; }
+        .contact-info a { color: inherit; text-decoration: none; }
+        .contact-info a:hover { color: #d4a017; text-decoration: underline; }
+        /* ★ 社交图标（Facebook）：只有图标，无文字 */
+        .social-row { margin-top: 18px; display: flex; gap: 12px; }
+        .contact-info a.social-icon { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: rgba(241,196,15,.12); border: 1px solid rgba(241,196,15,.35); color: #f1c40f; text-decoration: none; transition: background .3s ease, color .3s ease, transform .3s ease; }
+        .contact-info a.social-icon:hover { background: #f1c40f; color: #1a2a3a; transform: translateY(-2px); text-decoration: none; }
+        .contact-image { display: flex; justify-content: center; align-items: center; }
+        .contact-image img { width: 100%; max-width: 750px; height: auto; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,.35); border: 2px solid rgba(241,196,15,.20); display: block; transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; cursor: pointer; }
+        .contact-image img:hover { transform: scale(1.03); box-shadow: 0 16px 50px rgba(241,196,15,.25); border-color: #f1c40f; }
+
+        /* ========================= 底部吸底联系条（仅产品页） ========================= */
+        body { padding-bottom: 60px; }
+        .contact-bar {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 900;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            padding: 8px 24px;
+            background: rgba(15, 26, 36, 0.97);
+            -webkit-backdrop-filter: blur(8px);
+            backdrop-filter: blur(8px);
+            border-top: 2px solid #d4a017;
+            box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.18);
+        }
+        .contact-bar .bar-address {
+            flex: 1 1 auto;
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #c9d4de;
+            font-size: 13.5px;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+        .contact-bar .bar-address span:last-child { overflow: hidden; text-overflow: ellipsis; }
+        .contact-bar .bar-actions { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; }
+        .contact-bar .bar-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 14px;
+            border-radius: 40px;
+            border: 1px solid rgba(241, 196, 15, 0.35);
+            background: rgba(241, 196, 15, 0.10);
+            color: #e8e8e8;
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: background 0.25s, color 0.25s, border-color 0.25s;
+        }
+        .contact-bar .bar-link:hover { background: #f1c40f; color: #1a2a3a; border-color: #f1c40f; }
+        .contact-bar .bar-link svg { flex-shrink: 0; }
+        .contact-bar .bar-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid rgba(241, 196, 15, 0.35);
+            background: rgba(241, 196, 15, 0.10);
+            color: #f1c40f;
+            text-decoration: none;
+            transition: background 0.25s, color 0.25s, transform 0.25s;
+        }
+        .contact-bar .bar-icon:hover { background: #f1c40f; color: #1a2a3a; transform: translateY(-2px); }
+
+        /* ========================= FOOTER ========================= */
         .footer-bottom {
             text-align: center;
             padding: 24px;
@@ -596,7 +720,8 @@
             .custom-image-grid { grid-template-columns: repeat(2, 1fr); }
         }
         @media (max-width: 768px) {
-            .top-bar { flex-wrap: wrap; padding: 6px 16px; min-height: 56px; align-items: center; gap: 6px; }
+            /* 手机端取消吸顶：避免头部滚动时遮挡产品区 */
+            .top-bar { flex-wrap: wrap; padding: 4px 16px; min-height: 52px; align-items: center; gap: 6px; position: static; }
             
             /* 修改：隐藏汉堡菜单 */
             .hamburger { display: none; } 
@@ -606,7 +731,7 @@
             .top-right { flex: 1; order: 2; height: auto; padding: 0; justify-content: flex-end; font-size: 12px; gap: 4px; white-space: nowrap; letter-spacing: 0; }
             .top-right .icon { font-size: 16px; }
             .top-center { flex: 1 1 100%; order: 3; margin: 4px 0 6px 0; gap: 2px; }
-            .logo-img { height: 70px; width: auto; max-width: 100px; }
+            .logo-img { height: 38px; width: auto; max-width: 120px; }
             
             /* 修改：导航栏改为水平平铺居中显示 */
             .nav-links { 
@@ -626,7 +751,7 @@
                 margin-top: 6px; 
             }
             .nav-links.open { max-height: none; opacity: 1; padding-top: 8px; }
-            .nav-links a { font-size: 16px; text-align: center; padding: 4px 0; border-bottom: none; }
+            .nav-links a { font-size: 16px; text-align: center; padding: 10px 0; border-bottom: none; }
             .nav-links a:last-child { border-bottom: none; }
             .nav-links a::after { display: block; }
             
@@ -646,11 +771,19 @@
             .feature-list { grid-template-columns: repeat(2, 1fr) !important; }
             .wholesale-contact-card { font-size: 15px; padding: 14px 18px; }
             .custom-image-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .contact-container { grid-template-columns: 1fr; gap: 30px; }
+            /* 吸底联系条：手机端压缩到约 47px，隐藏地址，四个入口平均分布 */
+            body { padding-bottom: 56px; }
+            .contact-bar { padding: 6px 12px; gap: 8px; }
+            .contact-bar .bar-address { display: none; }
+            .contact-bar .bar-actions { width: 100%; justify-content: space-between; gap: 8px; }
+            .contact-bar .bar-link { flex: 1 1 0; justify-content: center; padding: 7px 10px; font-size: 12.5px; gap: 5px; }
+            .contact-bar .bar-icon { flex: 0 0 auto; width: 32px; height: 32px; }
         }
         @media (max-width: 480px) {
-            .top-left, .top-right { font-size: 11px; }
-            .top-left .icon, .top-right .icon { font-size: 14px; }
-            .logo-img { height: 60px; max-width: 80px; }
+            .top-left, .top-right { font-size: 10px; min-width: 0; }
+            .top-left .icon, .top-right .icon { font-size: 12px; }
+            .logo-img { height: 31px; width: auto; max-width: 96px; }
             .hamburger span { width: 20px; height: 2.5px; }
             
             .nav-links a { font-size: 15px; }
@@ -660,6 +793,7 @@
             .product-item .image-container { height: 120px; }
             .product-item .thumbnails .thumb { width: 32px; height: 32px; }
             .product-item .product-name { font-size: 13px; padding: 8px 10px; }
+            .product-item .inquire-btn { font-size: 11.5px; padding: 7px 6px; line-height: 1.25; margin: 0 8px 8px; }
             .product-item .arrow-btn { width: 22px; height: 22px; font-size: 11px; }
             .feature-list { grid-template-columns: 1fr !important; }
             .wholesale-contact-card { font-size: 14px; padding: 12px 16px; }
@@ -669,14 +803,131 @@
             .custom-image-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
         }
         @media (max-width: 360px) {
+            .logo-img { height: 27px; width: auto; max-width: 84px; }
             .product-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
             .product-item .image-container { height: 100px; }
             .product-item .product-name { font-size: 12px; padding: 6px 8px; }
+            .product-item .inquire-btn { font-size: 11.5px; padding: 7px 6px; line-height: 1.25; margin: 0 8px 8px; }
             .product-item .thumbnails .thumb { width: 28px; height: 28px; }
             .product-item .arrow-btn { width: 18px; height: 18px; font-size: 10px; }
             .custom-image-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
         }
+    
+        /* ===== 手机端分类侧边入口（新增：右边缘竖排按钮 + 滑出抽屉） ===== */
+        .cat-fab,
+        .cat-mask,
+        .cat-drawer { display: none; }
+
+        @media (max-width: 768px) {
+            .cat-fab {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                position: fixed;
+                right: 0;
+                top: 50%;
+                transform: translateY(-50%);
+                z-index: 9600;
+                width: 34px;
+                padding: 14px 0;
+                background: #d4a017;
+                color: #101820;
+                border: none;
+                border-radius: 11px 0 0 11px;
+                box-shadow: -3px 4px 16px rgba(16, 24, 32, 0.22);
+                font: 700 10.5px/1.1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+                letter-spacing: 1.4px;
+                writing-mode: vertical-rl;
+                cursor: pointer;
+            }
+            .cat-fab:active { background: #b8890f; }
+            .cat-fab-ic {
+                font-size: 13px;
+                letter-spacing: 0;
+                margin-bottom: 4px;
+                writing-mode: horizontal-tb;
+            }
+
+            .cat-mask {
+                display: block;
+                position: fixed;
+                inset: 0;
+                z-index: 9700;
+                background: rgba(16, 24, 32, 0.45);
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 0.26s ease;
+            }
+            .cat-mask.on { opacity: 1; pointer-events: auto; }
+
+            .cat-drawer {
+                display: flex;
+                flex-direction: column;
+                position: fixed;
+                top: 0;
+                right: 0;
+                bottom: 0;
+                z-index: 9800;
+                width: 82vw;
+                max-width: 330px;
+                background: #ffffff;
+                transform: translateX(102%);
+                transition: transform 0.28s ease;
+                box-shadow: -8px 0 30px rgba(16, 24, 32, 0.18);
+                overflow: hidden;
+            }
+            .cat-drawer.on { transform: translateX(0); }
+
+            .cat-drawer-head {
+                flex: 0 0 auto;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 14px 16px;
+                border-bottom: 1px solid #eef1f4;
+            }
+            .cat-drawer-head h3 {
+                margin: 0;
+                font-size: 15px;
+                color: #101820;
+            }
+            .cat-drawer-close {
+                border: none;
+                background: #f4f6f8;
+                color: #33424f;
+                width: 30px;
+                height: 30px;
+                border-radius: 50%;
+                font-size: 16px;
+                line-height: 1;
+                cursor: pointer;
+            }
+
+            #catDrawerBody {
+                flex: 1 1 auto;
+                overflow-y: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            #catDrawerBody .product-nav {
+                flex: none;
+                width: 100%;
+                max-height: none;
+                position: static;
+                top: auto;
+                border-radius: 0;
+                box-shadow: none;
+                padding: 12px 12px 34px;
+            }
+        }
+
+        body.cat-lock { overflow: hidden; }
     </style>
+    <link rel="stylesheet" href="assets/site-footer.css" />
+<script>
+    /* 有独立详情页的型号 → 页面文件名 */
+    window.DETAIL_SLUGS = {"SKMEI 9410":"skmei-9410","SKMEI 9388":"skmei-9388","SKMEI 9393":"skmei-9393","SKMEI 9401":"skmei-9401","SKMEI 9418":"skmei-9418","SKMEI 2682":"skmei-2682","SKMEI 2679":"skmei-2679","SKMEI 9380":"skmei-9380","SKMEI 9387":"skmei-9387","SKMEI 9382":"skmei-9382","SKMEI 2660":"skmei-2660","SKMEI 9391":"skmei-9391","SKMEI 2657":"skmei-2657","SKMEI 2655":"skmei-2655","SKMEI 9386":"skmei-9386","SKMEI 9376":"skmei-9376","SKMEI 2656":"skmei-2656","SKMEI 9344":"skmei-9344","SKMEI 9394":"skmei-9394","SKMEI 2399":"skmei-2399","SKMEI 9335":"skmei-9335","SKMEI 2291":"skmei-2291","SKMEI 9332":"skmei-9332","SKMEI 2361":"skmei-2361","SKMEI 9356":"skmei-9356","SKMEI 1904":"skmei-1904","SKMEI 1990":"skmei-1990","SKMEI 1787":"skmei-1787","SKMEI 9309":"skmei-9309","SKMEI 9278":"skmei-9278","SKMEI 9354":"skmei-9354","SKMEI 9360":"skmei-9360","SKMEI 9331":"skmei-9331","SKMEI 9333":"skmei-9333","SKMEI 9337":"skmei-9337","SKMEI 2201":"skmei-2201","SKMEI 2293":"skmei-2293","SKMEI 9338":"skmei-9338","SKMEI 9348":"skmei-9348","SKMEI 9352":"skmei-9352","SKMEI 9346":"skmei-9346","SKMEI 2434":"skmei-2434","SKMEI 2413":"skmei-2413","SKMEI 9319":"skmei-9319","SKMEI 9325":"skmei-9325","SKMEI 9321":"skmei-9321","SKMEI 9193":"skmei-9193","SKMEI 2572":"skmei-2572","SKMEI 9357":"skmei-9357","SKMEI 2333":"skmei-2333","SKMEI 1986":"skmei-1986","SKMEI 2490":"skmei-2490","SKMEI 9330":"skmei-9330","SKMEI 9305":"skmei-9305","SKMEI 2034":"skmei-2034","SKMEI 2339":"skmei-2339","SKMEI 9343":"skmei-9343","SKMEI 2575":"skmei-2575","SKMEI 9351":"skmei-9351","SKMEI 9340":"skmei-9340","SKMEI 9389":"skmei-9389","SKMEI 9390":"skmei-9390","SKMEI 2586":"skmei-2586","SKMEI 2512":"skmei-2512","SKMEI 2115":"skmei-2115","SKMEI 9336":"skmei-9336","SKMEI 9327":"skmei-9327","SKMEI 9322":"skmei-9322","SKMEI 9282":"skmei-9282","SKMEI 9298":"skmei-9298","SKMEI 9300":"skmei-9300","SKMEI 9236":"skmei-9236","SKMEI 9213":"skmei-9213","SKMEI 9345":"skmei-9345","SKMEI 9363":"skmei-9363","SKMEI 9362":"skmei-9362","SKMEI 2305":"skmei-2305","SKMEI 9286":"skmei-9286","SKMEI 2359":"skmei-2359","SKMEI 2363":"skmei-2363","SKMEI 2329":"skmei-2329","SKMEI 9364":"skmei-9364","SKMEI 9329":"skmei-9329","SKMEI 9349":"skmei-9349","SKMEI 9365":"skmei-9365","SKMEI 2050":"skmei-2050","SKMEI 9341":"skmei-9341","SKMEI 9342":"skmei-9342","SKMEI 2362":"skmei-2362","SKMEI 2643":"skmei-2643","SKMEI 2606":"skmei-2606","SKMEI 2432":"skmei-2432","SKMEI 9379":"skmei-9379","SKMEI 2468":"skmei-2468","SKMEI 2501":"skmei-2501","SKMEI 2470":"skmei-2470","SKMEI 2533":"skmei-2533","SKMEI 9377":"skmei-9377","SKMEI 1902":"skmei-1902","SKMEI 2733":"skmei-2733","SKMEI 9392":"skmei-9392","SKMEI 9328":"skmei-9328","SKMEI 9381":"skmei-9381","SKMEI 2367":"skmei-2367","SKMEI 9315":"skmei-9315","SKMEI 2433":"skmei-2433","SKMEI 2730":"skmei-2730","SKMEI 2622":"skmei-2622","SKMEI 2108":"skmei-2108","SKMEI 2472":"skmei-2472","SKMEI 2469":"skmei-2469","SKMEI 2531":"skmei-2531","SKMEI 2535":"skmei-2535","SKMEI 2651":"skmei-2651","SKMEI 2479":"skmei-2479","SKMEI 1812":"skmei-1812","SKMEI 1415":"skmei-1415","SKMEI 2610":"skmei-2610","SKMEI 1474":"skmei-1474","SKMEI 1448":"skmei-1448","SKMEI 1369":"skmei-1369","SKMEI 1381":"skmei-1381","SKMEI 1335":"skmei-1335","SKMEI 1328B":"skmei-1328b","SKMEI 2597":"skmei-2597","SKMEI 1901":"skmei-1901","SKMEI 2353":"skmei-2353","SKMEI 2385":"skmei-2385","SKMEI 2451":"skmei-2451","SKMEI 2408":"skmei-2408","SKMEI 2242":"skmei-2242","SKMEI 1647":"skmei-1647","SKMEI 2387":"skmei-2387","SKMEI 2504":"skmei-2504","SKMEI 2659":"skmei-2659","SKMEI 2569":"skmei-2569","SKMEI 2480":"skmei-2480","SKMEI 2623":"skmei-2623","SKMEI 2581":"skmei-2581","SKMEI 2589":"skmei-2589","SKMEI 2611":"skmei-2611","SKMEI 2299":"skmei-2299","SKMEI 2653":"skmei-2653","SKMEI 2690":"skmei-2690","SKMEI 2335":"skmei-2335","SKMEI 2493":"skmei-2493","SKMEI 2446":"skmei-2446","SKMEI 2448":"skmei-2448","SKMEI 2478":"skmei-2478","SKMEI 2425":"skmei-2425","SKMEI 2521":"skmei-2521","SKMEI 2473":"skmei-2473","SKMEI 2465":"skmei-2465","SKMEI 2520":"skmei-2520","SKMEI 2460":"skmei-2460","SKMEI 2475":"skmei-2475","SKMEI 2550":"skmei-2550","SKMEI 2419":"skmei-2419","SKMEI 2366":"skmei-2366","SKMEI 2514":"skmei-2514","SKMEI 2204":"skmei-2204","SKMEI 2131":"skmei-2131","SKMEI 2285":"skmei-2285","SKMEI 2133":"skmei-2133","SKMEI 2338":"skmei-2338","SKMEI 2239":"skmei-2239","SKMEI 2004":"skmei-2004","SKMEI 2127":"skmei-2127","SKMEI 2259":"skmei-2259","SKMEI 2271":"skmei-2271","SKMEI 2145":"skmei-2145","SKMEI 2595":"skmei-2595","SKMEI 2228":"skmei-2228","SKMEI 2241":"skmei-2241","SKMEI 1864":"skmei-1864","SKMEI 2697":"skmei-2697","SKMEI 1972":"skmei-1972","SKMEI 2787":"skmei-2787","SKMEI 2816":"skmei-2816","SKMEI 2669":"skmei-2669","SKMEI 2415":"skmei-2415","SKMEI 2421":"skmei-2421","SKMEI 2716":"skmei-2716","SKMEI 2391":"skmei-2391","SKMEI 2409":"skmei-2409","SKMEI 2592":"skmei-2592","SKMEI 2689":"skmei-2689","SKMEI 2618":"skmei-2618","SKMEI 2683":"skmei-2683","SKMEI 2540":"skmei-2540","SKMEI 2698":"skmei-2698","SKMEI 2437":"skmei-2437","SKMEI 2454":"skmei-2454","SKMEI 2537":"skmei-2537","SKMEI 2456":"skmei-2456","SKMEI 2400":"skmei-2400","SKMEI 2489":"skmei-2489","SKMEI 2488":"skmei-2488","SKMEI 2449":"skmei-2449","SKMEI 2481":"skmei-2481","SKMEI 2515":"skmei-2515","SKMEI 2325":"skmei-2325","SKMEI 2094":"skmei-2094","SKMEI 2485":"skmei-2485","SKMEI 2511":"skmei-2511","SKMEI 2513":"skmei-2513","SKMEI 2526":"skmei-2526","SKMEI 2558":"skmei-2558","SKMEI 2541":"skmei-2541","SKMEI 2617":"skmei-2617","SKMEI 2296":"skmei-2296","SKMEI 2264":"skmei-2264","SKMEI 2128":"skmei-2128","SKMEI 1957":"skmei-1957","SKMEI 1872":"skmei-1872","SKMEI 1412":"skmei-1412","SKMEI 1413":"skmei-1413","SKMEI 1471":"skmei-1471","SKMEI 1496":"skmei-1496","SKMEI 1560":"skmei-1560","SKMEI 1623":"skmei-1623","SKMEI 1628":"skmei-1628","SKMEI 1965":"skmei-1965","SKMEI 1416":"skmei-1416","SKMEI 1426":"skmei-1426","SKMEI 1967":"skmei-1967","SKMEI 2345":"skmei-2345","SKMEI 2392":"skmei-2392","SKMEI 2322":"skmei-2322","SKMEI 2343":"skmei-2343","SKMEI 2218":"skmei-2218","SKMEI 2422":"skmei-2422","SKMEI 1968":"skmei-1968","SKMEI 1848":"skmei-1848","SKMEI 1906":"skmei-1906","SKMEI 2453":"skmei-2453","SKMEI 2337":"skmei-2337","SKMEI 2070":"skmei-2070","SKMEI 2497":"skmei-2497","SKMEI 2699":"skmei-2699","SKMEI 1894":"skmei-1894","SKMEI 2713":"skmei-2713","SKMEI 2636":"skmei-2636","SKMEI 2708":"skmei-2708","SKMEI 2691":"skmei-2691","SKMEI 2710":"skmei-2710","SKMEI 2440":"skmei-2440","SKMEI 2441":"skmei-2441","SKMEI 2428":"skmei-2428","SKMEI 2455":"skmei-2455","SKMEI 2510":"skmei-2510","SKMEI 2517":"skmei-2517","SKMEI 2543":"skmei-2543","SKMEI 2564":"skmei-2564","SKMEI 2565":"skmei-2565","SKMEI 2613":"skmei-2613","SKMEI 2661":"skmei-2661","SKMEI 2688":"skmei-2688","SKMEI 2647":"skmei-2647","SKMEI 2207":"skmei-2207","SKMEI 2189":"skmei-2189","SKMEI 2347":"skmei-2347","SKMEI 2304":"skmei-2304","SKMEI 2286":"skmei-2286","SKMEI 2000":"skmei-2000","SKMEI 2056":"skmei-2056","SKMEI 2208":"skmei-2208","SKMEI 2230":"skmei-2230","SKMEI 1389":"skmei-1389","SKMEI 2229":"skmei-2229","SKMEI 1868":"skmei-1868","SKMEI 2621":"skmei-2621","SKMEI 2585":"skmei-2585","SKMEI 2703":"skmei-2703","SKMEI 2516":"skmei-2516","SKMEI 2505":"skmei-2505","SKMEI 2553":"skmei-2553","SKMEI 2417":"skmei-2417","SKMEI 2416":"skmei-2416","SKMEI 2556":"skmei-2556","SKMEI 2561":"skmei-2561","SKMEI 2445":"skmei-2445","SKMEI 2404":"skmei-2404","SKMEI 2459":"skmei-2459","SKMEI 2593":"skmei-2593","SKMEI 2571":"skmei-2571","SKMEI 2624":"skmei-2624","SKMEI 2310":"skmei-2310","SKMEI 1816":"skmei-1816","SKMEI 2632":"skmei-2632","SKMEI 2502":"skmei-2502","SKMEI 2518":"skmei-2518","SKMEI 2503":"skmei-2503","SKMEI 1652":"skmei-1652","SKMEI 1391":"skmei-1391","SKMEI 1584":"skmei-1584","SKMEI 2243":"skmei-2243","SKMEI 2605":"skmei-2605","SKMEI 2471":"skmei-2471","SKMEI 2486":"skmei-2486","SKMEI 2418":"skmei-2418","SKMEI 2487":"skmei-2487","SKMEI 2588":"skmei-2588","SKMEI 2601":"skmei-2601","SKMEI 2602":"skmei-2602","SKMEI 2603":"skmei-2603","SKMEI 2328":"skmei-2328","SKMEI 2411":"skmei-2411","SKMEI 2100":"skmei-2100","SKMEI 2202":"skmei-2202","SKMEI 2065":"skmei-2065","SKMEI 2226":"skmei-2226","SKMEI 1637":"skmei-1637","SKMEI 2213":"skmei-2213","SKMEI 1283":"skmei-1283","SKMEI 1818":"skmei-1818","SKMEI 1155b":"skmei-1155b","SKMEI 2500":"skmei-2500","SKMEI 2354":"skmei-2354","SKMEI 2383":"skmei-2383","SKMEI 2808":"skmei-2808","SKMEI 2634":"skmei-2634","SKMEI 2604":"skmei-2604","SKMEI 2752":"skmei-2752","SKMEI 2583":"skmei-2583","SKMEI 2438":"skmei-2438","SKMEI 2401":"skmei-2401","SKMEI 2477":"skmei-2477","SKMEI 2530":"skmei-2530","SKMEI 2641":"skmei-2641","SKMEI 2220":"skmei-2220","SKMEI 1655":"skmei-1655","SKMEI 2119":"skmei-2119","SKMEI 1897":"skmei-1897","SKMEI 2637":"skmei-2637","SKMEI 9405":"skmei-9405","SKMEI 2672":"skmei-2672","SKMEI 9408":"skmei-9408","SKMEI 9417":"skmei-9417","SKMEI 2628":"skmei-2628","SKMEI 9409":"skmei-9409","SKMEI 2566":"skmei-2566","SKMEI 2681":"skmei-2681","SKMEI 2670":"skmei-2670","SKMEI 2729":"skmei-2729","SKMEI 9367":"skmei-9367","SKMEI 2638":"skmei-2638","SKMEI 9416":"skmei-9416","SKMEI 2718":"skmei-2718","SKMEI 2547":"skmei-2547","SKMEI 2548":"skmei-2548","SKMEI 2582":"skmei-2582","SKMEI 2570":"skmei-2570","SKMEI 2578":"skmei-2578","SKMEI 2190":"skmei-2190","SKMEI 2292":"skmei-2292","SKMEI 2237":"skmei-2237","SKMEI 2315":"skmei-2315","SKMEI 2342":"skmei-2342","SKMEI 1805":"skmei-1805","SKMEI 1874":"skmei-1874","SKMEI 1979":"skmei-1979","SKMEI 1311":"skmei-1311","SKMEI 1390":"skmei-1390","SKMEI 1400":"skmei-1400","SKMEI 1528":"skmei-1528","SKMEI 1530":"skmei-1530","SKMEI 1410":"skmei-1410","SKMEI 2731":"skmei-2731","SKMEI 2732":"skmei-2732","SKMEI 2735":"skmei-2735","SKMEI 2568":"skmei-2568","SKMEI 2579":"skmei-2579","SKMEI 9384":"skmei-9384","SKMEI 2297":"skmei-2297","SKMEI 9279":"skmei-9279","SKMEI 9289":"skmei-9289","SKMEI 2484":"skmei-2484","SKMEI 2528":"skmei-2528","SKMEI 2196":"skmei-2196","SKMEI 2089":"skmei-2089","SKMEI 2323":"skmei-2323","SKMEI 1747":"skmei-1747","SKMEI 2057":"skmei-2057","SKMEI 2642":"skmei-2642","SKMEI 2635":"skmei-2635","SKMEI 2177":"skmei-2177","SKMEI 1651":"skmei-1651","SKMEI 9399":"skmei-9399","SKMEI 9404":"skmei-9404","SKMEI 9184":"skmei-9184","SKMEI 9194":"skmei-9194","SKMEI M029":"skmei-m029","SKMEI 9222":"skmei-9222","SKMEI 9271":"skmei-9271","SKMEI 9310":"skmei-9310","SKMEI M036":"skmei-m036","SKMEI M034":"skmei-m034","SKMEI M035":"skmei-m035","SKMEI 9378":"skmei-9378","SKMEI 2457":"skmei-2457","SKMEI 2430":"skmei-2430","SKMEI 2525":"skmei-2525","SKMEI 2646":"skmei-2646","SKMEI 2555":"skmei-2555","SKMEI 2573":"skmei-2573","SKMEI 1721":"skmei-1721","SKMEI 2151":"skmei-2151","SKMEI 2217":"skmei-2217","SKMEI 2153":"skmei-2153","SKMEI 2236":"skmei-2236","SKMEI 2326":"skmei-2326","SKMEI 2309":"skmei-2309","SKMEI 2280":"skmei-2280","SKMEI 2591":"skmei-2591","SKMEI 2658":"skmei-2658","SKMEI 2753":"skmei-2753","SKMEI 2270":"skmei-2270","SKMEI 2194":"skmei-2194","SKMEI 2300":"skmei-2300","SKMEI 2330":"skmei-2330","SKMEI 2052":"skmei-2052","SKMEI 2092":"skmei-2092","SKMEI 2064":"skmei-2064","SKMEI 2141":"skmei-2141","SKMEI 2139":"skmei-2139","SKMEI 1680":"skmei-1680","SKMEI 1763":"skmei-1763","SKMEI 1815":"skmei-1815","SKMEI 1861":"skmei-1861","SKMEI 1981":"skmei-1981","SKMEI 9398":"skmei-9398","SKMEI 9369/9370":"skmei-9369-9370","SKMEI 9268/9264":"skmei-9268-9264","SKMEI 9058":"skmei-9058","SKMEI 1358":"skmei-1358","SKMEI 1418":"skmei-1418","SKMEI 1427":"skmei-1427","SKMEI 1231":"skmei-1231","SKMEI 2077":"skmei-2077","SKMEI 2096":"skmei-2096","SKMEI 2147":"skmei-2147","SKMEI 2639":"skmei-2639","SKMEI 2620":"skmei-2620","SKMEI 1888":"skmei-1888","SKMEI 2507":"skmei-2507","SKMEI 2358":"skmei-2358","SKMEI 2712":"skmei-2712","SKMEI 2640":"skmei-2640","SKMEI 2715":"skmei-2715","SKMEI 1405":"skmei-1405","SKMEI 1682":"skmei-1682","SKMEI 1681":"skmei-1681","SKMEI 2198":"skmei-2198","SKMEI Q020":"skmei-q020","SKMEI Q2538/Q2539":"skmei-q2538-q2539","2255AB":"2255ab","2255SA":"2255sa","1109SB":"1109sb","1114PA":"1114pa","1117PA":"1117pa","1118PA":"1118pa","1137PA":"1137pa","1138SA":"1138sa","1141SB":"1141sb","1143PA":"1143pa","1145PA":"1145pa","1146SB":"1146sb","1121SA":"1121sa","1222SA":"1222sa","1248PA":"1248pa","1250SA":"1250sa","1251PA":"1251pa","1295SA":"1295sa","1299PA":"1299pa","1312SA":"1312sa","1313SA":"1313sa","1314SA":"1314sa","1323SA":"1323sa","1324SA":"1324sa","1325SA":"1325sa","1326SA":"1326sa","1339SA":"1339sa","1343SA":"1343sa","1345SA":"1345sa","1346SA":"1346sa","1351SA":"1351sa","1359PA":"1359pa","2115SA":"2115sa","2192":"2192","2227SA":"2227sa","2250SA":"2250sa","2256PA":"2256pa","2283PA":"2283pa","2284AA":"2284aa","2285BA":"2285ba","2288AA":"2288aa","2304AA":"2304aa","7021SA":"7021sa","9009SA":"9009sa","9010AA":"9010aa","9011SA":"9011sa","9012SB":"9012sb","9019AA":"9019aa","9020SA":"9020sa","9022AA":"9022aa","9024SA":"9024sa","9013SA":"9013sa","9033SA":"9033sa","9035SA":"9035sa","9051SA":"9051sa","9052SA":"9052sa","9809AA":"9809aa","9952SA":"9952sa","98050":"98050","DM770SWA":"dm770swa","DM771SWB":"dm771swb","DM778SWA":"dm778swa","DM8525WA":"dm8525wa","DM859PWA":"dm859pwa","DM852SWC":"dm852swc","BOXMA2":"boxma2","BOXPB1":"boxpb1","BOXMA4":"boxma4","BOXPD1":"boxpd1","BOXPF1":"boxpf1","BOXPG1":"boxpg1","BOXPA3":"boxpa3","EGWD":"egwd"};
+</script>
+    <link rel="stylesheet" href="/assets/brand.css?v=9" />
 </head>
 <body>
 
@@ -689,11 +940,12 @@
             <span class="highlight">WhatsApp</span>: +86 18784776243
         </div>
         <div class="top-center">
-            <img loading="lazy" src="images_webp/LOGO.webp" alt="SKMEI Logo" class="logo-img" />
+            <img src="images_webp/LOGO-trim.webp" alt="SKMEI Logo" class="logo-img" width="188" height="64" fetchpriority="high" decoding="async" />
             <nav class="nav-links" id="navLinks">
-                <a href="index.html">Home</a>
+                <a href="/">Home</a>
                 <a href="products.html" class="active">Products</a>
                 <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
             </nav>
         </div>
         <div class="top-right">
@@ -711,6 +963,18 @@
     </nav>
 
     <div class="products-wrapper">
+
+        <!-- 手机端分类侧边入口（新增，占位容器：分类树在打开时移入，不复制第二份） -->
+        <button type="button" class="cat-fab" id="catFab" aria-label="Open product categories" aria-expanded="false" aria-controls="catDrawer"><span class="cat-fab-ic">&#128203;</span>CATEGORIES</button>
+        <div class="cat-mask" id="catMask"></div>
+        <aside class="cat-drawer" id="catDrawer" aria-label="Product categories">
+            <div class="cat-drawer-head">
+                <h3>Product Categories</h3>
+                <button type="button" class="cat-drawer-close" id="catDrawerClose" aria-label="Close categories">&times;</button>
+            </div>
+            <div id="catDrawerBody"></div>
+        </aside>
+
         <nav class="product-nav" id="productNav">
             <h3>📋 Product Categories</h3>
             <ul>
@@ -789,9 +1053,9 @@
             <div class="service-info" id="serviceInfo">
                 <h2 id="serviceTitle"></h2>
                 <p id="serviceDesc"></p>
-                <div class="custom-notice" id="customNotice"><strong>💡 Customization Note:</strong> Box and Watches can be customized according to your needs. Please contact us for more details.</div>
+                <div class="custom-notice" id="customNotice"><strong>Customization note:</strong> Both the watch and the box can be customised. Tell us the model, colour and quantity in the quote form at the bottom of this page and we will come back with a costed proposal.</div>
                 <div class="service-features" id="customFeatures" style="display:none;">
-                    <div class="feature-title">✨ Customization Services</div>
+                    <div class="feature-title">What we can customise</div>
                     <ul class="feature-list">
                         <li>Small-batch customization</li><li>Stable supply chain</li><li>High-quality watches</li>
                         <li>Free design</li><li>Custom logo support</li><li>Movement replacement</li>
@@ -810,22 +1074,110 @@
                 <div class="service-features" id="wholesaleFeatures" style="display:none;">
                     <div class="feature-title">📦 Wholesale Highlights</div>
                     <ul class="feature-list wholesale-grid">
-                        <li>Small batch wholesale</li><li>Flying to various countries</li><li>International express air freight</li>
-                        <li>High cost performance</li><li>Stable supply chain</li><li>High Quality</li>
+                        <li>From 20 pcs, models mixed</li><li>Worldwide air &amp; sea freight</li><li>Express air freight</li>
+                        <li>Competitive pricing</li><li>Stable supply chain</li><li>Consistent quality</li>
                     </ul>
-                    <div class="wholesale-contact-card">For pricing, please contact us via <strong>WhatsApp</strong> or <strong>WeChat</strong></div>
+                    <div class="wholesale-contact-card">For pricing, message <a href="https://wa.me/8618784776243" target="_blank" rel="noopener"><strong>WhatsApp +86 187 8477 6243</strong></a> or WeChat <strong>SKMEI_Briar</strong></div>
                 </div>
             </div>
             <div class="contact-tip">
                 <span class="icon">📢</span>
-                <span>The product images on this page are for reference only. For a complete catalog, please contact us via <strong>WhatsApp</strong> or <strong>WeChat</strong>.</span>
+                <span>Product images are for reference only. The full specification of each model is listed on its product page.</span>
             </div>
-            <div class="product-grid-title" id="categoryTitle">All Types</div>
+            <h1 class="product-grid-title" id="categoryTitle">All Types</h1>
             <div class="product-grid" id="productGrid"></div>
         </div>
     </div>
 
-    <div class="footer-bottom">&copy; 2026 <a href="/">SKMEI Brand</a> — All rights reserved.</div>
+    <!-- ========================= CONTACT（与首页/About 一致：地址、WhatsApp、微信、邮箱、名片、Facebook） ========================= -->
+    <section class="contact-section" id="contact">
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>📍 Contact &amp; Address</h3>
+                <p><span class="label">Address</span> <span>Block C6 Wanyang Zhongchuang Industrial Park, 41 Dawang Road, Zhaoqing High-tech Zone, Guangdong, China</span></p>
+                <p><span class="label">WhatsApp</span> <span><a href="https://wa.me/8618784776243" target="_blank" rel="noopener">+86 18784776243</a></span></p>
+                <p><span class="label">Wechat</span> <span><a href="javascript:void(0)" onclick="copyWeChat(this)" data-copy="SKMEI_Briar" title="点击复制微信号">SKMEI_Briar</a></span></p>
+                <p><span class="label">Email</span> <span><a href="mailto:sales08@skmei.com">sales08@skmei.com</a></span></p>
+                <p><span class="label">Hours</span> <span>Mon-Fri 08:20 – 17:20 (China Time)</span></p>
+                <div class="social-row">
+                    <a href="https://www.facebook.com/profile.php?id=61578859774396" target="_blank" rel="noopener" class="social-icon" aria-label="SKMEI on Facebook" title="SKMEI on Facebook">
+                        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.9h2.54V9.85c0-2.52 1.49-3.91 3.77-3.91 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.9h-2.34V22c4.78-.76 8.44-4.92 8.44-9.94z"/></svg>
+                    </a>
+                    <a href="https://www.instagram.com/skmeiwatchriar/" target="_blank" rel="noopener" class="social-icon" aria-label="SKMEI on Instagram" title="SKMEI on Instagram">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+                    </a>
+                </div>
+            </div>
+            <div class="contact-image"><img loading="lazy" src="images_webp/contact-card-new.webp" alt="SKMEI business card" title="SKMEI contact information" onclick="openModal(this.src)" /></div>
+        </div>
+    </section>
+
+    <!-- ========================= 统一页脚 ========================= -->
+    <footer class="site-footer has-bar">
+        <div class="sf-inner">
+            <div class="sf-brand">
+                <img src="images_webp/LOGO-trim.webp" alt="SKMEI Watch Manufacturer" width="188" height="64" loading="lazy" decoding="async" />
+                <p>Watch manufacturer in China — 13,000 sqm factory, 300+ staff, ISO9001 / BSCI / CE certified. OEM/ODM and wholesale since 2009.</p>
+                <p class="sf-addr">Block C6 Wanyang Zhongchuang Industrial Park, 41 Dawang Road, Zhaoqing High-tech Zone, Guangdong, China</p>
+            </div>
+            <div class="sf-col">
+                <h3>Products</h3>
+                <ul>
+                    <li><a href="products.html">All Watches</a></li>
+                    <li><a href="products.html">Digital Watches</a></li>
+                    <li><a href="products.html">Quartz Watches</a></li>
+                    <li><a href="products.html">Dual Movement</a></li>
+                    <li><a href="products.html">Multi-Function</a></li>
+                </ul>
+            </div>
+            <div class="sf-col">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="about.html">About SKMEI</a></li>
+                    <li><a href="products.html?service=custom">Custom OEM/ODM</a></li>
+                    <li><a href="products.html?service=wholesale">Wholesale</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="sf-col">
+                <h3>Get in Touch</h3>
+                <ul class="sf-contact">
+                    <li><a href="mailto:sales08@skmei.com">sales08@skmei.com</a></li>
+                    <li><a href="https://wa.me/8618784776243" target="_blank" rel="noopener">WhatsApp +86 18784776243</a></li>
+                    <li>WeChat: SKMEI_Briar</li>
+                    <li><a href="https://www.facebook.com/profile.php?id=61578859774396" target="_blank" rel="noopener">Facebook</a></li>
+                    <li><a href="https://www.instagram.com/skmeiwatchriar/" target="_blank" rel="noopener">Instagram</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="sf-bottom">
+            <span>&copy; 2026 <strong>SKMEI Watch Manufacturing Co., Ltd.</strong> All rights reserved.</span>
+            <span class="sf-legal"><a href="privacy.html">Privacy Policy</a> &middot; <a href="sitemap.xml">Sitemap</a></span>
+        </div>
+    </footer>
+
+    <!-- ========================= 底部吸底联系条（仅产品页，任何位置都能联系） ========================= -->
+    <div class="contact-bar" role="region" aria-label="Quick contact">
+        <div class="bar-address"><span aria-hidden="true">📍</span><span>Block C6 Wanyang Zhongchuang Industrial Park, 41 Dawang Road, Zhaoqing High-tech Zone, Guangdong, China</span></div>
+        <div class="bar-actions">
+            <a class="bar-link" href="https://wa.me/8618784776243" target="_blank" rel="noopener" aria-label="Chat on WhatsApp +86 18784776243">
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.5-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.4.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/><path fill="currentColor" d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.2-1.3c1.4.8 3 1.2 4.8 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3C4 15 3.6 13.5 3.6 12 3.6 7.4 7.4 3.6 12 3.6S20.4 7.4 20.4 12 16.6 20.2 12 20.2z"/></svg>
+                <span>WhatsApp</span>
+            </a>
+            <a class="bar-link bar-wechat" href="javascript:void(0)" onclick="copyWeChat(this)" data-copy="SKMEI_Briar" aria-label="Copy WeChat ID SKMEI_Briar" title="点击复制微信号">
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.2 3C5.1 3 2 5.7 2 9c0 1.9 1 3.6 2.7 4.7l-.7 2.1 2.4-1.2c.6.2 1.3.3 2 .3h.5c-.2-.5-.3-1-.3-1.6 0-2.9 2.8-5.2 6.2-5.2h.5C14.7 5.2 12.2 3 9.2 3zM6.8 7.9c-.5 0-.9-.4-.9-.9s.4-.9.9-.9.9.4.9.9-.4.9-.9.9zm4.8 0c-.5 0-.9-.4-.9-.9s.4-.9.9-.9.9.4.9.9-.4.9-.9.9z"/><path fill="currentColor" d="M22 13.4c0-2.6-2.5-4.7-5.5-4.7s-5.5 2.1-5.5 4.7 2.5 4.7 5.5 4.7c.6 0 1.2-.1 1.8-.3l2 1-.6-1.7c1.4-.9 2.3-2.2 2.3-3.7zm-7.8-.9c-.4 0-.7-.3-.7-.7s.3-.7.7-.7.7.3.7.7-.3.7-.7.7zm4.1 0c-.4 0-.7-.3-.7-.7s.3-.7.7-.7.7.3.7.7-.3.7-.7.7z"/></svg>
+                <span data-copy-label>WeChat</span>
+            </a>
+            <a class="bar-link" href="mailto:sales08@skmei.com" aria-label="Email sales08@skmei.com">
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2 5.5A2.5 2.5 0 0 1 4.5 3h15A2.5 2.5 0 0 1 22 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18.5v-13zm2.2-.3 7.8 5.6 7.8-5.6H4.2zM20 7.4l-7.4 5.3a1 1 0 0 1-1.2 0L4 7.4v11.1c0 .3.2.5.5.5h15c.3 0 .5-.2.5-.5V7.4z"/></svg>
+                <span>Email</span>
+            </a>
+            <a class="bar-icon" href="https://www.facebook.com/profile.php?id=61578859774396" target="_blank" rel="noopener" aria-label="SKMEI on Facebook" title="SKMEI on Facebook">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.9h2.54V9.85c0-2.52 1.49-3.91 3.77-3.91 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.9h-2.34V22c4.78-.76 8.44-4.92 8.44-9.94z"/></svg>
+            </a>
+        </div>
+    </div>
 
     <div class="modal-overlay" id="imageModal" onclick="closeModal(event)">
         <div class="modal-content" onclick="event.stopPropagation();">
@@ -833,10 +1185,41 @@
             <img loading="lazy" id="modalImage" src="" alt="Product Image" />
             <button class="modal-arrow modal-arrow-right" onclick="changeModalImage(1)">❯</button>
             <button class="close-btn" onclick="closeModal()">✕</button>
+            <div class="modal-foot">
+                <span class="modal-model" id="modalModelName"></span>
+                <a class="modal-inquire" id="modalInquire" href="contact.html">Inquire about this model →</a>
+            </div>
         </div>
     </div>
 
     <script>
+        // ========================= 点击复制微信号 =========================
+        function copyWeChat(el) {
+            var text = el.getAttribute('data-copy');
+            var target = el.querySelector('[data-copy-label]') || el;
+            function done() {
+                var old = target.textContent;
+                target.textContent = 'Copied';
+                setTimeout(function() { target.textContent = old; }, 1500);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(done).catch(function() { fallbackCopy(); });
+            } else {
+                fallbackCopy();
+            }
+            function fallbackCopy() {
+                var tmp = document.createElement('textarea');
+                tmp.value = text;
+                tmp.style.position = 'fixed';
+                tmp.style.opacity = '0';
+                document.body.appendChild(tmp);
+                tmp.select();
+                try { document.execCommand('copy'); } catch (e) {}
+                document.body.removeChild(tmp);
+                done();
+            }
+        }
+
         // ========================= 汉堡菜单 =========================
         document.addEventListener('DOMContentLoaded', function() {
             const hamburger = document.getElementById('hamburger');
@@ -1277,6 +1660,42 @@
         let currentLoadStep = 60;
         let currentLoadLimit = 60;
 
+        // ★★★ 预加载：距列表底部还有约 900px 时自动加载下一批，无需点击 ★★★
+        let preloadObserver = null;
+        let isPreloading = false;
+
+        function attachPreloader(el, categoryKey) {
+            if (preloadObserver) { preloadObserver.disconnect(); preloadObserver = null; }
+            if (!('IntersectionObserver' in window)) {
+                // 旧浏览器退路：滚动监听
+                const onScroll = function() {
+                    if (isPreloading) return;
+                    if (el.getBoundingClientRect().top < window.innerHeight + 900) {
+                        isPreloading = true;
+                        window.removeEventListener('scroll', onScroll);
+                        renderProducts(categoryKey, false, true);
+                        isPreloading = false;
+                    }
+                };
+                window.addEventListener('scroll', onScroll, { passive: true });
+                return;
+            }
+            preloadObserver = new IntersectionObserver(function(entries) {
+                if (isPreloading) return;
+                for (let i = 0; i < entries.length; i++) {
+                    if (entries[i].isIntersecting) {
+                        isPreloading = true;
+                        preloadObserver.disconnect();
+                        preloadObserver = null;
+                        renderProducts(categoryKey, false, true);
+                        isPreloading = false;
+                        break;
+                    }
+                }
+            }, { rootMargin: '900px 0px', threshold: 0 });
+            preloadObserver.observe(el);
+        }
+
         // ★★★ 新增：用于取消旧图片加载的 AbortController ★★★
         let currentAbortController = null;
 
@@ -1321,6 +1740,7 @@
         // ========================= 模态框 =========================
         var modalImages = [];
         var modalCurrentIndex = 0;
+        var modalModel = '';
 
         function openModal(imgSrc, productItem) {
             if (!imgSrc) return;
@@ -1336,6 +1756,17 @@
                 modalImages = [imgSrc];
                 modalCurrentIndex = 0;
             }
+            // ★ 弹窗里带上型号，并给出直达询价页的按钮
+            modalModel = productItem ? (productItem.dataset.model || '') : '';
+            var mn = document.getElementById('modalModelName');
+            var ml = document.getElementById('modalInquire');
+            if (mn) mn.textContent = modalModel;
+            if (ml) {
+                ml.href = 'contact.html' + (modalModel ? '?model=' + encodeURIComponent(modalModel) : '');
+                ml.style.display = modalModel ? '' : 'none';
+                ml.onclick = function () { try { sessionStorage.setItem('skmei_model', modalModel); } catch (e) {} };
+            }
+
             document.getElementById('modalImage').src = imgSrc;
             document.getElementById('imageModal').classList.add('active');
             document.body.style.overflow = 'hidden';
@@ -1389,6 +1820,49 @@
                     el.style.display = '';
                 });
             }
+        }
+
+        // ========================= v11 数据层：图片路径与上架日写在 assets/products.json =========================
+        // 每条记录：model 型号 / cat 子分类 / images 图片数组 / added 上架日 YYYY-MM-DD（可带 slug 详情页文件名）。
+        // 列表所有视图（All、大类、子类）都按 added 倒序排，新品自然排在最上面；
+        // 老产品 added 为空，按原有顺序排在后面。同一天按 products.json 里的先后顺序。
+        function sortByAdded(list) {
+            return list
+                .map(function (item, i) { return { item: item, i: i }; })
+                .sort(function (a, b) {
+                    var da = a.item.added || '';
+                    var db = b.item.added || '';
+                    if (da === db) { return a.i - b.i; }
+                    if (!da) { return 1; }
+                    if (!db) { return -1; }
+                    return da < db ? 1 : -1;
+                })
+                .map(function (x) { return x.item; });
+        }
+
+        function applyProductRecords(records) {
+            if (!records || !records.length) { return; }
+            records.forEach(function (r) {
+                var arr = customNameMap[r.cat];
+                if (!arr) { return; }
+                if (arr.indexOf(r.model) < 0) { arr.push(r.model); }
+                if (r.slug && window.DETAIL_SLUGS) { window.DETAIL_SLUGS[r.model] = r.slug; }
+            });
+            Object.keys(customNameMap).forEach(function (cat) {
+                var rows = records.filter(function (r) { return r.cat === cat; });
+                if (!rows.length || !productData[cat]) { return; }
+                var arr = productData[cat];
+                arr.length = 0;
+                rows.forEach(function (r) {
+                    var images = (r.images && r.images.length) ? r.images.slice() : [];
+                    arr.push({ model: r.model, images: images, added: r.added || '' });
+                });
+            });
+            // allProducts 是解析时算好的快照（const 数组只能就地改内容）
+            allProducts.length = 0;
+            Object.keys(productData).forEach(function (k) {
+                productData[k].forEach(function (p) { allProducts.push(p); });
+            });
         }
 
         // ========================= 核心渲染（支持分批加载 + 取消旧请求） =========================
@@ -1496,56 +1970,57 @@
 
             categoryTitle.textContent = title;
 
+            // ★★★ v11：按上架日倒序（新品在最上面，老产品保持原顺序） ★★★
+            products = sortByAdded(products);
+
             if (products.length === 0) {
                 grid.innerHTML = '<div class="no-products">No products found in this category.</div>';
                 return;
             }
 
             // ★★★ 如果是切换分类（不是加载更多），重置加载计数 ★★★
+            let loadStart = 0;
             if (!isLoadMore) {
                 currentLoadLimit = currentLoadStep;
             } else {
+                loadStart = currentLoadLimit;            // 只追加新增的一段，避免重复渲染
                 currentLoadLimit += currentLoadStep;
             }
 
-            let displayProducts = products.slice(0, currentLoadLimit);
+            let displayProducts = products.slice(loadStart, currentLoadLimit);
             let hasMore = products.length > currentLoadLimit;
 
             let html = '';
             displayProducts.forEach((p, index) => {
-                const mainImg = p.images[0];
-                const thumbs = p.images.slice(1);
-                const thumbsHtml = thumbs.length > 0 ? `
-                    <div class="thumbnails">
-                        ${thumbs.map((src, idx) => `
-                            <div class="thumb ${idx === 0 ? 'active' : ''}" data-src="${src}">
-                                <img loading="lazy" src="${src}" alt="color ${idx+1}" 
-                                     onerror="this.parentElement.style.display='none'" />
-                            </div>
-                        `).join('')}
-                    </div>
-                ` : '';
-
+                const mainImg = (p.images && p.images.length) ? p.images[0] : '';
                 // ★★★ 首屏前12张图片优先加载 ★★★
                 const fetchPriority = index < 12 ? 'high' : 'low';
+                // 源数据里没有图片文件的型号：不配占位图，卡片只留型号文字
+                const imgHtml = mainImg
+                    ? `<img
+                                        loading="lazy"
+                                        src="${mainImg}"
+                                        alt="${p.model} watch"
+                                        fetchpriority="${fetchPriority}"
+                                        decoding="async"
+                                    />`
+                    : '';
+                const slug = (window.DETAIL_SLUGS || {})[p.model];
+                const href = slug
+                    ? '/products/' + slug + '.html'
+                    : 'contact.html?model=' + encodeURIComponent(p.model);
 
                 html += `
-                    <div class="product-item" data-images='${JSON.stringify(p.images)}' data-current-index="0">
-                        <div class="image-container">
-                            <button class="arrow-btn left-arrow" onclick="changeProductImage(this, -1)">❮</button>
-                            <div class="main-image">
-                                <img 
-                                    loading="lazy" 
-                                    src="${mainImg}" 
-                                    alt="${p.model}"
-                                    fetchpriority="${fetchPriority}"
-                                    decoding="async"
-                                />
+                    <div class="pcard">
+                        <a class="product-item" href="${href}" data-model="${p.model}">
+                            <div class="image-container">
+                                <div class="main-image">
+                                    ${imgHtml}
+                                </div>
                             </div>
-                            <button class="arrow-btn right-arrow" onclick="changeProductImage(this, 1)">❯</button>
-                        </div>
-                        ${thumbsHtml}
-                        <div class="product-name">${p.model}</div>
+                            <div class="product-name">${p.model}</div>
+                        </a>
+                        <button type="button" class="pcard-add js-add-inquiry" data-model="${p.model}">+ Inquiry</button>
                     </div>
                 `;
             });
@@ -1556,23 +2031,23 @@
                 grid.insertAdjacentHTML('beforeend', html);
             }
 
-            // 动态更新 "Load More" 按钮
-            let oldBtnWrapper = document.getElementById('loadMoreBtnWrapper');
-            if (oldBtnWrapper) oldBtnWrapper.remove();
+            // ★★★ 滚动预加载：不再需要点击按钮，滚到接近底部即自动加载下一批 ★★★
+            let oldSentinel = document.getElementById('loadMoreSentinel');
+            if (oldSentinel) oldSentinel.remove();
 
             if (hasMore) {
-                let btnWrapper = document.createElement('div');
-                btnWrapper.id = 'loadMoreBtnWrapper';
-                btnWrapper.style.cssText = 'text-align: center; margin: 30px 0 10px 0;';
-                btnWrapper.innerHTML = `<button class="btn" id="loadMoreBtn" style="cursor:pointer;">Load More Products (${displayProducts.length} / ${products.length})</button>`;
-                grid.parentElement.appendChild(btnWrapper);
-
-                document.getElementById('loadMoreBtn').addEventListener('click', function(e) {
-                    e.stopPropagation();
-                    this.textContent = 'Loading...';
-                    this.disabled = true;
-                    renderProducts(categoryKey, false, true);
-                });
+                const sentinel = document.createElement('div');
+                sentinel.id = 'loadMoreSentinel';
+                sentinel.style.cssText = 'height:1px;';
+                sentinel.innerHTML = '<div style="text-align:center;padding:26px 0;color:#8a97a5;font-size:15px;">Loading more products… (' + displayProducts.length + ' / ' + products.length + ')</div>';
+                grid.parentElement.appendChild(sentinel);
+                attachPreloader(sentinel, categoryKey);
+            } else if (isLoadMore) {
+                const done = document.createElement('div');
+                done.id = 'loadMoreSentinel';
+                done.style.cssText = 'text-align:center;padding:26px 0;color:#9aa6b2;font-size:14px;';
+                done.textContent = 'All products loaded (' + products.length + ')';
+                grid.parentElement.appendChild(done);
             }
 
             if (shouldScroll) {
@@ -1583,42 +2058,10 @@
                 }
             }
 
-            // 绑定鼠标悬停/点击事件
+            // 记住点击的型号，供没有详情页的型号在 contact.html 里回填
             document.querySelectorAll('.product-item').forEach(item => {
-                const mainImg = item.querySelector('.main-image img');
-                const thumbs = item.querySelectorAll('.thumb');
-                const defaultImg = mainImg.src;
-
-                thumbs.forEach(thumb => {
-                    thumb.addEventListener('mouseenter', function() {
-                        const src = this.dataset.src;
-                        mainImg.src = src;
-                        thumbs.forEach(t => t.classList.remove('active'));
-                        this.classList.add('active');
-                        const images = JSON.parse(item.dataset.images);
-                        const index = images.indexOf(src);
-                        if (index !== -1) item.dataset.currentIndex = index;
-                    });
-                    thumb.addEventListener('click', function(e) {
-                        e.stopPropagation();
-                        const src = this.dataset.src;
-                        openModal(src, this.closest('.product-item'));
-                    });
-                });
-
-                const mainImageContainer = item.querySelector('.main-image');
-                mainImageContainer.addEventListener('click', function(e) {
-                    e.stopPropagation();
-                    const currentSrc = mainImg.src;
-                    if (currentSrc === defaultImg) {
-                        openModal(currentSrc, this.closest('.product-item'));
-                    }
-                });
-
-                item.addEventListener('mouseleave', function() {
-                    mainImg.src = defaultImg;
-                    thumbs.forEach(t => t.classList.remove('active'));
-                    item.dataset.currentIndex = 0;
+                item.addEventListener('click', function () {
+                    try { sessionStorage.setItem('skmei_model', item.dataset.model || ''); } catch (e) {}
                 });
             });
         }
@@ -1691,7 +2134,78 @@
             renderProducts('all', false);
         }
 
-        document.addEventListener('DOMContentLoaded', init);
+        // ★★★ v11：先取 assets/products.json（每条带图片路径与上架日），读完再初始化；
+        //          取不到（例如 file:// 打开）就沿用原来按 customNameMap 推导出来的列表 ★★★
+        document.addEventListener('DOMContentLoaded', function () {
+            var loading = (window.fetch && /^https?:/.test(location.protocol))
+                ? fetch('assets/products.json', { cache: 'no-cache' })
+                    .then(function (r) { return r.ok ? r.json() : null; })
+                    .then(function (d) { if (d && d.products) { applyProductRecords(d.products); } })
+                    .catch(function () {})
+                : Promise.resolve();
+            loading.then(init);
+        });
     </script>
+    <script>
+        /* ===== 手机端分类侧边抽屉（新增）=====
+           仅 ≤768px 生效：点右边缘按钮把现有 #productNav 移入抽屉，
+           选完分类先解锁滚动再让原 filterProducts 的平滑滚动生效。
+           桌面端自动把分类栏放回原位，原有代码一行未改。 */
+        (function () {
+            var nav = document.getElementById('productNav');
+            var body = document.getElementById('catDrawerBody');
+            var drawer = document.getElementById('catDrawer');
+            var mask = document.getElementById('catMask');
+            var fab = document.getElementById('catFab');
+            var closeBtn = document.getElementById('catDrawerClose');
+            if (!nav || !body || !drawer || !fab) { return; }
+
+            var homeParent = nav.parentNode;
+            var homeNext = nav.nextSibling;
+            var mq = window.matchMedia('(max-width: 768px)');
+
+            function moveIn() {
+                if (nav.parentNode !== body) { body.appendChild(nav); }
+            }
+            function moveHome() {
+                if (nav.parentNode !== homeParent) { homeParent.insertBefore(nav, homeNext); }
+            }
+            function open() {
+                moveIn();
+                drawer.classList.add('on');
+                mask.classList.add('on');
+                document.body.classList.add('cat-lock');
+                fab.setAttribute('aria-expanded', 'true');
+            }
+            function close() {
+                drawer.classList.remove('on');
+                mask.classList.remove('on');
+                document.body.classList.remove('cat-lock');
+                fab.setAttribute('aria-expanded', 'false');
+            }
+
+            fab.addEventListener('click', function () {
+                if (drawer.classList.contains('on')) { close(); } else { open(); }
+            });
+            mask.addEventListener('click', close);
+            if (closeBtn) { closeBtn.addEventListener('click', close); }
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' || e.keyCode === 27) { close(); }
+            });
+
+            // 捕获阶段：先关抽屉解锁滚动，再由行内 onclick 执行筛选与滚动
+            drawer.addEventListener('click', function (e) {
+                var item = e.target.closest ? e.target.closest('.nav-item') : null;
+                if (item) { close(); }
+            }, true);
+
+            function onModeChange() {
+                if (!mq.matches) { close(); moveHome(); }
+            }
+            if (mq.addEventListener) { mq.addEventListener('change', onModeChange); }
+            else if (mq.addListener) { mq.addListener(onModeChange); }
+        })();
+    </script>
+<script src="/assets/inquiry.js?v=7"></script>
 </body>
 </html>
