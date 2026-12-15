@@ -13,11 +13,49 @@
     var KEY = 'skmei_inquiry_v1';
     var MAX = 40;
 
+    /* 颜色/数量规整：同一型号在清单里只占一行，颜色用 ", " 连接，数量相加 */
+    function normColour(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
+
+    function mergeColours(a, b) {
+        var out = [], seen = {};
+        [a, b].forEach(function (v) {
+            normColour(v).split(/\s*,\s*/).forEach(function (c) {
+                if (!c) { return; }
+                var k = c.toLowerCase();
+                if (seen[k]) { return; }
+                seen[k] = 1;
+                out.push(c);
+            });
+        });
+        return out.join(', ');
+    }
+
+    function normalize(list) {
+        var out = [];
+        list.forEach(function (item) {
+            if (!item || !item.model) { return; }
+            var model = String(item.model).trim();
+            if (!model) { return; }
+            var hit = null;
+            for (var i = 0; i < out.length; i++) {
+                if (out[i].model.toLowerCase() === model.toLowerCase()) { hit = out[i]; break; }
+            }
+            var qty = Number(item.qty) || 0;
+            if (hit) {
+                hit.colour = mergeColours(hit.colour, item.colour);
+                hit.qty = (Number(hit.qty) || 0) + qty;
+            } else {
+                out.push({ model: model, colour: normColour(item.colour), qty: qty });
+            }
+        });
+        return out;
+    }
+
     function read() {
         try {
             var raw = localStorage.getItem(KEY);
             var list = raw ? JSON.parse(raw) : [];
-            return Array.isArray(list) ? list : [];
+            return Array.isArray(list) ? normalize(list) : [];
         } catch (e) { return []; }
     }
 
@@ -29,19 +67,25 @@
 
     function keyOf(item) { return (item.model + '|' + (item.colour || '')).toLowerCase(); }
 
+    /* 同一型号只占一行：再次加入同型号（补颜色 / 换颜色 / 没带颜色）都并入已有那一行，
+       颜色合并到同一格，数量相加 —— 不再出现两行同型号 */
     function add(model, colour, qty) {
         if (!model) return false;
+        var name = String(model).trim();
+        if (!name) return false;
         var list = read();
-        var k = keyOf({ model: model, colour: colour });
+        colour = normColour(colour);
         for (var i = 0; i < list.length; i++) {
-            if (keyOf(list[i]) === k) {
+            if (String(list[i].model).toLowerCase() === name.toLowerCase()) {
+                var before = list[i].colour || '';
                 list[i].qty = (Number(list[i].qty) || 0) + (Number(qty) || 0);
+                list[i].colour = mergeColours(before, colour);
                 write(list);
-                return 'updated';
+                return list[i].colour !== before ? 'colours' : 'updated';
             }
         }
         if (list.length >= MAX) { toast('List is full (max ' + MAX + ' models).'); return false; }
-        list.push({ model: model, colour: colour || '', qty: Number(qty) || 0 });
+        list.push({ model: name, colour: colour, qty: Number(qty) || 0 });
         write(list);
         return 'added';
     }
@@ -119,6 +163,7 @@
 
         var res = add(model, colour, 0);
         if (res === 'updated') toast(model + ' — quantity increased');
+        else if (res === 'colours') toast(model + ' — colour updated');
         else if (res === 'added') toast(model + (colour ? ' · ' + colour : '') + ' added');
     });
 

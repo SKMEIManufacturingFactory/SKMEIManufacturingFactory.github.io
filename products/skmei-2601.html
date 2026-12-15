@@ -445,7 +445,9 @@
 
             function apply(colour) {
                 ctas.forEach(function (a) {
-                    var url = a.getAttribute('href').split('&colour=')[0];
+                    var href = a.getAttribute('href');
+                    if (!href) { return; }
+                    var url = href.split('&colour=')[0];
                     if (colour) { url += '&colour=' + encodeURIComponent(colour); }
                     a.href = url;
                 });
@@ -466,6 +468,6 @@
         })();
     </script>
 
-<script src="/assets/inquiry.js?v=7"></script>
+<script src="/assets/inquiry.js?v=8"></script>
 </body>
 </html>
