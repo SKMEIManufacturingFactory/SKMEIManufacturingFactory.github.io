@@ -1664,6 +1664,75 @@
         let preloadObserver = null;
         let isPreloading = false;
 
+        // ★★★ v14：记录列表状态（当前分类 / 已加载数量 / 滚动位置），从详情页返回时恢复，避免回到顶部第一款 ★★★
+        const LIST_STATE_KEY = 'skmei_list_state';
+        function isBackForwardNav() {
+            try {
+                const nav = performance.getEntriesByType('navigation')[0];
+                if (nav && nav.type) return nav.type === 'back_forward';
+                return !!(performance.navigation && performance.navigation.type === 2);
+            } catch (e) { return false; }
+        }
+        // 非 bfcache 的“返回”：关掉浏览器原生滚动恢复，改由本页在列表渲染完成后恢复，避免列表还没画出来就被钳回顶部
+        if (isBackForwardNav() && 'scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
+        function saveListState() {
+            try {
+                sessionStorage.setItem(LIST_STATE_KEY, JSON.stringify({
+                    category: currentCategory,
+                    limit: currentLoadLimit,
+                    scrollY: window.pageYOffset || document.documentElement.scrollTop || 0
+                }));
+            } catch (e) {}
+        }
+        function readListState() {
+            if (!isBackForwardNav()) return null;
+            try {
+                const s = JSON.parse(sessionStorage.getItem(LIST_STATE_KEY) || 'null');
+                return (s && s.category) ? s : null;
+            } catch (e) { return null; }
+        }
+        function restoreListState(s) {
+            try {
+                const cat = s.category || 'all';
+                const lim = Math.max(60, Math.min(parseInt(s.limit, 10) || 60, 6000));
+                currentCategory = cat;
+                document.querySelectorAll('.nav-item').forEach(function (el) {
+                    el.classList.toggle('active', el.getAttribute('data-category') === cat);
+                });
+                const activeItem = document.querySelector('.nav-item[data-category="' + cat + '"]');
+                if (activeItem) {
+                    const children = activeItem.closest('.nav-children');
+                    if (children) { children.classList.add('open'); }
+                }
+                currentLoadStep = lim;
+                currentLoadLimit = lim;
+                renderProducts(cat, false);
+                currentLoadStep = 60;
+                const y = parseInt(s.scrollY, 10) || 0;
+                const apply = function () { window.scrollTo(0, y); };
+                apply();
+                requestAnimationFrame(apply);
+                setTimeout(apply, 80);
+                setTimeout(apply, 320);
+            } catch (e) {
+                currentCategory = 'all';
+                currentLoadStep = 60;
+                currentLoadLimit = 60;
+                const allItem = document.querySelector('.nav-item[data-category="all"]');
+                if (allItem) allItem.classList.add('active');
+                renderProducts('all', false);
+            }
+        }
+        (function () {
+            let queued = false;
+            window.addEventListener('scroll', function () {
+                if (queued) return;
+                queued = true;
+                requestAnimationFrame(function () { queued = false; saveListState(); });
+            }, { passive: true });
+            window.addEventListener('pagehide', saveListState);
+        })();
+
         function attachPreloader(el, categoryKey) {
             if (preloadObserver) { preloadObserver.disconnect(); preloadObserver = null; }
             if (!('IntersectionObserver' in window)) {
@@ -2127,6 +2196,13 @@
                 if (customImageGallery) customImageGallery.classList.add('show');
             } else {
                 serviceInfo.classList.remove('show');
+            }
+
+            // ★★★ v14：从详情页/其他页“返回”时，恢复上一次的分类、已加载数量与滚动位置 ★★★
+            const restoredListState = readListState();
+            if (restoredListState) {
+                restoreListState(restoredListState);
+                return;
             }
 
             const allItem = document.querySelector('.nav-item[data-category="all"]');
