@@ -921,7 +921,18 @@
         }
 
         body.cat-lock { overflow: hidden; }
-    </style>
+            /* ===== 分类落地页内链区块（v16 新增，只增不改） ===== */
+        .collection-links { max-width: 1180px; margin: 28px auto 0; padding: 28px 32px; background: #fff; border: 1px solid #e6e9ee; border-radius: 22px; }
+        .collection-links h2 { font-size: 22px; line-height: 1.35; color: #16202e; margin: 0 0 6px; }
+        .collection-links > p { color: #5b6676; font-size: 14.5px; margin: 0 0 18px; }
+        .cl-lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px 22px; }
+        .cl-group h3 { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: #b8891a; margin: 0 0 8px; font-weight: 700; }
+        .cl-group ul { list-style: none; margin: 0; padding: 0; }
+        .cl-group li { margin: 0 0 6px; }
+        .cl-group a { color: #1e2a3a; text-decoration: none; font-size: 15px; }
+        .cl-group a:hover { color: #b8891a; text-decoration: underline; }
+        @media(max-width: 768px) { .collection-links { margin: 22px 14px 0; padding: 22px 18px; } }
+</style>
     <link rel="stylesheet" href="assets/site-footer.css" />
 <script>
     /* 有独立详情页的型号 → 页面文件名 */
@@ -1090,6 +1101,72 @@
     </div>
 
     <!-- ========================= CONTACT（与首页/About 一致：地址、WhatsApp、微信、邮箱、名片、Facebook） ========================= -->
+    <!-- ========================= 分类落地页入口（v16 新增，只增不删） ========================= -->
+    <section class="collection-links" id="collections" aria-labelledby="collectionsTitle">
+        <h2 id="collectionsTitle">Browse by collection</h2>
+        <p>Each collection has its own page with the complete model list, specification links and order terms.</p>
+        <div class="cl-lists">
+            <div class="cl-group">
+                <h3>Men&#39;s Quartz Watches</h3>
+                <ul>
+                    <li><a href="/collections/mens-quartz-stainless-steel-band-watches.html">Men's Quartz · Stainless Steel Band</a></li>
+                    <li><a href="/collections/mens-quartz-leather-strap-watches.html">Men's Quartz · Leather Strap</a></li>
+                    <li><a href="/collections/mens-quartz-silicone-strap-watches.html">Men's Quartz · Silicone Strap</a></li>
+                    <li><a href="/collections/mens-quartz-nylon-strap-watches.html">Men's Quartz · Nylon Strap</a></li>
+                    <li><a href="/collections/mens-quartz-pu-strap-watches.html">Men's Quartz · PU Strap</a></li>
+                </ul>
+            </div>
+            <div class="cl-group">
+                <h3>Women&#39;s Quartz Watches</h3>
+                <ul>
+                    <li><a href="/collections/womens-quartz-stainless-steel-band-watches.html">Women's Quartz · Stainless Steel Band</a></li>
+                    <li><a href="/collections/womens-quartz-leather-strap-watches.html">Women's Quartz · Leather Strap</a></li>
+                    <li><a href="/collections/womens-quartz-silicone-strap-watches.html">Women's Quartz · Silicone Strap</a></li>
+                    <li><a href="/collections/womens-quartz-pu-strap-watches.html">Women's Quartz · PU Strap</a></li>
+                </ul>
+            </div>
+            <div class="cl-group">
+                <h3>Digital Watches</h3>
+                <ul>
+                    <li><a href="/collections/digital-stainless-steel-band-watches.html">Digital · Stainless Steel Band</a></li>
+                    <li><a href="/collections/digital-leather-strap-watches.html">Digital · Leather Strap</a></li>
+                    <li><a href="/collections/digital-silicone-strap-watches.html">Digital · Silicone Strap</a></li>
+                    <li><a href="/collections/digital-pu-strap-watches.html">Digital · PU Strap</a></li>
+                </ul>
+            </div>
+            <div class="cl-group">
+                <h3>Dual-Movement Watches</h3>
+                <ul>
+                    <li><a href="/collections/dual-movement-stainless-steel-band-watches.html">Dual-Movement · Stainless Steel Band</a></li>
+                    <li><a href="/collections/dual-movement-leather-strap-watches.html">Dual-Movement · Leather Strap</a></li>
+                    <li><a href="/collections/dual-movement-silicone-strap-watches.html">Dual-Movement · Silicone Strap</a></li>
+                    <li><a href="/collections/dual-movement-pu-strap-watches.html">Dual-Movement · PU Strap</a></li>
+                </ul>
+            </div>
+            <div class="cl-group">
+                <h3>Multi-Function Watches</h3>
+                <ul>
+                    <li><a href="/collections/multi-function-barometer-watches.html">Multi-Function · Barometer</a></li>
+                    <li><a href="/collections/multi-function-compass-watches.html">Multi-Function · Compass</a></li>
+                    <li><a href="/collections/multi-function-pedometer-watches.html">Multi-Function · Pedometer</a></li>
+                    <li><a href="/collections/multi-function-solar-watches.html">Multi-Function · Solar</a></li>
+                    <li><a href="/collections/multi-function-thermometer-watches.html">Multi-Function · Thermometer</a></li>
+                </ul>
+            </div>
+            <div class="cl-group">
+                <h3>Other Ranges</h3>
+                <ul>
+                    <li><a href="/steel-watches.html">Stainless Steel Watches</a></li>
+                    <li><a href="/collections/mechanical-watches.html">Mechanical Watches</a></li>
+                    <li><a href="/collections/couple-watches.html">Couple Watches</a></li>
+                    <li><a href="/collections/kids-watches.html">Kids' Watches</a></li>
+                    <li><a href="/collections/prayer-watches.html">Prayer Watches</a></li>
+                    <li><a href="/collections/watch-packaging-boxes.html">Watch Packaging Boxes</a></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
     <section class="contact-section" id="contact">
         <div class="contact-container">
             <div class="contact-info">
