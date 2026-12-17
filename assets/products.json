@@ -35,10 +35,10 @@
    "model": "SKMEI 9410",
    "cat": "men-quartz-ss",
    "images": [
-    "images_webp/products/men-quartz-ss/01-1.webp",
-    "images_webp/products/men-quartz-ss/01-2.webp",
-    "images_webp/products/men-quartz-ss/01-3.webp",
-    "images_webp/products/men-quartz-ss/01-4.webp"
+    "images_webp/products/men-quartz-ss/54-1.webp",
+    "images_webp/products/men-quartz-ss/54-2.webp",
+    "images_webp/products/men-quartz-ss/54-3.webp",
+    "images_webp/products/men-quartz-ss/54-4.webp"
    ],
    "added": ""
   },
@@ -1984,12 +1984,12 @@
   },
   {
    "model": "SKMEI 9417",
-   "cat": "women-quartz-ss",
+   "cat": "men-quartz-ss",
    "images": [
-    "images_webp/products/women-quartz-ss/06-1.webp",
-    "images_webp/products/women-quartz-ss/06-2.webp",
-    "images_webp/products/women-quartz-ss/06-3.webp",
-    "images_webp/products/women-quartz-ss/06-4.webp"
+    "images_webp/products/men-quartz-ss/55-1.webp",
+    "images_webp/products/men-quartz-ss/55-2.webp",
+    "images_webp/products/men-quartz-ss/55-3.webp",
+    "images_webp/products/men-quartz-ss/55-4.webp"
    ],
    "added": ""
   },
@@ -6442,6 +6442,69 @@
     "Brown / Silver",
     "Black / Silver",
     "Black / Black"
+   ]
+  },
+  {
+   "model": "SKMEI 2757",
+   "cat": "women-quartz-ss",
+   "images": [
+    "images_webp/products/women-quartz-ss/06-1.webp",
+    "images_webp/products/women-quartz-ss/06-2.webp",
+    "images_webp/products/women-quartz-ss/06-3.webp",
+    "images_webp/products/women-quartz-ss/06-4.webp"
+   ],
+   "added": "2026-12-17",
+   "slug": "skmei-2757",
+   "type": "Quartz watch",
+   "title": "SKMEI 2757 Quartz Watch &ndash; Zinc alloy Case, 3 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Quartz"
+    ],
+    [
+     "Case material",
+     "Zinc alloy"
+    ],
+    [
+     "Case size",
+     "27 mm wide × 7.1 mm thick"
+    ],
+    [
+     "Total length",
+     "203 mm"
+    ],
+    [
+     "Watch window",
+     "Glass"
+    ],
+    [
+     "Strap",
+     "Stainless steel, 15.1 mm wide"
+    ],
+    [
+     "Weight",
+     "55.7 g"
+    ],
+    [
+     "Water resistance",
+     "3 ATM"
+    ],
+    [
+     "Functions",
+     "Time"
+    ]
+   ],
+   "colours": [
+    "Gold / Gold",
+    "Gold / Black",
+    "Silver / Pink",
+    "Silver / Green",
+    "Silver / Silver",
+    "Silver / Light Blue",
+    "Silver / Gunmetal",
+    "Black / Silver",
+    "Black / Gunmetal"
    ]
   }
  ]
