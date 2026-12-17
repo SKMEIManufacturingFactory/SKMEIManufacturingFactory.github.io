@@ -5604,6 +5604,845 @@
     "images_webp/products/stainless/67-1.webp"
    ],
    "added": ""
+  },
+  {
+   "model": "SKMEI 2761",
+   "cat": "men-quartz-ss",
+   "images": [
+    "images_webp/products/men-quartz-ss/53-1.webp",
+    "images_webp/products/men-quartz-ss/53-2.webp",
+    "images_webp/products/men-quartz-ss/53-3.webp",
+    "images_webp/products/men-quartz-ss/53-4.webp"
+   ],
+   "added": "2026-12-17",
+   "slug": "skmei-2761",
+   "type": "Quartz watch",
+   "title": "SKMEI 2761 Quartz Watch &ndash; Zinc alloy Case, 3 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Quartz"
+    ],
+    [
+     "Case material",
+     "Zinc alloy"
+    ],
+    [
+     "Case size",
+     "39.8 mm wide × 10 mm thick"
+    ],
+    [
+     "Total length",
+     "210 mm"
+    ],
+    [
+     "Watch window",
+     "Glass"
+    ],
+    [
+     "Strap",
+     "Stainless steel, 26.6 mm wide"
+    ],
+    [
+     "Weight",
+     "114.6 g"
+    ],
+    [
+     "Water resistance",
+     "3 ATM"
+    ],
+    [
+     "Functions",
+     "Time"
+    ]
+   ],
+   "colours": [
+    "Gold / Gold",
+    "Gold / Silver",
+    "Gold / Black",
+    "Silver / Silver",
+    "Silver / Black",
+    "Black / Silver",
+    "Black / Black"
+   ]
+  },
+  {
+   "model": "SKMEI 9438",
+   "cat": "men-quartz-leather",
+   "images": [
+    "images_webp/products/men-quartz-leather/29-1.webp",
+    "images_webp/products/men-quartz-leather/29-2.webp",
+    "images_webp/products/men-quartz-leather/29-3.webp",
+    "images_webp/products/men-quartz-leather/29-4.webp"
+   ],
+   "added": "2026-12-17",
+   "slug": "skmei-9438",
+   "type": "Quartz watch",
+   "title": "SKMEI 9438 Quartz Watch &ndash; Zinc alloy Case, 3 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Quartz"
+    ],
+    [
+     "Case material",
+     "Zinc alloy"
+    ],
+    [
+     "Case size",
+     "42 mm wide × 12.7 mm thick"
+    ],
+    [
+     "Total length",
+     "255 mm"
+    ],
+    [
+     "Watch window",
+     "Glass"
+    ],
+    [
+     "Strap",
+     "Leather, 22 mm wide"
+    ],
+    [
+     "Weight",
+     "55.5 g"
+    ],
+    [
+     "Water resistance",
+     "3 ATM"
+    ],
+    [
+     "Functions",
+     "Time, date, week, lunar phase"
+    ]
+   ],
+   "colours": [
+    "Rose Gold - Brown",
+    "Rose Gold - Black",
+    "Silver / Silver - Brown",
+    "Silver / Silver - Black",
+    "Silver / Black - Black"
+   ]
+  },
+  {
+   "model": "SKMEI 2746",
+   "cat": "men-quartz-silicone",
+   "images": [
+    "images_webp/products/men-quartz-silicone/29-1.webp",
+    "images_webp/products/men-quartz-silicone/29-2.webp",
+    "images_webp/products/men-quartz-silicone/29-3.webp",
+    "images_webp/products/men-quartz-silicone/29-4.webp"
+   ],
+   "added": "2026-12-17",
+   "slug": "skmei-2746",
+   "type": "Quartz watch",
+   "title": "SKMEI 2746 Quartz Watch &ndash; ABS Case, 5 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Quartz"
+    ],
+    [
+     "Case material",
+     "ABS"
+    ],
+    [
+     "Case size",
+     "44.3 mm wide × 12 mm thick"
+    ],
+    [
+     "Total length",
+     "260 mm"
+    ],
+    [
+     "Watch window",
+     "Resin"
+    ],
+    [
+     "Strap",
+     "TPU, 29 mm wide"
+    ],
+    [
+     "Weight",
+     "44.6 g"
+    ],
+    [
+     "Water resistance",
+     "5 ATM"
+    ],
+    [
+     "Functions",
+     "Time, date, stopwatch"
+    ]
+   ],
+   "colours": [
+    "Blue - Transparent",
+    "Orange - Transparent",
+    "Yellow - Transparent",
+    "Dark Blue",
+    "Dark Green",
+    "Black / White",
+    "Black / Black",
+    "Grey"
+   ]
+  },
+  {
+   "model": "SKMEI 9402",
+   "cat": "men-quartz-leather",
+   "images": [
+    "images_webp/products/men-quartz-leather/28-1.webp",
+    "images_webp/products/men-quartz-leather/28-2.webp",
+    "images_webp/products/men-quartz-leather/28-3.webp",
+    "images_webp/products/men-quartz-leather/28-4.webp"
+   ],
+   "added": "2026-12-17",
+   "slug": "skmei-9402",
+   "type": "Quartz watch",
+   "title": "SKMEI 9402 Quartz Watch &ndash; Zinc alloy Case, 3 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Quartz"
+    ],
+    [
+     "Case material",
+     "Zinc alloy"
+    ],
+    [
+     "Case size",
+     "39.7 mm wide × 12.2 mm thick"
+    ],
+    [
+     "Total length",
+     "255 mm"
+    ],
+    [
+     "Watch window",
+     "Glass"
+    ],
+    [
+     "Strap",
+     "Leather, 22 mm wide"
+    ],
+    [
+     "Weight",
+     "51.6 g"
+    ],
+    [
+     "Water resistance",
+     "3 ATM"
+    ],
+    [
+     "Functions",
+     "Time, date"
+    ]
+   ],
+   "colours": [
+    "Brown - Roman",
+    "Black - Roman",
+    "Brown - Arabic",
+    "Black - Arabic"
+   ]
+  },
+  {
+   "model": "SKMEI 9424",
+   "cat": "men-quartz-silicone",
+   "images": [
+    "images_webp/products/men-quartz-silicone/30-1.webp",
+    "images_webp/products/men-quartz-silicone/30-2.webp",
+    "images_webp/products/men-quartz-silicone/30-3.webp",
+    "images_webp/products/men-quartz-silicone/30-4.webp"
+   ],
+   "added": "2026-12-17",
+   "slug": "skmei-9424",
+   "type": "Quartz watch",
+   "title": "SKMEI 9424 Quartz Watch &ndash; Zinc alloy Case, 3 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Quartz"
+    ],
+    [
+     "Case material",
+     "Zinc alloy"
+    ],
+    [
+     "Case size",
+     "41.9 mm wide × 13.3 mm thick"
+    ],
+    [
+     "Total length",
+     "245 mm"
+    ],
+    [
+     "Watch window",
+     "Glass"
+    ],
+    [
+     "Strap",
+     "Silicone, 19.7 mm wide"
+    ],
+    [
+     "Weight",
+     "67.8 g"
+    ],
+    [
+     "Water resistance",
+     "3 ATM"
+    ],
+    [
+     "Functions",
+     "Time, date, stopwatch"
+    ]
+   ],
+   "colours": [
+    "Pink / White",
+    "Blue / White",
+    "White",
+    "Grey",
+    "Royal Blue",
+    "Black / White",
+    "Black / Green",
+    "Black"
+   ]
+  },
+  {
+   "model": "SKMEI 9427",
+   "cat": "men-quartz-ss",
+   "images": [
+    "images_webp/products/men-quartz-ss/51-1.webp",
+    "images_webp/products/men-quartz-ss/51-2.webp",
+    "images_webp/products/men-quartz-ss/51-3.webp",
+    "images_webp/products/men-quartz-ss/51-4.webp"
+   ],
+   "added": "2026-12-17",
+   "slug": "skmei-9427",
+   "type": "Quartz watch",
+   "title": "SKMEI 9427 Quartz Watch &ndash; Zinc alloy Case, 3 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Quartz"
+    ],
+    [
+     "Case material",
+     "Zinc alloy"
+    ],
+    [
+     "Case size",
+     "44.3 mm wide × 12.8 mm thick"
+    ],
+    [
+     "Total length",
+     "220 mm"
+    ],
+    [
+     "Watch window",
+     "Glass"
+    ],
+    [
+     "Strap",
+     "Stainless steel, 23.5 mm wide"
+    ],
+    [
+     "Weight",
+     "125.5 g"
+    ],
+    [
+     "Water resistance",
+     "3 ATM"
+    ],
+    [
+     "Functions",
+     "Time, date, stopwatch"
+    ]
+   ],
+   "colours": [
+    "Silver / Silver",
+    "Silver / Grey",
+    "Silver / Green",
+    "Silver / Blue",
+    "Silver / Black"
+   ]
+  },
+  {
+   "model": "SKMEI 9411",
+   "cat": "men-quartz-ss",
+   "images": [
+    "images_webp/products/men-quartz-ss/52-1.webp",
+    "images_webp/products/men-quartz-ss/52-2.webp",
+    "images_webp/products/men-quartz-ss/52-3.webp",
+    "images_webp/products/men-quartz-ss/52-4.webp"
+   ],
+   "added": "2026-12-17",
+   "slug": "skmei-9411",
+   "type": "Quartz watch",
+   "title": "SKMEI 9411 Quartz Watch &ndash; Zinc alloy Case, 3 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Quartz"
+    ],
+    [
+     "Case material",
+     "Zinc alloy"
+    ],
+    [
+     "Case size",
+     "41 mm wide × 11.6 mm thick"
+    ],
+    [
+     "Total length",
+     "220 mm"
+    ],
+    [
+     "Watch window",
+     "Glass"
+    ],
+    [
+     "Strap",
+     "Stainless steel, 25.3 mm wide"
+    ],
+    [
+     "Weight",
+     "122.3 g"
+    ],
+    [
+     "Water resistance",
+     "3 ATM"
+    ],
+    [
+     "Functions",
+     "Time, date"
+    ]
+   ],
+   "colours": [
+    "Silver / Gold / Silver",
+    "Silver / Gold / Blue",
+    "Silver / Gold / Black",
+    "Silver / Silver",
+    "Silver / Blue",
+    "Silver / Black"
+   ]
+  },
+  {
+   "model": "SKMEI 2738",
+   "cat": "men-quartz-silicone",
+   "images": [
+    "images_webp/products/men-quartz-silicone/28-1.webp",
+    "images_webp/products/men-quartz-silicone/28-2.webp",
+    "images_webp/products/men-quartz-silicone/28-3.webp",
+    "images_webp/products/men-quartz-silicone/28-4.webp"
+   ],
+   "added": "2026-12-17",
+   "slug": "skmei-2738",
+   "type": "Quartz watch",
+   "title": "SKMEI 2738 Quartz Watch &ndash; Zinc alloy Case, 3 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Quartz"
+    ],
+    [
+     "Case material",
+     "Zinc alloy"
+    ],
+    [
+     "Case size",
+     "43.9 mm wide × 8.6 mm thick"
+    ],
+    [
+     "Total length",
+     "260 mm"
+    ],
+    [
+     "Watch window",
+     "Glass"
+    ],
+    [
+     "Strap",
+     "TPU, 23.5 mm wide"
+    ],
+    [
+     "Weight",
+     "60.1 g"
+    ],
+    [
+     "Water resistance",
+     "3 ATM"
+    ],
+    [
+     "Functions",
+     "Time, date"
+    ]
+   ],
+   "colours": [
+    "Gold / Gold",
+    "Gold / Black / Gold",
+    "Black / White",
+    "Black / Black",
+    "Silver / Silver - Grey",
+    "Silver / Silver - Green",
+    "Silver / Light Blue",
+    "Silver / Royal Blue",
+    "Silver / Green",
+    "Silver / Black"
+   ]
+  },
+  {
+   "model": "SKMEI 9425",
+   "cat": "men-quartz-nylon",
+   "images": [
+    "images_webp/products/men-quartz-nylon/08-1.webp",
+    "images_webp/products/men-quartz-nylon/08-2.webp",
+    "images_webp/products/men-quartz-nylon/08-3.webp",
+    "images_webp/products/men-quartz-nylon/08-4.webp"
+   ],
+   "added": "2026-12-17",
+   "slug": "skmei-9425",
+   "type": "Quartz watch",
+   "title": "SKMEI 9425 Quartz Watch &ndash; Zinc alloy Case, 3 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Quartz"
+    ],
+    [
+     "Case material",
+     "Zinc alloy"
+    ],
+    [
+     "Case size",
+     "42 mm wide × 14.3 mm thick"
+    ],
+    [
+     "Total length",
+     "220 mm"
+    ],
+    [
+     "Watch window",
+     "Glass"
+    ],
+    [
+     "Strap",
+     "Nylon, 24 mm wide"
+    ],
+    [
+     "Weight",
+     "88 g"
+    ],
+    [
+     "Water resistance",
+     "3 ATM"
+    ],
+    [
+     "Functions",
+     "Time, date, week"
+    ]
+   ],
+   "colours": [
+    "Green",
+    "Blue",
+    "Silver / Red",
+    "Silver / White",
+    "Black"
+   ]
+  },
+  {
+   "model": "SKMEI 9429",
+   "cat": "men-quartz-ss",
+   "images": [
+    "images_webp/products/men-quartz-ss/50-1.webp",
+    "images_webp/products/men-quartz-ss/50-2.webp",
+    "images_webp/products/men-quartz-ss/50-3.webp",
+    "images_webp/products/men-quartz-ss/50-4.webp"
+   ],
+   "added": "2026-12-17",
+   "slug": "skmei-9429",
+   "type": "Quartz watch",
+   "title": "SKMEI 9429 Quartz Watch &ndash; Zinc alloy Case, 3 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Quartz"
+    ],
+    [
+     "Case material",
+     "Zinc alloy"
+    ],
+    [
+     "Case size",
+     "43.8 mm wide × 13 mm thick"
+    ],
+    [
+     "Total length",
+     "220 mm"
+    ],
+    [
+     "Watch window",
+     "Glass"
+    ],
+    [
+     "Strap",
+     "Stainless steel, 21 mm wide"
+    ],
+    [
+     "Weight",
+     "130.1 g"
+    ],
+    [
+     "Water resistance",
+     "3 ATM"
+    ],
+    [
+     "Functions",
+     "Time, date"
+    ]
+   ],
+   "colours": [
+    "Silver / Silver",
+    "Silver / Blue",
+    "Silver / Orange",
+    "Silver / Green",
+    "Silver / Black"
+   ]
+  },
+  {
+   "model": "SKMEI 9431",
+   "cat": "men-quartz-leather",
+   "images": [
+    "images_webp/products/men-quartz-leather/27-1.webp",
+    "images_webp/products/men-quartz-leather/27-2.webp",
+    "images_webp/products/men-quartz-leather/27-3.webp",
+    "images_webp/products/men-quartz-leather/27-4.webp"
+   ],
+   "added": "2026-12-17",
+   "slug": "skmei-9431",
+   "type": "Quartz watch",
+   "title": "SKMEI 9431 Quartz Watch &ndash; Zinc alloy Case, 3 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Quartz"
+    ],
+    [
+     "Case material",
+     "Zinc alloy"
+    ],
+    [
+     "Case size",
+     "39.8 mm wide × 11.2 mm thick"
+    ],
+    [
+     "Total length",
+     "210 mm (steel bracelet) / 255 mm (leather strap)"
+    ],
+    [
+     "Watch window",
+     "Glass"
+    ],
+    [
+     "Strap",
+     "Leather, 20 mm wide / stainless steel bracelet, 21 mm wide"
+    ],
+    [
+     "Weight",
+     "104 g (steel bracelet) / 44.2 g (leather strap)"
+    ],
+    [
+     "Water resistance",
+     "3 ATM"
+    ],
+    [
+     "Functions",
+     "Time, date, week"
+    ]
+   ],
+   "colours": [
+    "Silver / Brown leather",
+    "Silver / Black leather",
+    "Black / Black leather",
+    "Silver / Steel",
+    "Blue / Steel",
+    "Black / Steel"
+   ]
+  },
+  {
+   "model": "SKMEI 9420",
+   "cat": "men-quartz-ss",
+   "images": [
+    "images_webp/products/men-quartz-ss/49-1.webp",
+    "images_webp/products/men-quartz-ss/49-2.webp",
+    "images_webp/products/men-quartz-ss/49-3.webp",
+    "images_webp/products/men-quartz-ss/49-4.webp"
+   ],
+   "added": "2026-12-17",
+   "slug": "skmei-9420",
+   "type": "Quartz watch",
+   "title": "SKMEI 9420 Quartz Watch &ndash; Zinc alloy Case, 3 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Quartz"
+    ],
+    [
+     "Case material",
+     "Zinc alloy"
+    ],
+    [
+     "Case size",
+     "41 mm wide × 11 mm thick"
+    ],
+    [
+     "Total length",
+     "230 mm"
+    ],
+    [
+     "Watch window",
+     "Glass"
+    ],
+    [
+     "Strap",
+     "Stainless steel, 25.4 mm wide"
+    ],
+    [
+     "Weight",
+     "127.8 g"
+    ],
+    [
+     "Water resistance",
+     "3 ATM"
+    ],
+    [
+     "Functions",
+     "Time, date"
+    ]
+   ],
+   "colours": [
+    "Silver / Silver",
+    "Silver / Blue",
+    "Silver / Green",
+    "Silver / Brown",
+    "Silver / Black"
+   ]
+  },
+  {
+   "model": "SKMEI 9423",
+   "cat": "men-quartz-nylon",
+   "images": [
+    "images_webp/products/men-quartz-nylon/07-1.webp",
+    "images_webp/products/men-quartz-nylon/07-2.webp",
+    "images_webp/products/men-quartz-nylon/07-3.webp",
+    "images_webp/products/men-quartz-nylon/07-4.webp"
+   ],
+   "added": "2026-12-17",
+   "slug": "skmei-9423",
+   "type": "Quartz watch",
+   "title": "SKMEI 9423 Quartz Watch &ndash; Zinc alloy Case, 3 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Quartz"
+    ],
+    [
+     "Case material",
+     "Zinc alloy"
+    ],
+    [
+     "Case size",
+     "43.3 mm wide × 13.3 mm thick"
+    ],
+    [
+     "Total length",
+     "255 mm"
+    ],
+    [
+     "Watch window",
+     "Glass"
+    ],
+    [
+     "Strap",
+     "Nylon, 22 mm wide"
+    ],
+    [
+     "Weight",
+     "64.1 g"
+    ],
+    [
+     "Water resistance",
+     "3 ATM"
+    ],
+    [
+     "Functions",
+     "Time, date"
+    ]
+   ],
+   "colours": [
+    "Red / Silver",
+    "Blue / Blue",
+    "Black / Silver",
+    "Black / Black"
+   ]
+  },
+  {
+   "model": "SKMEI 9430",
+   "cat": "men-quartz-nylon",
+   "images": [
+    "images_webp/products/men-quartz-nylon/06-1.webp",
+    "images_webp/products/men-quartz-nylon/06-2.webp",
+    "images_webp/products/men-quartz-nylon/06-3.webp",
+    "images_webp/products/men-quartz-nylon/06-4.webp"
+   ],
+   "added": "2026-12-17",
+   "slug": "skmei-9430",
+   "type": "Quartz watch",
+   "title": "SKMEI 9430 Quartz Watch &ndash; Zinc alloy Case, 3 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Quartz"
+    ],
+    [
+     "Case material",
+     "Zinc alloy"
+    ],
+    [
+     "Case size",
+     "43.6 mm wide × 13.7 mm thick"
+    ],
+    [
+     "Total length",
+     "255 mm"
+    ],
+    [
+     "Watch window",
+     "Glass"
+    ],
+    [
+     "Strap",
+     "Nylon, 22 mm wide"
+    ],
+    [
+     "Weight",
+     "83 g"
+    ],
+    [
+     "Water resistance",
+     "3 ATM"
+    ],
+    [
+     "Functions",
+     "Time, date"
+    ]
+   ],
+   "colours": [
+    "Red / Silver",
+    "Blue / Blue",
+    "Brown / Silver",
+    "Black / Silver",
+    "Black / Black"
+   ]
   }
  ]
 }

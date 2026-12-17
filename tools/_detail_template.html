@@ -208,7 +208,7 @@
         .pd-gallery { position: sticky; top: 88px; }
         .pd-main { width: 100%; aspect-ratio: 1 / 1; background: #f7f8fa; border-radius: 14px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
         .pd-main img { width: 100%; height: 100%; object-fit: contain; }
-        .pd-thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
+        .pd-thumbs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; margin-top: 12px; }
         .pd-thumbs img { width: 100%; aspect-ratio: 1 / 1; object-fit: contain; background: #f7f8fa; border-radius: 8px; border: 2px solid transparent; cursor: pointer; transition: border-color .2s; }
         .pd-thumbs img:hover { border-color: #e8d9a8; }
         .pd-thumbs img.on { border-color: #d4a017; }
@@ -347,7 +347,7 @@
                             <h3>Customisation &mdash; per colour, per model</h3>
                             <table>
                                 <tr><td>Dial design or logo &mdash; alloy case</td><td>100 pcs</td></tr>
-                                <tr><td>Alloy case colour &mdash; silver, rose gold, black, gold</td><td>100 pcs</td></tr>
+                                <tr><td>Alloy case colour &mdash; one colour of your choice</td><td>100 pcs</td></tr>
                                 <tr><td>Dial design or logo &mdash; PC, ABS and other cases</td><td>200 pcs</td></tr>
                                 <tr><td>Sapphire glass</td><td>300 pcs</td></tr>
                                 <tr><td>Movement swap &mdash; Japanese or Swiss</td><td>300 pcs</td></tr>
@@ -415,10 +415,13 @@
         </div>
     </footer>
     <script>
-        // 缩略图切换
+        // 缩略图切换（v27：缩略图只放第 2 张起的图片，主图位显示第 1 张，避免同一张图出现两次）
         (function () {
             var main = document.getElementById('pdMain');
+            if (!main) { return; }
             var thumbs = document.querySelectorAll('.pd-thumbs img');
+            var firstSrc = main.getAttribute('src');
+            var firstAlt = main.getAttribute('alt');
             thumbs.forEach(function (t) {
                 t.addEventListener('click', function () {
                     main.src = t.getAttribute('data-full');
@@ -426,6 +429,13 @@
                     thumbs.forEach(function (x) { x.classList.remove('on'); });
                     t.classList.add('on');
                 });
+            });
+            // 再点一下主图回到第 1 张
+            main.addEventListener('click', function () {
+                if (main.getAttribute('src') === firstSrc) { return; }
+                main.src = firstSrc;
+                main.alt = firstAlt;
+                thumbs.forEach(function (x) { x.classList.remove('on'); });
             });
         })();
 
@@ -437,7 +447,9 @@
 
             function apply(colour) {
                 ctas.forEach(function (a) {
-                    var url = a.getAttribute('href').split('&colour=')[0];
+                    var href = a.getAttribute('href');
+                    if (!href) { return; }
+                    var url = href.split('&colour=')[0];
                     if (colour) { url += '&colour=' + encodeURIComponent(colour); }
                     a.href = url;
                 });
