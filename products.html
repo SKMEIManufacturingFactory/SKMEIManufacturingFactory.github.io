@@ -1970,12 +1970,10 @@
 
         // ========================= v11 数据层：图片路径与上架日写在 assets/products.json =========================
         // 每条记录：model 型号 / cat 子分类 / images 图片数组 / added 上架日 YYYY-MM-DD（可带 slug 详情页文件名）。
-        // 列表所有视图（All、大类、子类）按 customNameMap 里维护的常规顺序排（新品入库时由 add_product.py 放到各自子分类最前）；
-        // added 上架日只在常规顺序取不到时兜底（例如型号不在 customNameMap 里）。
-        // 这里记下每个型号在 JSON 里的序号，作为 added 相同时的次序
+        // 列表所有视图（All、大类、子类）都按 added 倒序排，新品自然排在最上面；
+        // 老产品 added 为空，按原有顺序排在后面。同一天按 products.json 里的先后顺序。
+        // 同一天的产品按 products.json 里的先后排（跨分类也一样）：这里记下每个型号在 JSON 里的序号
         var addedOrder = {};
-        // 常规顺序：按 customNameMap 的分类顺序 + 每个分类里的排列顺序，给每个型号一个序号
-        var curatedRank = {};
         // All Types（以及父级大类）里先按子分类的原有分组排：新品只在自己子分类里排到最前，
         // 不会跑到 All Types 的第一位（All Types 第一位始终是男士石英钢带 men-quartz-ss 的第一款）。
         var catRank = {};
@@ -1986,9 +1984,6 @@
                     var ra = catRank[a.item.model];
                     var rb = catRank[b.item.model];
                     if (!ignoreCatRank && ra !== undefined && rb !== undefined && ra !== rb) { return ra - rb; }
-                    var ca = curatedRank[a.item.model];
-                    var cb = curatedRank[b.item.model];
-                    if (ca !== undefined && cb !== undefined && ca !== cb) { return ca - cb; }
                     var da = a.item.added || '';
                     var db = b.item.added || '';
                     if (da === db) {
@@ -2033,14 +2028,6 @@
             catRank = {};
             Object.keys(productData).forEach(function (k, ki) {
                 productData[k].forEach(function (p) { catRank[p.model] = ki; });
-            });
-            // 常规顺序：customNameMap 的分类顺序 → 分类内顺序，依次编号
-            curatedRank = {};
-            var cn = 0;
-            Object.keys(customNameMap).forEach(function (cat) {
-                (customNameMap[cat] || []).forEach(function (m) {
-                    if (curatedRank[m] === undefined) { curatedRank[m] = cn; cn += 1; }
-                });
             });
         }
 
