@@ -3889,12 +3889,12 @@
   },
   {
    "model": "SKMEI 2204",
-   "cat": "digital-ss",
+   "cat": "dual-movement-ss",
    "images": [
-    "images_webp/products/digital-ss/48-1.webp",
-    "images_webp/products/digital-ss/48-2.webp",
-    "images_webp/products/digital-ss/48-3.webp",
-    "images_webp/products/digital-ss/48-4.webp"
+    "images_webp/products/dual-movement-ss/27-1.webp",
+    "images_webp/products/dual-movement-ss/27-2.webp",
+    "images_webp/products/dual-movement-ss/27-3.webp",
+    "images_webp/products/dual-movement-ss/27-4.webp"
    ],
    "added": ""
   },
@@ -4564,12 +4564,12 @@
   },
   {
    "model": "SKMEI 1965",
-   "cat": "digital-pu",
+   "cat": "dual-movement-pu",
    "images": [
-    "images_webp/products/digital-pu/10-1.webp",
-    "images_webp/products/digital-pu/10-2.webp",
-    "images_webp/products/digital-pu/10-3.webp",
-    "images_webp/products/digital-pu/10-4.webp"
+    "images_webp/products/dual-movement-pu/23-1.webp",
+    "images_webp/products/dual-movement-pu/23-2.webp",
+    "images_webp/products/dual-movement-pu/23-3.webp",
+    "images_webp/products/dual-movement-pu/23-4.webp"
    ],
    "added": ""
   },
@@ -9061,6 +9061,1385 @@
    "colours": [
     "Gold",
     "Silver"
+   ]
+  },
+  {
+   "model": "SKMEI 9237",
+   "cat": "Mechanical",
+   "images": [
+    "images_webp/products/Mechanical/13-1.webp",
+    "images_webp/products/Mechanical/13-2.webp",
+    "images_webp/products/Mechanical/13-3.webp",
+    "images_webp/products/Mechanical/13-4.webp"
+   ],
+   "added": "2026-12-01",
+   "slug": "skmei-9237",
+   "type": "Mechanical watch",
+   "title": "SKMEI 9237 Mechanical Watch &ndash; Zinc alloy Case, 3 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Automatic"
+    ],
+    [
+     "Case material",
+     "Zinc alloy"
+    ],
+    [
+     "Case size",
+     "42 mm wide × 15 mm thick"
+    ],
+    [
+     "Total length",
+     "220 mm"
+    ],
+    [
+     "Watch window",
+     "Glass"
+    ],
+    [
+     "Strap",
+     "Stainless steel, 20 mm wide"
+    ],
+    [
+     "Weight",
+     "143 g"
+    ],
+    [
+     "Water resistance",
+     "3 ATM"
+    ],
+    [
+     "Functions",
+     "Time, moon phase, 24 hour"
+    ]
+   ],
+   "colours": [
+    "Silver / Gold / White",
+    "Silver / Gold / Black",
+    "Silver / White",
+    "Silver / Blue",
+    "Silver / Black"
+   ]
+  },
+  {
+   "model": "SKMEI M038",
+   "cat": "Mechanical",
+   "images": [
+    "images_webp/products/Mechanical/14-1.webp",
+    "images_webp/products/Mechanical/14-2.webp",
+    "images_webp/products/Mechanical/14-3.webp",
+    "images_webp/products/Mechanical/14-4.webp"
+   ],
+   "added": "2026-12-01",
+   "slug": "skmei-m038",
+   "type": "Mechanical watch",
+   "title": "SKMEI M038 Mechanical Watch &ndash; Zinc alloy Case, 3 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Automatic"
+    ],
+    [
+     "Case material",
+     "Zinc alloy"
+    ],
+    [
+     "Case size",
+     "41.3 mm wide × 13 mm thick"
+    ],
+    [
+     "Total length",
+     "220 mm"
+    ],
+    [
+     "Watch window",
+     "Glass"
+    ],
+    [
+     "Strap",
+     "Stainless steel, 24.7 mm wide"
+    ],
+    [
+     "Weight",
+     "129 g"
+    ],
+    [
+     "Water resistance",
+     "3 ATM"
+    ],
+    [
+     "Functions",
+     "Time"
+    ]
+   ],
+   "colours": [
+    "Gold",
+    "Silver / Gold",
+    "Silver",
+    "Black"
+   ]
+  },
+  {
+   "model": "SKMEI 9422",
+   "cat": "Mechanical",
+   "images": [
+    "images_webp/products/Mechanical/15-1.webp",
+    "images_webp/products/Mechanical/15-2.webp",
+    "images_webp/products/Mechanical/15-3.webp",
+    "images_webp/products/Mechanical/15-4.webp"
+   ],
+   "added": "2026-12-01",
+   "slug": "skmei-9422",
+   "type": "Mechanical watch",
+   "title": "SKMEI 9422 Mechanical Watch &ndash; Zinc alloy Case, 3 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Automatic"
+    ],
+    [
+     "Case material",
+     "Zinc alloy"
+    ],
+    [
+     "Case size",
+     "42 mm wide × 14.8 mm thick"
+    ],
+    [
+     "Total length",
+     "230 mm"
+    ],
+    [
+     "Watch window",
+     "Glass"
+    ],
+    [
+     "Strap",
+     "Stainless steel, 18 mm wide"
+    ],
+    [
+     "Weight",
+     "144.3 g"
+    ],
+    [
+     "Water resistance",
+     "3 ATM"
+    ],
+    [
+     "Functions",
+     "Time"
+    ]
+   ],
+   "colours": [
+    "Silver / Gold / Black",
+    "Gold / Black",
+    "Silver",
+    "Black"
+   ]
+  },
+  {
+   "model": "SKMEI 9421",
+   "cat": "Mechanical",
+   "images": [
+    "images_webp/products/Mechanical/16-1.webp",
+    "images_webp/products/Mechanical/16-2.webp",
+    "images_webp/products/Mechanical/16-3.webp",
+    "images_webp/products/Mechanical/16-4.webp"
+   ],
+   "added": "2026-12-01",
+   "slug": "skmei-9421",
+   "type": "Mechanical watch",
+   "title": "SKMEI 9421 Mechanical Watch &ndash; Zinc alloy Case, 3 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Automatic"
+    ],
+    [
+     "Case material",
+     "Zinc alloy"
+    ],
+    [
+     "Case size",
+     "43 mm wide × 12.5 mm thick"
+    ],
+    [
+     "Total length",
+     "230 mm"
+    ],
+    [
+     "Watch window",
+     "Glass"
+    ],
+    [
+     "Strap",
+     "Stainless steel, 23.8 mm wide"
+    ],
+    [
+     "Weight",
+     "133.9 g"
+    ],
+    [
+     "Water resistance",
+     "3 ATM"
+    ],
+    [
+     "Functions",
+     "Time"
+    ]
+   ],
+   "colours": [
+    "Silver / Silver",
+    "Silver / Green",
+    "Silver / Blue",
+    "Silver / Black",
+    "Black / Black"
+   ]
+  },
+  {
+   "model": "SKMEI 2594",
+   "cat": "dual-movement-ss",
+   "images": [
+    "images_webp/products/dual-movement-ss/28-1.webp",
+    "images_webp/products/dual-movement-ss/28-2.webp",
+    "images_webp/products/dual-movement-ss/28-3.webp",
+    "images_webp/products/dual-movement-ss/28-4.webp"
+   ],
+   "added": "2026-12-01",
+   "slug": "skmei-2594",
+   "type": "Digital watch",
+   "title": "SKMEI 2594 Digital Watch &ndash; Zinc alloy Case, 3 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Digital"
+    ],
+    [
+     "Case material",
+     "Zinc alloy"
+    ],
+    [
+     "Case size",
+     "38.8 mm wide × 12.5 mm thick"
+    ],
+    [
+     "Total length",
+     "220 mm"
+    ],
+    [
+     "Watch window",
+     "Glass"
+    ],
+    [
+     "Strap",
+     "Stainless steel, 25.5 mm wide"
+    ],
+    [
+     "Weight",
+     "135.6 g"
+    ],
+    [
+     "Water resistance",
+     "3 ATM"
+    ],
+    [
+     "Functions",
+     "3 time, chrono, date, week, EL light, 12/24 hour clock"
+    ]
+   ],
+   "colours": [
+    "Gold",
+    "Silver",
+    "Black / Silver",
+    "Black / Black"
+   ]
+  },
+  {
+   "model": "SKMEI 2686",
+   "cat": "dual-movement-pu",
+   "images": [
+    "images_webp/products/dual-movement-pu/24-1.webp",
+    "images_webp/products/dual-movement-pu/24-2.webp",
+    "images_webp/products/dual-movement-pu/24-3.webp",
+    "images_webp/products/dual-movement-pu/24-4.webp"
+   ],
+   "added": "2026-12-01",
+   "slug": "skmei-2686",
+   "type": "Digital watch",
+   "title": "SKMEI 2686 Digital Watch &ndash; ABS Case, 5 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Digital"
+    ],
+    [
+     "Case material",
+     "ABS"
+    ],
+    [
+     "Case size",
+     "49.7 mm wide × 17.3 mm thick"
+    ],
+    [
+     "Total length",
+     "240 mm"
+    ],
+    [
+     "Watch window",
+     "Resin"
+    ],
+    [
+     "Strap",
+     "Nylon, 26.2 mm wide"
+    ],
+    [
+     "Weight",
+     "68.6 g"
+    ],
+    [
+     "Water resistance",
+     "5 ATM"
+    ],
+    [
+     "Functions",
+     "3 time, altimeter, pressure, thermometer, weather, compass, pedometer, calories, mileage, metronome, data, stopwatch, countdown, 2 alarm clocks, timekeeping, week, date, EL light, 12/24 hours"
+    ]
+   ],
+   "colours": [
+    "Black / Purple / White",
+    "Silver / Purple / White",
+    "Black / Green / White",
+    "Silver / Green / White",
+    "Black / Black / White",
+    "Silver / Black / White",
+    "Black / Purple / Black",
+    "Silver / Purple / Black",
+    "Black / Green / Black",
+    "Silver / Green / Black",
+    "Black / Black / Black",
+    "Silver / Black / Black"
+   ]
+  },
+  {
+   "model": "SKMEI 2463",
+   "cat": "dual-movement-ss",
+   "images": [
+    "images_webp/products/dual-movement-ss/29-1.webp",
+    "images_webp/products/dual-movement-ss/29-2.webp",
+    "images_webp/products/dual-movement-ss/29-3.webp",
+    "images_webp/products/dual-movement-ss/29-4.webp"
+   ],
+   "added": "2026-12-01",
+   "slug": "skmei-2463",
+   "type": "Digital watch",
+   "title": "SKMEI 2463 Digital Watch &ndash; Zinc alloy Case, 3 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Digital"
+    ],
+    [
+     "Case material",
+     "Zinc alloy"
+    ],
+    [
+     "Case size",
+     "41 mm wide × 13 mm thick"
+    ],
+    [
+     "Total length",
+     "220 mm"
+    ],
+    [
+     "Watch window",
+     "Glass"
+    ],
+    [
+     "Strap",
+     "Stainless steel, 19.7 mm wide"
+    ],
+    [
+     "Weight",
+     "106.9 g"
+    ],
+    [
+     "Water resistance",
+     "3 ATM"
+    ],
+    [
+     "Functions",
+     "3 time, chrono, date, week, EL light, 12/24 hour clock, countdown"
+    ]
+   ],
+   "colours": [
+    "Gold / Gold",
+    "Silver / Gold / Silver",
+    "Silver / Gold / Green",
+    "Silver / Silver",
+    "Silver / Blue",
+    "Silver / Black",
+    "Black / Black"
+   ]
+  },
+  {
+   "model": "SKMEI 2726",
+   "cat": "dual-movement-pu",
+   "images": [
+    "images_webp/products/dual-movement-pu/25-1.webp",
+    "images_webp/products/dual-movement-pu/25-2.webp",
+    "images_webp/products/dual-movement-pu/25-3.webp",
+    "images_webp/products/dual-movement-pu/25-4.webp"
+   ],
+   "added": "2026-12-01",
+   "slug": "skmei-2726",
+   "type": "Digital watch",
+   "title": "SKMEI 2726 Digital Watch &ndash; ABS + stainless steel Case, 5 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Digital"
+    ],
+    [
+     "Case material",
+     "ABS + stainless steel"
+    ],
+    [
+     "Case size",
+     "46.2 mm wide × 15 mm thick"
+    ],
+    [
+     "Total length",
+     "260 mm"
+    ],
+    [
+     "Watch window",
+     "Resin"
+    ],
+    [
+     "Strap",
+     "TPU, 21.5 mm wide"
+    ],
+    [
+     "Weight",
+     "55.4 g"
+    ],
+    [
+     "Water resistance",
+     "5 ATM"
+    ],
+    [
+     "Functions",
+     "3 time, chrono, date, week, LED light, 12/24 hour clock, countdown"
+    ]
+   ],
+   "colours": [
+    "Orange",
+    "Yellow",
+    "White",
+    "White / Blue",
+    "Black / Green",
+    "Black / Blue",
+    "Matte Black / White",
+    "Matte Black / Black",
+    "Bright Black / Black"
+   ]
+  },
+  {
+   "model": "SKMEI 2600",
+   "cat": "dual-movement-pu",
+   "images": [
+    "images_webp/products/dual-movement-pu/26-1.webp",
+    "images_webp/products/dual-movement-pu/26-2.webp",
+    "images_webp/products/dual-movement-pu/26-3.webp",
+    "images_webp/products/dual-movement-pu/26-4.webp"
+   ],
+   "added": "2026-12-01",
+   "slug": "skmei-2600",
+   "type": "Digital watch",
+   "title": "SKMEI 2600 Digital Watch &ndash; ABS Case, 5 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Digital"
+    ],
+    [
+     "Case material",
+     "ABS"
+    ],
+    [
+     "Case size",
+     "44.3 mm wide × 17.3 mm thick"
+    ],
+    [
+     "Total length",
+     "240 mm"
+    ],
+    [
+     "Watch window",
+     "Resin"
+    ],
+    [
+     "Strap",
+     "Silica gel, 28.4 mm wide"
+    ],
+    [
+     "Weight",
+     "55.3 g"
+    ],
+    [
+     "Water resistance",
+     "5 ATM"
+    ],
+    [
+     "Functions",
+     "2 time, chrono, alarm, date, week, EL light, 12/24 hour clock, countdown"
+    ]
+   ],
+   "colours": [
+    "Orange",
+    "Yellow",
+    "White",
+    "White / Blue",
+    "Black / Green",
+    "Black / Blue",
+    "Matte Black / White",
+    "Matte Black / Black",
+    "Bright Black / Black"
+   ]
+  },
+  {
+   "model": "SKMEI 2580",
+   "cat": "dual-movement-pu",
+   "images": [
+    "images_webp/products/dual-movement-pu/27-1.webp",
+    "images_webp/products/dual-movement-pu/27-2.webp",
+    "images_webp/products/dual-movement-pu/27-3.webp",
+    "images_webp/products/dual-movement-pu/27-4.webp"
+   ],
+   "added": "2026-12-01",
+   "slug": "skmei-2580",
+   "type": "Digital watch",
+   "title": "SKMEI 2580 Digital Watch &ndash; Zinc alloy Case, 3 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Digital"
+    ],
+    [
+     "Case material",
+     "Zinc alloy"
+    ],
+    [
+     "Case size",
+     "43 mm wide × 14.6 mm thick"
+    ],
+    [
+     "Total length",
+     "265 mm"
+    ],
+    [
+     "Watch window",
+     "Glass"
+    ],
+    [
+     "Strap",
+     "Silica gel, 22.3 mm wide"
+    ],
+    [
+     "Weight",
+     "95.9 g"
+    ],
+    [
+     "Water resistance",
+     "3 ATM"
+    ],
+    [
+     "Functions",
+     "4 time, chrono, date, week, EL light, 12/24 hour clock, countdown"
+    ]
+   ],
+   "colours": [
+    "Gold / Black",
+    "Silver / Black",
+    "Black / Green",
+    "Black / Blue",
+    "Black / Orange",
+    "Black / White",
+    "Black / Black"
+   ]
+  },
+  {
+   "model": "SKMEI 2796",
+   "cat": "dual-movement-pu",
+   "images": [
+    "images_webp/products/dual-movement-pu/28-1.webp",
+    "images_webp/products/dual-movement-pu/28-2.webp",
+    "images_webp/products/dual-movement-pu/28-3.webp",
+    "images_webp/products/dual-movement-pu/28-4.webp"
+   ],
+   "added": "2026-12-01",
+   "slug": "skmei-2796",
+   "type": "Digital watch",
+   "title": "SKMEI 2796 Digital Watch &ndash; ABS Case, 5 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Electronic"
+    ],
+    [
+     "Case material",
+     "ABS"
+    ],
+    [
+     "Case size",
+     "46 mm diameter × 15 mm thick"
+    ],
+    [
+     "Total length",
+     "258 mm"
+    ],
+    [
+     "Watch window",
+     "Resin"
+    ],
+    [
+     "Strap",
+     "TPU, 25 mm wide"
+    ],
+    [
+     "Weight",
+     "50.6 g"
+    ],
+    [
+     "Water resistance",
+     "5 ATM"
+    ],
+    [
+     "Functions",
+     "Time, date, day, chronograph stopwatch, countdown timer, daily alarm, hourly chime, 12/24-hour format, LED backlight"
+    ]
+   ],
+   "colours": [
+    "Light Grey",
+    "Two-tone Silver / Blue",
+    "Royal Blue",
+    "Army Green",
+    "Army Green Camo",
+    "Black Case with White Dial",
+    "Black Case with Black Dial"
+   ]
+  },
+  {
+   "model": "SKMEI 2499",
+   "cat": "dual-movement-pu",
+   "images": [
+    "images_webp/products/dual-movement-pu/29-1.webp",
+    "images_webp/products/dual-movement-pu/29-2.webp",
+    "images_webp/products/dual-movement-pu/29-3.webp",
+    "images_webp/products/dual-movement-pu/29-4.webp"
+   ],
+   "added": "2026-12-01",
+   "slug": "skmei-2499",
+   "type": "Digital watch",
+   "title": "SKMEI 2499 Digital Watch &ndash; ABS Case, 5 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Digital"
+    ],
+    [
+     "Case material",
+     "ABS"
+    ],
+    [
+     "Case size",
+     "54.7 mm wide × 18 mm thick"
+    ],
+    [
+     "Total length",
+     "280 mm"
+    ],
+    [
+     "Watch window",
+     "Resin"
+    ],
+    [
+     "Strap",
+     "TPU, 30.2 mm wide"
+    ],
+    [
+     "Weight",
+     "66.2 g"
+    ],
+    [
+     "Water resistance",
+     "5 ATM"
+    ],
+    [
+     "Functions",
+     "3 time, chrono, date, week, LED light, 12/24 hour clock, countdown"
+    ]
+   ],
+   "colours": [
+    "Gold",
+    "Silver",
+    "Blue",
+    "Army Green",
+    "Black"
+   ]
+  },
+  {
+   "model": "SKMEI 2587",
+   "cat": "dual-movement-ss",
+   "images": [
+    "images_webp/products/dual-movement-ss/30-1.webp",
+    "images_webp/products/dual-movement-ss/30-2.webp",
+    "images_webp/products/dual-movement-ss/30-3.webp",
+    "images_webp/products/dual-movement-ss/30-4.webp"
+   ],
+   "added": "2026-12-01",
+   "slug": "skmei-2587",
+   "type": "Digital watch",
+   "title": "SKMEI 2587 Digital Watch &ndash; Zinc alloy Case, 3 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Digital"
+    ],
+    [
+     "Case material",
+     "Zinc alloy"
+    ],
+    [
+     "Case size",
+     "47.3 mm wide × 13.8 mm thick"
+    ],
+    [
+     "Total length",
+     "220 mm"
+    ],
+    [
+     "Watch window",
+     "Glass"
+    ],
+    [
+     "Strap",
+     "Stainless steel, 21.3 mm wide"
+    ],
+    [
+     "Weight",
+     "126.9 g"
+    ],
+    [
+     "Water resistance",
+     "3 ATM"
+    ],
+    [
+     "Functions",
+     "2 time, chrono, date, week, EL light, 12/24 hour clock, countdown"
+    ]
+   ],
+   "colours": [
+    "Gold / Gold",
+    "Gold / Black",
+    "Silver / Grey",
+    "Silver / Black"
+   ]
+  },
+  {
+   "model": "SKMEI 2205",
+   "cat": "dual-movement-ss",
+   "images": [
+    "images_webp/products/dual-movement-ss/31-1.webp",
+    "images_webp/products/dual-movement-ss/31-2.webp",
+    "images_webp/products/dual-movement-ss/31-3.webp",
+    "images_webp/products/dual-movement-ss/31-4.webp"
+   ],
+   "added": "2026-12-01",
+   "slug": "skmei-2205",
+   "type": "Digital watch",
+   "title": "SKMEI 2205 Digital Watch &ndash; Zinc alloy Case, 5 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Digital"
+    ],
+    [
+     "Case material",
+     "Zinc alloy"
+    ],
+    [
+     "Case size",
+     "50 mm wide × 16.1 mm thick"
+    ],
+    [
+     "Total length",
+     "230 mm"
+    ],
+    [
+     "Watch window",
+     "Glass"
+    ],
+    [
+     "Strap",
+     "Stainless steel, 23.5 mm wide"
+    ],
+    [
+     "Weight",
+     "171.1 g"
+    ],
+    [
+     "Water resistance",
+     "5 ATM"
+    ],
+    [
+     "Functions",
+     "2 time, chrono, alarm, date, week, EL light, 12/24 hour clock"
+    ]
+   ],
+   "colours": [
+    "Silver / Silver",
+    "Silver / Green",
+    "Silver / Black",
+    "Gold / Gold",
+    "Gold / Black",
+    "Black / White",
+    "Black / Black"
+   ]
+  },
+  {
+   "model": "SKMEI 2279",
+   "cat": "dual-movement-ss",
+   "images": [
+    "images_webp/products/dual-movement-ss/32-1.webp",
+    "images_webp/products/dual-movement-ss/32-2.webp",
+    "images_webp/products/dual-movement-ss/32-3.webp",
+    "images_webp/products/dual-movement-ss/32-4.webp"
+   ],
+   "added": "2026-12-01",
+   "slug": "skmei-2279",
+   "type": "Digital watch",
+   "title": "SKMEI 2279 Digital Watch &ndash; Zinc alloy Case, 3 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Digital"
+    ],
+    [
+     "Case material",
+     "Zinc alloy"
+    ],
+    [
+     "Case size",
+     "42.2 mm wide × 13.2 mm thick"
+    ],
+    [
+     "Total length",
+     "210 mm"
+    ],
+    [
+     "Watch window",
+     "Glass"
+    ],
+    [
+     "Strap",
+     "Zinc alloy, 24 mm wide"
+    ],
+    [
+     "Weight",
+     "110.6 g"
+    ],
+    [
+     "Water resistance",
+     "3 ATM"
+    ],
+    [
+     "Functions",
+     "3 time, chrono, alarm, date, week, EL light, 12/24 hour clock, countdown timer"
+    ]
+   ],
+   "colours": [
+    "Silver / Silver",
+    "Silver / Green",
+    "Silver / Black",
+    "Gold / Gold",
+    "Gold / Black",
+    "Black / White",
+    "Black / Black"
+   ]
+  },
+  {
+   "model": "SKMEI 2210",
+   "cat": "dual-movement-ss",
+   "images": [
+    "images_webp/products/dual-movement-ss/33-1.webp",
+    "images_webp/products/dual-movement-ss/33-2.webp",
+    "images_webp/products/dual-movement-ss/33-3.webp",
+    "images_webp/products/dual-movement-ss/33-4.webp"
+   ],
+   "added": "2026-12-01",
+   "slug": "skmei-2210",
+   "type": "Digital watch",
+   "title": "SKMEI 2210 Digital Watch &ndash; Zinc alloy Case, 3 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Digital"
+    ],
+    [
+     "Case material",
+     "Zinc alloy"
+    ],
+    [
+     "Case size",
+     "50 mm wide × 16.7 mm thick"
+    ],
+    [
+     "Total length",
+     "240 mm"
+    ],
+    [
+     "Watch window",
+     "Resin"
+    ],
+    [
+     "Strap",
+     "Stainless steel, 26.8 mm wide"
+    ],
+    [
+     "Weight",
+     "176.9 g"
+    ],
+    [
+     "Water resistance",
+     "3 ATM"
+    ],
+    [
+     "Functions",
+     "2 time, chrono, alarm, date, week, EL light, 12/24 hour clock"
+    ]
+   ],
+   "colours": [
+    "Gold",
+    "Silver",
+    "Black"
+   ]
+  },
+  {
+   "model": "SKMEI 2276",
+   "cat": "dual-movement-silicone",
+   "images": [
+    "images_webp/products/dual-movement-silicone/17-1.webp",
+    "images_webp/products/dual-movement-silicone/17-2.webp",
+    "images_webp/products/dual-movement-silicone/17-3.webp",
+    "images_webp/products/dual-movement-silicone/17-4.webp"
+   ],
+   "added": "2026-12-01",
+   "slug": "skmei-2276",
+   "type": "Digital watch",
+   "title": "SKMEI 2276 Digital Watch &ndash; ABS + zinc alloy Case, 5 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Digital"
+    ],
+    [
+     "Case material",
+     "ABS + zinc alloy"
+    ],
+    [
+     "Case size",
+     "48 mm wide × 16.2 mm thick"
+    ],
+    [
+     "Total length",
+     "255 mm"
+    ],
+    [
+     "Watch window",
+     "Resin"
+    ],
+    [
+     "Strap",
+     "Silica gel, 27 mm wide"
+    ],
+    [
+     "Weight",
+     "73.4 g"
+    ],
+    [
+     "Water resistance",
+     "5 ATM"
+    ],
+    [
+     "Functions",
+     "3 time, chrono, date, week, LED light, 12/24 hour clock, countdown"
+    ]
+   ],
+   "colours": [
+    "Black / Gold",
+    "Black / Silver",
+    "White / Orange",
+    "Black / Orange",
+    "Army Green",
+    "White / Black",
+    "Black"
+   ]
+  },
+  {
+   "model": "SKMEI 2360",
+   "cat": "dual-movement-pu",
+   "images": [
+    "images_webp/products/dual-movement-pu/30-1.webp",
+    "images_webp/products/dual-movement-pu/30-2.webp",
+    "images_webp/products/dual-movement-pu/30-3.webp",
+    "images_webp/products/dual-movement-pu/30-4.webp"
+   ],
+   "added": "2026-12-01",
+   "slug": "skmei-2360",
+   "type": "Digital watch",
+   "title": "SKMEI 2360 Digital Watch &ndash; ABS + zinc alloy Case, 5 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Digital"
+    ],
+    [
+     "Case material",
+     "ABS + zinc alloy"
+    ],
+    [
+     "Case size",
+     "46.7 mm wide × 17 mm thick"
+    ],
+    [
+     "Total length",
+     "240 mm"
+    ],
+    [
+     "Watch window",
+     "Resin"
+    ],
+    [
+     "Strap",
+     "TPU, 27.3 mm wide"
+    ],
+    [
+     "Weight",
+     "59.2 g"
+    ],
+    [
+     "Water resistance",
+     "5 ATM"
+    ],
+    [
+     "Functions",
+     "2 time, chrono, alarm, date, week, EL light, 12/24 hour clock"
+    ]
+   ],
+   "colours": [
+    "Black / Gold",
+    "Black / Silver",
+    "White / Orange",
+    "Black / Orange",
+    "Army Green",
+    "White / Black",
+    "Black"
+   ]
+  },
+  {
+   "model": "SKMEI 2396",
+   "cat": "dual-movement-pu",
+   "images": [
+    "images_webp/products/dual-movement-pu/31-1.webp",
+    "images_webp/products/dual-movement-pu/31-2.webp",
+    "images_webp/products/dual-movement-pu/31-3.webp",
+    "images_webp/products/dual-movement-pu/31-4.webp"
+   ],
+   "added": "2026-12-01",
+   "slug": "skmei-2396",
+   "type": "Digital watch",
+   "title": "SKMEI 2396 Digital Watch &ndash; ABS + TPU Case, 5 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Digital"
+    ],
+    [
+     "Case material",
+     "ABS + TPU"
+    ],
+    [
+     "Case size",
+     "56 mm wide × 20 mm thick"
+    ],
+    [
+     "Total length",
+     "260 mm"
+    ],
+    [
+     "Watch window",
+     "Resin"
+    ],
+    [
+     "Strap",
+     "TPU, 27.2 mm wide"
+    ],
+    [
+     "Weight",
+     "73.3 g"
+    ],
+    [
+     "Water resistance",
+     "5 ATM"
+    ],
+    [
+     "Functions",
+     "2 time, chrono, alarm, date, week, LED light, 12/24 hour clock"
+    ]
+   ],
+   "colours": [
+    "Black / Gold",
+    "Black / Blue",
+    "Black / Red",
+    "Army Green",
+    "Apricot",
+    "Black",
+    "Army Green Camouflage",
+    "Gray Camouflage"
+   ]
+  },
+  {
+   "model": "SKMEI 2272",
+   "cat": "dual-movement-pu",
+   "images": [
+    "images_webp/products/dual-movement-pu/32-1.webp",
+    "images_webp/products/dual-movement-pu/32-2.webp",
+    "images_webp/products/dual-movement-pu/32-3.webp",
+    "images_webp/products/dual-movement-pu/32-4.webp"
+   ],
+   "added": "2026-12-01",
+   "slug": "skmei-2272",
+   "type": "Digital watch",
+   "title": "SKMEI 2272 Digital Watch &ndash; ABS + stainless steel Case, 5 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Digital"
+    ],
+    [
+     "Case material",
+     "ABS + stainless steel"
+    ],
+    [
+     "Case size",
+     "43.3 mm wide × 15.9 mm thick"
+    ],
+    [
+     "Total length",
+     "260 mm"
+    ],
+    [
+     "Watch window",
+     "Resin"
+    ],
+    [
+     "Strap",
+     "TPU, 24 mm wide"
+    ],
+    [
+     "Weight",
+     "63.7 g"
+    ],
+    [
+     "Water resistance",
+     "5 ATM"
+    ],
+    [
+     "Functions",
+     "3 time, chrono, date, week, LED light, 12/24 hour clock, countdown"
+    ]
+   ],
+   "colours": [
+    "Black / Orange",
+    "Black / Grey",
+    "Black",
+    "Black / Gold",
+    "Army Green"
+   ]
+  },
+  {
+   "model": "SKMEI 2197",
+   "cat": "dual-movement-pu",
+   "images": [
+    "images_webp/products/dual-movement-pu/33-1.webp",
+    "images_webp/products/dual-movement-pu/33-2.webp",
+    "images_webp/products/dual-movement-pu/33-3.webp",
+    "images_webp/products/dual-movement-pu/33-4.webp"
+   ],
+   "added": "2026-12-01",
+   "slug": "skmei-2197",
+   "type": "Digital watch",
+   "title": "SKMEI 2197 Digital Watch &ndash; ABS + TPU Case, 5 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Digital"
+    ],
+    [
+     "Case material",
+     "ABS + TPU"
+    ],
+    [
+     "Case size",
+     "54.8 mm wide × 19 mm thick"
+    ],
+    [
+     "Total length",
+     "255 mm"
+    ],
+    [
+     "Watch window",
+     "Resin"
+    ],
+    [
+     "Strap",
+     "TPU, 22 mm wide"
+    ],
+    [
+     "Weight",
+     "74.4 g"
+    ],
+    [
+     "Water resistance",
+     "5 ATM"
+    ],
+    [
+     "Functions",
+     "2 time, chrono, alarm, date, week, LED light, 12/24 hour clock"
+    ]
+   ],
+   "colours": [
+    "Black / Gold",
+    "Blue",
+    "Black",
+    "Army Green",
+    "Army Camouflage"
+   ]
+  },
+  {
+   "model": "SKMEI 2105",
+   "cat": "dual-movement-pu",
+   "images": [
+    "images_webp/products/dual-movement-pu/34-1.webp",
+    "images_webp/products/dual-movement-pu/34-2.webp",
+    "images_webp/products/dual-movement-pu/34-3.webp",
+    "images_webp/products/dual-movement-pu/34-4.webp"
+   ],
+   "added": "2026-12-01",
+   "slug": "skmei-2105",
+   "type": "Digital watch",
+   "title": "SKMEI 2105 Digital Watch &ndash; ABS + Zinc alloy Case, 5 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Electronic"
+    ],
+    [
+     "Case material",
+     "ABS + Zinc alloy"
+    ],
+    [
+     "Case size",
+     "50.5 mm wide × 16.8 mm thick"
+    ],
+    [
+     "Total length",
+     "265 mm"
+    ],
+    [
+     "Watch window",
+     "Resin"
+    ],
+    [
+     "Strap",
+     "TPU, 28.5 mm wide"
+    ],
+    [
+     "Weight",
+     "78.8 g"
+    ],
+    [
+     "Water resistance",
+     "5 ATM"
+    ],
+    [
+     "Functions",
+     "World time, chrono, 5 alarms, date, week, LED light, countdown, 12/24 hour clock, DST"
+    ]
+   ],
+   "colours": [
+    "Gold",
+    "Army Green",
+    "Black"
+   ]
+  },
+  {
+   "model": "SKMEI 1649",
+   "cat": "dual-movement-ss",
+   "images": [
+    "images_webp/products/dual-movement-ss/34-1.webp",
+    "images_webp/products/dual-movement-ss/34-2.webp",
+    "images_webp/products/dual-movement-ss/34-3.webp",
+    "images_webp/products/dual-movement-ss/34-4.webp"
+   ],
+   "added": "2026-12-01",
+   "slug": "skmei-1649",
+   "type": "Digital watch",
+   "title": "SKMEI 1649 Digital Watch &ndash; Zinc alloy Case, 3 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Digital"
+    ],
+    [
+     "Case material",
+     "Zinc alloy"
+    ],
+    [
+     "Case size",
+     "48 mm wide × 17 mm thick"
+    ],
+    [
+     "Total length",
+     "240 mm"
+    ],
+    [
+     "Watch window",
+     "Glass"
+    ],
+    [
+     "Strap",
+     "Stainless steel, 20 mm wide"
+    ],
+    [
+     "Weight",
+     "152 g"
+    ],
+    [
+     "Water resistance",
+     "3 ATM"
+    ],
+    [
+     "Functions",
+     "2 time, chrono, alarm, date, week, LED light, 12/24 hour clock"
+    ]
+   ],
+   "colours": [
+    "Gold",
+    "Silver",
+    "Black"
    ]
   }
  ]
