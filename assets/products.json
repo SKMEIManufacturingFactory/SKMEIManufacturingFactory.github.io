@@ -8764,6 +8764,304 @@
     "Silver / Blue",
     "Black / Black"
    ]
+  },
+  {
+   "model": "SKMEI 9406",
+   "cat": "women-quartz-ss",
+   "images": [
+    "images_webp/products/women-quartz-ss/40-1.webp",
+    "images_webp/products/women-quartz-ss/40-2.webp",
+    "images_webp/products/women-quartz-ss/40-3.webp",
+    "images_webp/products/women-quartz-ss/40-4.webp"
+   ],
+   "added": "2026-12-01",
+   "slug": "skmei-9406",
+   "type": "Quartz watch",
+   "title": "SKMEI 9406 Quartz Watch &ndash; Zinc alloy Case, 3 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Quartz"
+    ],
+    [
+     "Case material",
+     "Zinc alloy"
+    ],
+    [
+     "Case size",
+     "32.4 mm wide × 10.7 mm thick"
+    ],
+    [
+     "Total length",
+     "190 mm"
+    ],
+    [
+     "Watch window",
+     "Glass"
+    ],
+    [
+     "Strap",
+     "Stainless steel, 17.2 mm wide"
+    ],
+    [
+     "Weight",
+     "70 g"
+    ],
+    [
+     "Water resistance",
+     "3 ATM"
+    ],
+    [
+     "Functions",
+     "Time, date"
+    ]
+   ],
+   "colours": [
+    "Silver / Gold / Silver",
+    "Silver / Gold / Green",
+    "Silver / Gold / Blue",
+    "Silver / Silver",
+    "Silver / Light Blue",
+    "Silver / Black"
+   ]
+  },
+  {
+   "model": "SKMEI 2619",
+   "cat": "women-quartz-ss",
+   "images": [
+    "images_webp/products/women-quartz-ss/41-1.webp",
+    "images_webp/products/women-quartz-ss/41-2.webp",
+    "images_webp/products/women-quartz-ss/41-3.webp",
+    "images_webp/products/women-quartz-ss/41-4.webp"
+   ],
+   "added": "2026-12-01",
+   "slug": "skmei-2619",
+   "type": "Quartz watch",
+   "title": "SKMEI 2619 Quartz Watch &ndash; Zinc alloy Case, 3 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Quartz"
+    ],
+    [
+     "Case material",
+     "Zinc alloy"
+    ],
+    [
+     "Case size",
+     "29.9 mm wide × 8.7 mm thick"
+    ],
+    [
+     "Total length",
+     "232 mm"
+    ],
+    [
+     "Watch window",
+     "Glass"
+    ],
+    [
+     "Strap",
+     "Stainless steel, 21.7 mm wide"
+    ],
+    [
+     "Weight",
+     "84.5 g"
+    ],
+    [
+     "Water resistance",
+     "3 ATM"
+    ],
+    [
+     "Functions",
+     "Time"
+    ]
+   ],
+   "colours": [
+    "Gold / Gold",
+    "Gold / Black",
+    "Silver / Silver",
+    "Silver / Black",
+    "Black / Silver",
+    "Black / Black"
+   ]
+  },
+  {
+   "model": "SKMEI 2678",
+   "cat": "women-quartz-pu",
+   "images": [
+    "images_webp/products/women-quartz-pu/05-1.webp",
+    "images_webp/products/women-quartz-pu/05-2.webp",
+    "images_webp/products/women-quartz-pu/05-3.webp",
+    "images_webp/products/women-quartz-pu/05-4.webp"
+   ],
+   "added": "2026-12-01",
+   "slug": "skmei-2678",
+   "type": "Quartz watch",
+   "title": "SKMEI 2678 Quartz Watch &ndash; ABS Case, 5 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Quartz"
+    ],
+    [
+     "Case material",
+     "ABS"
+    ],
+    [
+     "Case size",
+     "34.8 mm wide × 9.3 mm thick"
+    ],
+    [
+     "Total length",
+     "200 mm"
+    ],
+    [
+     "Watch window",
+     "Resin"
+    ],
+    [
+     "Strap",
+     "ABS, 19.2 mm wide"
+    ],
+    [
+     "Weight",
+     "28.1 g"
+    ],
+    [
+     "Water resistance",
+     "5 ATM"
+    ],
+    [
+     "Functions",
+     "Time"
+    ]
+   ],
+   "colours": [
+    "Pink",
+    "Light Blue",
+    "Apricot",
+    "White",
+    "Black / Silver",
+    "Black / Black",
+    "Black / Gold"
+   ]
+  },
+  {
+   "model": "SKMEI 2420",
+   "cat": "women-quartz-ss",
+   "images": [
+    "images_webp/products/women-quartz-ss/42-1.webp",
+    "images_webp/products/women-quartz-ss/42-2.webp",
+    "images_webp/products/women-quartz-ss/42-3.webp",
+    "images_webp/products/women-quartz-ss/42-4.webp"
+   ],
+   "added": "2026-12-01",
+   "slug": "skmei-2420",
+   "type": "Quartz watch",
+   "title": "SKMEI 2420 Quartz Watch &ndash; Zinc alloy Case, 3 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Quartz"
+    ],
+    [
+     "Case material",
+     "Zinc alloy"
+    ],
+    [
+     "Case size",
+     "35.5 mm wide × 9.3 mm thick"
+    ],
+    [
+     "Total length",
+     "220 mm"
+    ],
+    [
+     "Watch window",
+     "Glass"
+    ],
+    [
+     "Strap",
+     "Stainless steel, 22.3 mm wide"
+    ],
+    [
+     "Weight",
+     "86.7 g"
+    ],
+    [
+     "Water resistance",
+     "3 ATM"
+    ],
+    [
+     "Functions",
+     "Time, date, week"
+    ]
+   ],
+   "colours": [
+    "Gold / Gold",
+    "Gold / Black",
+    "Silver / Blue",
+    "Silver / Green",
+    "Silver / Grey",
+    "Silver / White",
+    "Silver / Black"
+   ]
+  },
+  {
+   "model": "SKMEI 2508",
+   "cat": "women-quartz-ss",
+   "images": [
+    "images_webp/products/women-quartz-ss/43-1.webp",
+    "images_webp/products/women-quartz-ss/43-2.webp",
+    "images_webp/products/women-quartz-ss/43-3.webp",
+    "images_webp/products/women-quartz-ss/43-4.webp"
+   ],
+   "added": "2026-12-01",
+   "slug": "skmei-2508",
+   "type": "Quartz watch",
+   "title": "SKMEI 2508 Quartz Watch &ndash; Zinc alloy Case, 3 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Quartz"
+    ],
+    [
+     "Case material",
+     "Zinc alloy"
+    ],
+    [
+     "Case size",
+     "27.8 mm wide × 9 mm thick"
+    ],
+    [
+     "Total length",
+     "210 mm"
+    ],
+    [
+     "Watch window",
+     "Glass"
+    ],
+    [
+     "Strap",
+     "Zinc alloy, 16.3 mm wide"
+    ],
+    [
+     "Weight",
+     "63.5 g"
+    ],
+    [
+     "Water resistance",
+     "3 ATM"
+    ],
+    [
+     "Functions",
+     "Time"
+    ]
+   ],
+   "colours": [
+    "Gold",
+    "Silver"
+   ]
   }
  ]
 }
