@@ -1,0 +1,97 @@
+# 产品详情页：校验 / 生成
+#
+# 触发：push 改了 assets/products.json（新品 JSON）、images_webp/products/**（新图）、或脚本/模板时。
+# 规则见 tools/build_detail_pages.py 顶部注释（9 行规格键名、至少 1 张方形 webp、颜色、slug 唯一…），
+# 定制/批发规则沿用 add_product.py + _detail_template.html（合金壳 100 pcs 每色 + 合金壳颜色任选一种；非合金 200 pcs；批发 20 pcs 起）。
+#
+# 默认行为（只校验，不提交）：
+#   1) 校验 products.json 里的新格式记录（带 specs 的）
+#   2) 把待生成的详情页放进 artifact「pending-detail-pages」供下载
+#   3) 结果写进本次运行 Summary；数据有错则本次运行标红
+#
+# 想让它生成后自动提交回 main：仓库 Settings → Secrets and variables → Actions → Variables 新增
+#   AUTO_COMMIT = true
+# 同时 Settings → Actions → General → Workflow permissions 选 Read and write permissions。
+# 之后本 workflow 只跑 autocommit 那个 job：生成详情页 + 补 sitemap/products.html 并 push。
+name: 产品详情页校验/生成
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'assets/products.json'
+      - 'images_webp/products/**'
+      - 'tools/build_detail_pages.py'
+      - 'tools/add_product.py'
+      - 'tools/_detail_template.html'
+      - 'products.html'
+      - '.github/workflows/product-detail-pages.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: product-pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ---------- 默认：只校验，不提交 ----------
+  check:
+    if: ${{ vars.AUTO_COMMIT != 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: 取仓库
+        uses: actions/checkout@v4
+
+      - name: 装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 装 Pillow（校验图片尺寸用）
+        run: pip install --disable-pip-version-check pillow
+
+      - name: 校验 products.json 并生成待补详情页
+        run: python tools/build_detail_pages.py --check --out _out
+
+      - name: 上传待生成的详情页（artifact）
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pending-detail-pages
+          path: _out
+          if-no-files-found: ignore
+          retention-days: 30
+
+  # ---------- 可选：AUTO_COMMIT=true 时生成并提交回 main ----------
+  autocommit:
+    if: ${{ vars.AUTO_COMMIT == 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: 取仓库
+        uses: actions/checkout@v4
+
+      - name: 装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 装 Pillow（校验图片尺寸用）
+        run: pip install --disable-pip-version-check pillow
+
+      - name: 生成详情页并补 sitemap / products.html
+        run: python tools/build_detail_pages.py
+
+      - name: 自动提交回 main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add products sitemap.xml products.html assets/products.json
+          if git diff --cached --quiet; then
+            echo "没有需要提交的改动"
+            exit 0
+          fi
+          git commit -m "chore: 自动生成新品详情页 [skip ci]"
+          git push origin HEAD:main

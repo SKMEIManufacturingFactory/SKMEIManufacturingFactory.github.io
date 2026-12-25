@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- ★ 标题：包含主要关键词 -->
+    <title>SKMEI Watch Factory – Wholesale and Custom Watches</title>
+
+    <!-- ★ 描述：简洁说明业务，吸引点击 -->
+    <meta name="description" content="SKMEI's own watch factory: 13,000 m², 300+ staff, 1,000,000 watches a month. Wholesale from 20 pcs, custom orders quoted per model." />
+
+    <!-- ★ 关键词 -->
+
+    <!-- ★ Canonical 标签 -->
+    <link rel="canonical" href="https://www.skmeiglobal.com/" />
+
+    <!-- ★ Open Graph 标签 -->
+    <meta property="og:title" content="The SKMEI Watch Factory" />
+    <meta property="og:description" content="SKMEI's own watch factory — 13,000 m², 300+ staff, 1,000,000 watches a month. Wholesale SKMEI watches and custom orders." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.skmeiglobal.com/" />
+    <meta property="og:image" content="https://www.skmeiglobal.com/images_webp/LOGO.webp" />
+
+    <!-- ★ Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SKMEI Watch Factory" />
+    <meta name="twitter:description" content="SKMEI's own watch factory." />
+
+    <!-- ★ 结构化数据：Organization -->
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "name": "Guangdong SKMEI Watch Manufacturing Co., Ltd.",
+            "url": "https://www.skmeiglobal.com",
+            "logo": "https://www.skmeiglobal.com/images_webp/LOGO.webp",
+            "sameAs": ["https://www.facebook.com/profile.php?id=61578859774396", "https://www.instagram.com/skmeiwatchriar/"],
+            "description": "SKMEI's own watch factory — digital, quartz and mechanical watches, wholesale and custom orders.",
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Block C6 Wanyang Zhongchuang Industrial Park, 41 Dawang Road, Zhaoqing High-tech Zone",
+                "addressLocality": "Zhaoqing",
+                "addressRegion": "Guangdong",
+                "addressCountry": "China"
+            },
+            "contactPoint": {
+                "@type": "ContactPoint",
+                "telephone": "+86-18784776243",
+                "contactType": "Sales",
+                "availableLanguage": ["English", "Chinese"]
+            }
+        }
+    </script>
+
+    <!-- ★ 结构化数据：BreadcrumbList -->
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "name": "Home",
+                    "item": "https://www.skmeiglobal.com/"
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": "Watch Manufacturer",
+                    "item": "https://www.skmeiglobal.com/"
+                }
+            ]
+        }
+    </script>
+
+    <!-- ★ Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-CG0RZ1T6ZR"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-CG0RZ1T6ZR');
+    </script>
+
+    <style>
+        /* ---------- 全局重置 ---------- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+            background-color: #f0f2f5;
+            color: #2d3436;
+            line-height: 1.6;
+            position: relative;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: -200px;
+            left: -200px;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(212, 160, 23, 0.06) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -150px;
+            right: -150px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(241, 196, 15, 0.04) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ============================================================
+           导航栏（与 About 统一：Logo 200×64，裁掉透明留白；桌面 header 约 130px，手机端自适应）
+           ============================================================ */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: stretch;
+            padding: 10px 50px;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.03);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            flex-wrap: nowrap;
+            gap: 10px;
+            min-height: 76px;
+            transition: box-shadow 0.3s;
+        }
+        .top-bar:hover { box-shadow: 0 6px 32px rgba(0, 0, 0, 0.06); }
+        .top-left {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1e2a3a;
+            font-size: 18px;
+            font-weight: 500;
+            gap: 10px;
+            white-space: nowrap;
+            height: auto;
+        }
+        .top-left .icon { font-size: 22px; opacity: 0.7; }
+        .top-left .highlight { color: #d4a017; font-weight: 600; }
+        .top-center {
+            flex: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+        .logo-img {
+            height: 64px;
+            width: auto;
+            max-width: 200px;
+            object-fit: contain;
+            object-position: center;
+            display: block;
+            transition: transform 0.3s ease;
+            filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.04));
+        }
+        .logo-img:hover { transform: scale(1.02); }
+        .nav-links {
+            display: flex;
+            gap: 36px;
+        }
+        .nav-links a {
+            color: #1e2a3a;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            letter-spacing: 0.5px;
+            padding: 4px 0;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2.5px;
+            background: linear-gradient(90deg, #f1c40f, #d4a017);
+            border-radius: 4px;
+            transition: width 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .nav-links a:hover { color: #d4a017; }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-links a.active { color: #d4a017; font-weight: 600; }
+        .nav-links a.active::after { width: 100%; }
+        .top-right {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1e2a3a;
+            font-size: 18px;
+            font-weight: 500;
+            gap: 8px;
+            white-space: nowrap;
+            height: auto;
+        }
+        .top-right .icon { font-size: 20px; opacity: 0.7; }
+        .top-right .highlight { color: #d4a017; font-weight: 600; }
+        .top-left a, .top-right a, .contact-info a { color: inherit; text-decoration: none; }
+        .top-left a:hover, .top-right a:hover, .contact-info a:hover { color: #d4a017; text-decoration: underline; }
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            padding: 8px 6px;
+            cursor: pointer;
+            outline: none;
+        }
+        .hamburger span {
+            display: block;
+            width: 26px;
+            height: 3px;
+            background: #1e2a3a;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(6px, -6px); }
+
+        /* ★ 面包屑 */
+        .breadcrumb {
+            max-width: 1100px;
+            margin: 12px auto 0;
+            padding: 0 20px;
+            font-size: 14px;
+            color: #555;
+        }
+        .breadcrumb ol {
+            list-style: none;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .breadcrumb a { color: #d4a017; text-decoration: none; }
+        .breadcrumb a:hover { text-decoration: underline; }
+
+        /* ============================================================
+           Banner
+           ============================================================ */
+        .hero {
+            background-image: url('images_webp/SKMEI.webp');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 55vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+            margin: 30px 30px 0;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.06);
+        }
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(10, 20, 30, 0.35);
+            z-index: -1;
+        }
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+            position: relative;
+            z-index: 1;
+        }
+        .hero h1 span { color: #f1c40f; }
+        .hero p {
+            font-size: 20px;
+            font-weight: 400;
+            max-width: 800px;
+            letter-spacing: 1.5px;
+            padding: 12px 32px;
+            border-radius: 50px;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            border: 1px solid rgba(241, 196, 15, 0.2);
+            color: #ffcc00;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ============================================================
+           服务卡片
+           ============================================================ */
+        .services {
+            max-width: 1100px;
+            margin: 30px auto 20px;
+            padding: 40px 30px;
+            background: #ffffff;
+            border-radius: 32px;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.04);
+            position: relative;
+            z-index: 1;
+        }
+        .services h2 {
+            text-align: center;
+            font-size: 34px;
+            font-weight: 700;
+            color: #1a2a3a;
+            margin-bottom: 40px;
+            letter-spacing: 1px;
+        }
+        .services h2::after {
+            content: "";
+            display: block;
+            width: 70px;
+            height: 4px;
+            background: linear-gradient(90deg, #f1c40f, #d4a017);
+            margin: 12px auto 0;
+            border-radius: 4px;
+        }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 35px 28px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            border: 1px solid rgba(0, 0, 0, 0.02);
+            position: relative;
+            overflow: hidden;
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #f1c40f, #d4a017);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .card:hover::before { opacity: 1; }
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            border-color: #f1c40f;
+        }
+        .card .icon {
+            font-size: 52px;
+            margin-bottom: 12px;
+            display: inline-block;
+            background: #f8f9fa;
+            padding: 16px;
+            border-radius: 50%;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+            transition: transform 0.3s;
+        }
+        .card:hover .icon { transform: scale(1.08); }
+        .card h3 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a2a3a;
+            margin-bottom: 12px;
+        }
+        .card p {
+            color: #555;
+            font-size: 16px;
+            margin-bottom: 22px;
+            line-height: 1.7;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 32px;
+            background: linear-gradient(135deg, #f1c40f, #d4a017);
+            color: #1a2a3a;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(241, 196, 15, 0.3);
+            letter-spacing: 0.5px;
+        }
+        .btn:hover {
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0 8px 25px rgba(241, 196, 15, 0.4);
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            color: #fff;
+        }
+
+        /* ============================================================
+           工厂预览
+           ============================================================ */
+        .factory-preview {
+            max-width: 1100px;
+            margin: 20px auto 30px;
+            padding: 40px 30px;
+            background: #ffffff;
+            border-radius: 32px;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.04);
+            position: relative;
+            z-index: 1;
+        }
+        .factory-preview h2 {
+            text-align: center;
+            font-size: 34px;
+            font-weight: 700;
+            color: #1a2a3a;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+        .factory-preview h2::after {
+            content: "";
+            display: block;
+            width: 70px;
+            height: 4px;
+            background: linear-gradient(90deg, #f1c40f, #d4a017);
+            margin: 12px auto 0;
+            border-radius: 4px;
+        }
+        .factory-preview .row-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: #1a2a3a;
+            margin: 30px 0 16px 0;
+            text-align: center;
+        }
+        .image-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        .image-row img {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+            border-radius: 16px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 2px solid transparent;
+            background: #f8f9fa;
+            cursor: pointer;
+        }
+        .image-row img:hover {
+            transform: scale(1.04);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+            border-color: #f1c40f;
+        }
+        .factory-preview .btn-wrapper {
+            text-align: center;
+            margin: 30px 0 10px;
+        }
+
+        /* ============================================================
+           联系方式
+           ============================================================ */
+        .contact-section {
+            background: linear-gradient(145deg, #1a2a3a, #0f1a24);
+            color: #e8e8e8;
+            padding: 60px 20px 40px;
+            margin-top: 30px;
+            border-top: 4px solid #d4a017;
+            position: relative;
+            overflow: hidden;
+        }
+        .contact-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(212, 160, 23, 0.04) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .contact-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.6fr;
+            gap: 50px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        .contact-info h3 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 28px;
+            color: #f1c40f;
+            letter-spacing: 1px;
+            position: relative;
+            display: inline-block;
+        }
+        .contact-info h3::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: #f1c40f;
+            border-radius: 2px;
+        }
+        .contact-info p {
+            margin-bottom: 12px;
+            font-size: 17px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 6px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .contact-info .label {
+            font-weight: 600;
+            min-width: 80px;
+            color: #f1c40f;
+            letter-spacing: 0.5px;
+        }
+        .contact-info .label+span { word-break: break-word; }
+        /* ★ 社交图标（Facebook）：只有图标，无文字 */
+        .social-row { margin-top: 18px; display: flex; gap: 12px; }
+        .contact-info a.social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(241, 196, 15, 0.12);
+            border: 1px solid rgba(241, 196, 15, 0.35);
+            color: #f1c40f;
+            text-decoration: none;
+            transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+        }
+        .contact-info a.social-icon:hover {
+            background: #f1c40f;
+            color: #1a2a3a;
+            transform: translateY(-2px);
+            text-decoration: none;
+        }
+        .contact-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .contact-image img {
+            width: 100%;
+            max-width: 750px;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+            border: 2px solid rgba(241, 196, 15, 0.20);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            display: block;
+            cursor: pointer;
+        }
+        .contact-image img:hover {
+            transform: scale(1.03);
+            box-shadow: 0 16px 50px rgba(241, 196, 15, 0.25);
+            border-color: #f1c40f;
+        }
+
+        /* ============================================================
+           模态框（左右翻动画廊）
+           ============================================================ */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            animation: fadeIn 0.3s ease;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal-overlay .modal-content {
+            position: relative;
+            max-width: 90vw;
+            max-height: 90vh;
+            background: transparent;
+            border-radius: 16px;
+            cursor: default;
+            animation: scaleIn 0.25s ease;
+        }
+        .modal-overlay .modal-content img {
+            max-width: 90vw;
+            max-height: 85vh;
+            display: block;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+        .close-btn, .gallery-prev, .gallery-next {
+            position: absolute;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: none;
+            background: #d4a017;
+            color: #fff;
+            font-size: 22px;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+        }
+        .close-btn:hover, .gallery-prev:hover, .gallery-next:hover { background: #f1c40f; color: #1e2a3a; }
+        .close-btn { top: -55px; right: 0; }
+        .gallery-prev { left: -70px; top: 50%; transform: translateY(-50%); }
+        .gallery-next { right: -70px; top: 50%; transform: translateY(-50%); }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes scaleIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+        /* ============================================================
+           页脚
+           ============================================================ */
+        .footer-bottom {
+            text-align: center;
+            padding: 24px;
+            background: #09121c;
+            color: #7a8a9a;
+            font-size: 15px;
+            border-top: 1px solid #1e2c3a;
+            letter-spacing: 0.3px;
+        }
+        .footer-bottom a { color: #f1c40f; text-decoration: none; transition: color 0.3s; }
+        .footer-bottom a:hover { color: #ffffff; }
+
+        /* ============================================================
+           响应式
+           ============================================================ */
+        @media (max-width: 1024px) {
+            .image-row { grid-template-columns: repeat(3, 1fr); }
+            .image-row img { height: 300px; }
+            .contact-container { gap: 30px; }
+            .contact-image img { max-width: 600px; }
+        }
+
+        @media (max-width: 768px) {
+            /* 导航栏改为：汉堡靠左，左右信息分占两侧，Logo 和导航独占一行居中 */
+            /* 手机端取消吸顶：避免 151px 高的头部滚动时遮住下方分区标题 */
+            .top-bar { flex-wrap: wrap; padding: 4px 16px; min-height: 52px; align-items: center; gap: 6px; position: static; }
+            .hamburger { display: none; /* 修改：隐藏汉堡菜单 */ }
+            .top-left { flex: 1; order: 1; height: auto; padding: 0; justify-content: flex-start; font-size: 12px; gap: 4px; white-space: nowrap; letter-spacing: 0; }
+            .top-left .icon { font-size: 16px; }
+            .top-right { flex: 1; order: 2; height: auto; padding: 0; justify-content: flex-end; font-size: 12px; gap: 4px; white-space: nowrap; letter-spacing: 0; }
+            .top-right .icon { font-size: 16px; }
+            .top-center { flex: 1 1 100%; order: 3; margin: 4px 0 6px 0; gap: 2px; }
+            .logo-img { height: 38px; width: auto; max-width: 120px; }
+            /* 修改：将导航栏改为水平平铺显示 */
+            .nav-links { 
+                display: flex; 
+                flex-direction: row; 
+                justify-content: center; 
+                gap: 20px; 
+                width: 100%; 
+                max-height: none; 
+                overflow: visible; 
+                opacity: 1; 
+                padding-top: 8px; 
+                transition: none; 
+                order: 4; 
+                flex-basis: 100%; 
+                border-top: 1px solid rgba(0, 0, 0, 0.05); 
+                margin-top: 6px; 
+            }
+            .nav-links.open { max-height: none; opacity: 1; padding-top: 8px; }
+            .nav-links a { font-size: 16px; text-align: center; padding: 10px 0; border-bottom: none; }
+            .nav-links a:last-child { border-bottom: none; }
+            .nav-links a::after { display: block; }
+            .breadcrumb { font-size: 12px; padding: 0 16px; }
+            .hero { margin: 20px 16px 0; min-height: 40vh; border-radius: 24px; padding: 30px 16px; }
+            .hero h1 { font-size: 30px; }
+            .hero p { font-size: 16px; padding: 8px 18px; }
+            .services, .factory-preview { padding: 30px 20px; margin: 20px 16px; border-radius: 24px; }
+            .services h2, .factory-preview h2 { font-size: 28px; }
+            /* 手机端：服务卡片改双列，图片尺寸压缩，减少纵向滚动 */
+            .card-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+            .card { padding: 18px 12px; }
+            .card .icon { font-size: 34px; padding: 10px; margin-bottom: 8px; }
+            .card h3 { font-size: 16px; margin-bottom: 8px; }
+            .card p { font-size: 12.5px; margin-bottom: 14px; line-height: 1.5; }
+            .btn { padding: 9px 16px; font-size: 12.5px; }
+            .image-row { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+            .image-row img { height: 150px; }
+            .contact-container { grid-template-columns: 1fr; gap: 30px; text-align: left; }
+            /* ★★★ 修正：取消名片图片在前，让它显示在文字下方 ★★★ */
+            .contact-image { order: 0; }
+            .contact-image img { max-width: 85%; margin: 0 auto; }
+            .contact-section { padding: 40px 20px 30px; }
+            .contact-info p { flex-wrap: wrap; gap: 6px; }
+            .contact-info .label { min-width: 60px; }
+            .gallery-prev { left: 10px; }
+            .gallery-next { right: 10px; }
+        }
+
+        @media (max-width: 480px) {
+            .top-left, .top-right { font-size: 10px; min-width: 0; }
+            .top-left .icon, .top-right .icon { font-size: 12px; }
+            .logo-img { height: 31px; width: auto; max-width: 96px; }
+            .hamburger span { width: 20px; height: 2.5px; }
+            .nav-links a { font-size: 15px; }
+            .nav-links { gap: 15px; }
+            .hero { margin: 16px 12px 0; min-height: 35vh; border-radius: 20px; padding: 24px 12px; }
+            .hero h1 { font-size: 24px; }
+            .hero p { font-size: 14px; padding: 6px 14px; }
+            .services, .factory-preview { padding: 24px 16px; margin: 16px 12px; border-radius: 20px; }
+            .services h2, .factory-preview h2 { font-size: 24px; }
+            .btn { padding: 8px 14px; font-size: 12px; }
+            .image-row { grid-template-columns: 1fr 1fr; gap: 10px; }
+            .image-row img { height: 110px; }
+            .contact-image img { max-width: 95%; }
+        }
+        @media (max-width: 360px) {
+            .top-left, .top-right { font-size: 10px; }
+            .logo-img { height: 27px; width: auto; max-width: 84px; }
+            .image-row { grid-template-columns: 1fr 1fr; gap: 8px; }
+            .image-row img { height: 90px; }
+            .card { padding: 14px 10px; }
+            .card h3 { font-size: 15px; }
+            .card p { font-size: 12px; }
+            .card-grid { gap: 10px; }
+            .contact-image img { max-width: 100%; }
+        }
+    </style>
+    <link rel="stylesheet" href="assets/site-footer.css" />
+    <link rel="stylesheet" href="/assets/brand.css?v=9" />
+</head>
+<body>
+    <!-- ============================================================ 导航栏 ============================================================ -->
+    <header class="top-bar">
+        <button class="hamburger" id="hamburger" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+        <div class="top-left"><span class="icon">💬</span><span class="highlight">WhatsApp</span>: +86 18784776243</div>
+        <div class="top-center">
+            <img src="images_webp/LOGO-trim.webp" alt="SKMEI Watch Manufacturer Logo" class="logo-img" width="188" height="64" fetchpriority="high" decoding="async" />
+            <nav class="nav-links" id="navLinks">
+                <a href="/" class="active">Home</a>
+                <a href="products.html">Products</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </div>
+        <div class="top-right"><span class="icon">📧</span><span class="highlight">Email</span>: sales08@skmei.com</div>
+    </header>
+
+    <!-- ★ 面包屑 -->
+    <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li>›</li><li>Watch Manufacturer</li></ol></nav>
+
+    <!-- ============================================================ Banner ============================================================ -->
+    <section class="hero">
+        <h1>The <span>SKMEI</span> Watch Factory</h1>
+        <p>Our own factory &middot; 13,000 m&sup2; &middot; 300+ staff &middot; 1,000,000 watches a month &middot; Making SKMEI watches since 2009</p>
+        <div class="hero-cta">
+            <a class="hbtn hbtn-solid" href="products.html">Browse 500+ models</a>
+        </div>
+    </section>
+
+    <!-- 能力条（新增） -->
+    <!-- ============================================================ 服务卡片 ============================================================ -->
+    <!-- ============================================================ 服务（批发 + 定制：合成一块，两条路线，一张报价单） ============================================================ -->
+    <section class="services services-merged" id="services">
+        <p class="sec-eyebrow">How we work</p>
+        <h2>Wholesale and custom, from one production line</h2>
+        <p class="sec-lead">One factory, one production line &mdash; 1,000,000 watches a month. Wholesale and custom are two separate services for two different kinds of buyer: some partners buy SKMEI-branded stock, others order private label.</p>
+        <div class="svc-tracks">
+            <div class="svc-track">
+                <span class="svc-no">01</span>
+                <h3>Wholesale Service</h3>
+                <p class="svc-sub">Stock models, ready to ship</p>
+                <ul class="svc-list">
+                    <li>From 20 pcs, models and colours can be mixed</li>
+                    <li>Express air freight or sea freight, worldwide</li>
+                    <li>Supplied in SKMEI branding</li>
+                </ul>
+                <a href="products.html?service=wholesale" class="svc-link">Wholesale catalogue &rarr;</a>
+            </div>
+            <div class="svc-track">
+                <span class="svc-no">02</span>
+                <h3>Custom Service</h3>
+                <p class="svc-sub">Private label, OEM and ODM</p>
+                <ul class="svc-list">
+                    <li>Minimum order worked out from your quantity and requirements</li>
+                    <li>Six layers of customisation &mdash; see the list below</li>
+                    <li>Feasibility confirmed before production starts</li>
+                </ul>
+                <a href="products.html?service=custom" class="svc-link">Custom options &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ 12 款精选（墨蓝棚拍效果图，非白底） ============================================================ -->
+    <section class="showcase" id="showcase">
+        <p class="sec-eyebrow">The range</p>
+        <h2>Twelve models from several watch families</h2>
+        <p class="sec-lead">Men&rsquo;s quartz, women&rsquo;s quartz, mechanical, dual-movement and prayer watches &mdash; twelve examples from a catalogue of 500+ models that spans several watch families. Individual models and colours are discontinued or replaced over time, so confirm current availability before you plan an order.</p>
+        <div class="sc-rail" id="scRail" role="region" aria-label="Selected SKMEI models">
+            <div class="sc-track" id="scTrack">
+            <div class="sc-card">
+                <figure class="sc-fig"><img src="images_webp/index/showcase-9410.webp" alt="SKMEI 9410 men&rsquo;s quartz watch, steel case and bracelet, green plaid dial with day-date window" width="1000" height="1250" loading="lazy" /></figure>
+                <span class="sc-meta"><span class="sc-fam">Men&rsquo;s quartz</span><a class="sc-model" href="products/skmei-9410.html">SKMEI 9410</a></span>
+            </div>
+            <div class="sc-card">
+                <figure class="sc-fig"><img src="images_webp/index/showcase-9401.webp" alt="SKMEI 9401 men&rsquo;s quartz watch, gold-tone case and link bracelet, green dial with Arabic numerals" width="1000" height="1250" loading="lazy" /></figure>
+                <span class="sc-meta"><span class="sc-fam">Men&rsquo;s quartz</span><a class="sc-model" href="products/skmei-9401.html">SKMEI 9401</a></span>
+            </div>
+            <div class="sc-card">
+                <figure class="sc-fig"><img src="images_webp/index/showcase-2679.webp" alt="SKMEI 2679 men&rsquo;s quartz watch, rectangular steel case, white dial with small seconds" width="1000" height="1250" loading="lazy" /></figure>
+                <span class="sc-meta"><span class="sc-fam">Men&rsquo;s quartz</span><a class="sc-model" href="products/skmei-2679.html">SKMEI 2679</a></span>
+            </div>
+            <div class="sc-card">
+                <figure class="sc-fig"><img src="images_webp/index/showcase-1897.webp" alt="SKMEI 1897 women&rsquo;s quartz watch, rose-gold chronograph with three sub-dials and link bracelet" width="1000" height="1250" loading="lazy" /></figure>
+                <span class="sc-meta"><span class="sc-fam">Women&rsquo;s quartz</span><a class="sc-model" href="products/skmei-1897.html">SKMEI 1897</a></span>
+            </div>
+            <div class="sc-card">
+                <figure class="sc-fig"><img src="images_webp/index/showcase-9405.webp" alt="SKMEI 9405 women&rsquo;s quartz watch, steel case with stone-set bezel, navy dial" width="1000" height="1250" loading="lazy" /></figure>
+                <span class="sc-meta"><span class="sc-fam">Women&rsquo;s quartz</span><a class="sc-model" href="products/skmei-9405.html">SKMEI 9405</a></span>
+            </div>
+            <div class="sc-card">
+                <figure class="sc-fig"><img src="images_webp/index/showcase-2566.webp" alt="SKMEI 2566 women&rsquo;s quartz watch, rectangular steel case, white dial with date window" width="1000" height="1250" loading="lazy" /></figure>
+                <span class="sc-meta"><span class="sc-fam">Women&rsquo;s quartz</span><a class="sc-model" href="products/skmei-2566.html">SKMEI 2566</a></span>
+            </div>
+            <div class="sc-card">
+                <figure class="sc-fig"><img src="images_webp/index/showcase-9399.webp" alt="SKMEI 9399 mechanical watch, steel bracelet, blue world-map dial with city ring" width="1000" height="1250" loading="lazy" /></figure>
+                <span class="sc-meta"><span class="sc-fam">Mechanical</span><a class="sc-model" href="products/skmei-9399.html">SKMEI 9399</a></span>
+            </div>
+            <div class="sc-card">
+                <figure class="sc-fig"><img src="images_webp/index/showcase-9184.webp" alt="SKMEI 9184 mechanical watch, gold-tone cushion case with skeleton dial and milanese mesh bracelet" width="1000" height="1250" loading="lazy" /></figure>
+                <span class="sc-meta"><span class="sc-fam">Mechanical</span><a class="sc-model" href="products/skmei-9184.html">SKMEI 9184</a></span>
+            </div>
+            <div class="sc-card">
+                <figure class="sc-fig"><img src="images_webp/index/showcase-2229.webp" alt="SKMEI 2229 dual-movement watch, rectangular steel case, analogue sub-dial and two LCD displays" width="1000" height="1250" loading="lazy" /></figure>
+                <span class="sc-meta"><span class="sc-fam">Dual movement</span><a class="sc-model" href="products/skmei-2229.html">SKMEI 2229</a></span>
+            </div>
+            <div class="sc-card">
+                <figure class="sc-fig"><img src="images_webp/index/showcase-2621.webp" alt="SKMEI 2621 dual-movement watch, steel case and bracelet, black dial with three LCD windows" width="1000" height="1250" loading="lazy" /></figure>
+                <span class="sc-meta"><span class="sc-fam">Dual movement</span><a class="sc-model" href="products/skmei-2621.html">SKMEI 2621</a></span>
+            </div>
+            <div class="sc-card">
+                <figure class="sc-fig"><img src="images_webp/index/showcase-2591.webp" alt="SKMEI 2591 prayer watch, gold-tone rectangular case and bracelet, LCD dial with time, day and date" width="1000" height="1250" loading="lazy" /></figure>
+                <span class="sc-meta"><span class="sc-fam">Prayer</span><a class="sc-model" href="products/skmei-2591.html">SKMEI 2591</a></span>
+            </div>
+            <div class="sc-card">
+                <figure class="sc-fig"><img src="images_webp/index/showcase-2270.webp" alt="SKMEI 2270 prayer watch, round gold-tone case and bracelet, LCD dial with time, day and date" width="1000" height="1250" loading="lazy" /></figure>
+                <span class="sc-meta"><span class="sc-fam">Prayer</span><a class="sc-model" href="products/skmei-2270.html">SKMEI 2270</a></span>
+            </div>
+        
+            </div>
+        </div>
+        <div class="sc-foot"><a class="btn" href="products.html">See all 500+ models &rarr;</a></div>
+    </section>
+
+    <!-- ============================================================ 定制能力（墨蓝底，六层可定制） ============================================================ -->
+    <section class="custom-cap" id="customisation">
+        <div class="cc-inner">
+            <p class="sec-eyebrow">Customisation</p>
+            <h2>What we can put your name on</h2>
+            <p class="sec-lead">Six layers, from a printed logo to your own mould. Each layer is specified on its own, so you only change what you actually need.</p>
+            <div class="cc-body">
+                <ol class="cc-list">
+                    <li class="cc-item">
+                        <span class="cc-n">01</span>
+                        <div>
+                            <h3>Logo &amp; branding</h3>
+                            <p>Printed or applied on the dial, buckle, case back or crown. A clear logo image file is enough for simple logo customisation.</p>
+                            <span class="cc-send">Send &middot; logo file</span>
+                        </div>
+                    </li>
+                    <li class="cc-item">
+                        <span class="cc-n">02</span>
+                        <div>
+                            <h3>Dial &amp; hands</h3>
+                            <p>Dial colour and finish, printed scale, hour markers, and hand colour or shape.</p>
+                            <span class="cc-send">Send &middot; AI or CAD</span>
+                        </div>
+                    </li>
+                    <li class="cc-item">
+                        <span class="cc-n">03</span>
+                        <div>
+                            <h3>Movement</h3>
+                            <p>Quartz or mechanical, matched to the case and the hand set you choose.</p>
+                            <span class="cc-send">Send &middot; model reference</span>
+                        </div>
+                    </li>
+                    <li class="cc-item">
+                        <span class="cc-n">04</span>
+                        <div>
+                            <h3>Strap, buckle &amp; case</h3>
+                            <p>Steel, leather, silicone or mesh strap; buckle and case plating colour matched to your logo.</p>
+                            <span class="cc-send">Send &middot; AI or CAD</span>
+                        </div>
+                    </li>
+                    <li class="cc-item">
+                        <span class="cc-n">05</span>
+                        <div>
+                            <h3>Packaging</h3>
+                            <p>Both the watch and the box can be customised &mdash; the box is printed with your brand.</p>
+                            <span class="cc-send">Send &middot; artwork file</span>
+                        </div>
+                    </li>
+                    <li class="cc-item">
+                        <span class="cc-n">06</span>
+                        <div>
+                            <h3>Mould development &middot; ODM</h3>
+                            <p>A new case shape built from your drawing. Feasibility and minimum order are worked out from your drawing before production starts.</p>
+                            <span class="cc-send">Send &middot; 3D or CAD</span>
+                        </div>
+                    </li>
+                </ol>
+                <figure class="cc-board">
+                    <img src="images_webp/products/custom%20pic/custom3.webp" alt="OEM customisation parts menu: watch dial, watch hands, watch buckle, watch band and case back" width="800" height="800" loading="lazy" />
+                    <figcaption>The six layers we can customise &mdash; from logo to packaging.</figcaption>
+                </figure>
+            </div>
+            <div class="cc-note">
+                <p><strong>Stock watches carry the SKMEI logo.</strong> To sell under your own brand the order has to be produced as a customised run with your logo applied &mdash; that is what we call private label.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ 工厂预览 ============================================================ -->
+    <section class="factory-preview">
+        <h2>Factory Tour &amp; Certificates</h2>
+        <div class="row-title">🏅 Certificates</div>
+        <div class="image-row">
+            <img loading="lazy" loading="lazy" src="images_webp/index/BSCI.webp" alt="SKMEI BSCI certificate" onclick="openGallery(0)" />
+            <img loading="lazy" loading="lazy" src="images_webp/index/CE1.webp" alt="SKMEI CE certificate" onclick="openGallery(1)" />
+            <img loading="lazy" loading="lazy" src="images_webp/index/CE2.webp" alt="SKMEI CE certificate" onclick="openGallery(2)" />
+            <img loading="lazy" loading="lazy" src="images_webp/index/ISO.webp" alt="SKMEI ISO certificate" onclick="openGallery(3)" />
+        </div>
+        <div class="row-title">🌍 Global Customers</div>
+        <div class="image-row">
+            <img loading="lazy" loading="lazy" src="images_webp/index/factory 1.webp" alt="Assembly line" onclick="openGallery(4)" />
+            <img loading="lazy" loading="lazy" src="images_webp/index/factory 2.webp" alt="Quality control" onclick="openGallery(5)" />
+            <img loading="lazy" loading="lazy" src="images_webp/index/factory 3.webp" alt="Warehouse" onclick="openGallery(6)" />
+            <img loading="lazy" loading="lazy" src="images_webp/index/factory 4.webp" alt="Packaging" onclick="openGallery(7)" />
+        </div>
+        <div class="btn-wrapper"><a href="about.html#gallery" class="btn">View More Factory Photos →</a></div>
+    </section>
+
+    <!-- ============================================================ 联系方式 ============================================================ -->
+    <section class="contact-section" id="contact">
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>📍 Contact &amp; Address</h3>
+                <p><span class="label">Address</span> <span>Block C6 Wanyang Zhongchuang Industrial Park, 41 Dawang Road, Zhaoqing High-tech Zone, Sihui City, Guangdong Province, China</span></p>
+                <p><span class="label">WhatsApp</span> <span><a href="https://wa.me/8618784776243" target="_blank" rel="noopener">+86 18784776243</a></span></p>
+                <p><span class="label">Wechat</span> <span><a href="javascript:void(0)" onclick="copyWeChat(this)" data-copy="SKMEI_Briar" title="点击复制微信号">SKMEI_Briar</a></span></p>
+                <p><span class="label">Email</span> <span><a href="mailto:sales08@skmei.com">sales08@skmei.com</a></span></p>
+                <p><span class="label">Hours</span> <span>Mon-Fri 08:20 - 17:20 (Chinese Time)</span></p>
+                <div class="social-row">
+                    <a href="https://www.facebook.com/profile.php?id=61578859774396" target="_blank" rel="noopener" class="social-icon" aria-label="SKMEI on Facebook" title="SKMEI on Facebook">
+                        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.9h2.54V9.85c0-2.52 1.49-3.91 3.77-3.91 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.9h-2.34V22c4.78-.76 8.44-4.92 8.44-9.94z"/></svg>
+                    </a>
+                    <a href="https://www.instagram.com/skmeiwatchriar/" target="_blank" rel="noopener" class="social-icon" aria-label="SKMEI on Instagram" title="SKMEI on Instagram">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+                    </a>
+                </div>
+            </div>
+            <div class="contact-image">
+                <img loading="lazy" loading="lazy" src="images_webp/contact-card-new.webp" alt="SKMEI business card" onclick="openGallery(8)" />
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ 模态框 ============================================================ -->
+    <div class="modal-overlay" id="imageModal" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation();">
+            <button class="gallery-prev" onclick="changeGallery(-1)">❮</button>
+            <img loading="lazy" loading="lazy" id="modalImage" src="" alt="Gallery Image" />
+            <button class="gallery-next" onclick="changeGallery(1)">❯</button>
+            <button class="close-btn" onclick="closeModal()">✕</button>
+        </div>
+    </div>
+
+    <!-- ========================= 统一页脚 ========================= -->
+    <footer class="site-footer">
+        <div class="sf-inner">
+            <div class="sf-brand">
+                <img src="images_webp/LOGO-trim.webp" alt="SKMEI Watch Manufacturer" width="188" height="64" loading="lazy" decoding="async" />
+                <p>Watch manufacturer in China — 13,000 sqm factory, 300+ staff, ISO9001 / BSCI / CE certified. OEM/ODM and wholesale since 2009.</p>
+                <p class="sf-addr">Block C6 Wanyang Zhongchuang Industrial Park, 41 Dawang Road, Zhaoqing High-tech Zone, Guangdong, China</p>
+            </div>
+            <div class="sf-col">
+                <h3>Products</h3>
+                <ul>
+                    <li><a href="products.html">All Watches</a></li>
+                    <li><a href="products.html">Digital Watches</a></li>
+                    <li><a href="products.html">Quartz Watches</a></li>
+                    <li><a href="products.html">Dual Movement</a></li>
+                    <li><a href="products.html">Multi-Function</a></li>
+                </ul>
+            </div>
+            <div class="sf-col">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="about.html">About SKMEI</a></li>
+                    <li><a href="products.html?service=custom">Custom OEM/ODM</a></li>
+                    <li><a href="products.html?service=wholesale">Wholesale</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="sf-col">
+                <h3>Get in Touch</h3>
+                <ul class="sf-contact">
+                    <li><a href="mailto:sales08@skmei.com">sales08@skmei.com</a></li>
+                    <li><a href="https://wa.me/8618784776243" target="_blank" rel="noopener">WhatsApp +86 18784776243</a></li>
+                    <li>WeChat: SKMEI_Briar</li>
+                    <li><a href="https://www.facebook.com/profile.php?id=61578859774396" target="_blank" rel="noopener">Facebook</a></li>
+                    <li><a href="https://www.instagram.com/skmeiwatchriar/" target="_blank" rel="noopener">Instagram</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="sf-bottom">
+            <span>&copy; 2026 <strong>SKMEI Watch Manufacturing Co., Ltd.</strong> All rights reserved.</span>
+            <span class="sf-legal"><a href="privacy.html">Privacy Policy</a> &middot; <a href="sitemap.xml">Sitemap</a></span>
+        </div>
+    </footer>
+
+    <script>
+        // ========================= 汉堡菜单 =========================
+        document.addEventListener('DOMContentLoaded', function() {
+            var hamburger = document.getElementById('hamburger');
+            var navLinks = document.getElementById('navLinks');
+            hamburger.addEventListener('click', function(e) {
+                e.stopPropagation();
+                this.classList.toggle('active');
+                navLinks.classList.toggle('open');
+            });
+            navLinks.querySelectorAll('a').forEach(function(link) {
+                link.addEventListener('click', function() {
+                    hamburger.classList.remove('active');
+                    navLinks.classList.remove('open');
+                });
+            });
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.top-bar')) {
+                    hamburger.classList.remove('active');
+                    navLinks.classList.remove('open');
+                }
+            });
+        });
+        // ========================= 点击复制微信号 =========================
+        function copyWeChat(el) {
+            var text = el.getAttribute('data-copy');
+            function done() {
+                var old = el.textContent;
+                el.textContent = 'Copied';
+                setTimeout(function() { el.textContent = old; }, 1500);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(done).catch(function() { fallbackCopy(); });
+            } else {
+                fallbackCopy();
+            }
+            function fallbackCopy() {
+                var tmp = document.createElement('textarea');
+                tmp.value = text;
+                tmp.style.position = 'fixed';
+                tmp.style.opacity = '0';
+                document.body.appendChild(tmp);
+                tmp.select();
+                try { document.execCommand('copy'); } catch (e) {}
+                document.body.removeChild(tmp);
+                done();
+            }
+        }
+        // ========================= 画廊数据（9张） =========================
+        var galleryImages = [
+            "images_webp/index/BSCI.webp", "images_webp/index/CE1.webp", "images_webp/index/CE2.webp", "images_webp/index/ISO.webp",
+            "images_webp/index/factory 1.webp", "images_webp/index/factory 2.webp", "images_webp/index/factory 3.webp", "images_webp/index/factory 4.webp",
+            "images_webp/contact-card-new.webp"
+        ];
+        var currentGallery = 0;
+        function openGallery(index) { currentGallery = index; document.getElementById('modalImage').src = galleryImages[index]; document.getElementById('imageModal').classList.add('active'); document.body.style.overflow = 'hidden'; }
+        function changeGallery(step) { currentGallery += step; if (currentGallery < 0) currentGallery = galleryImages.length - 1; if (currentGallery >= galleryImages.length) currentGallery = 0; document.getElementById('modalImage').src = galleryImages[currentGallery]; }
+        function closeModal() { document.getElementById('imageModal').classList.remove('active'); document.body.style.overflow = ''; }
+        document.getElementById('imageModal').addEventListener('click', function(e) { if (e.target === this) closeModal(); });
+        document.addEventListener('keydown', function(e) { if (e.key === 'ArrowRight') changeGallery(1); if (e.key === 'ArrowLeft') changeGallery(-1); if (e.key === 'Escape') closeModal(); });
+    </script>
+    <script>
+        // ========================= 12 款海报：连续轮播（缓慢自动循环 + 悬停暂停 + 可手动拖动） =========================
+        (function () {
+            var rail = document.getElementById('scRail');
+            var track = document.getElementById('scTrack');
+            if (!rail || !track || !track.children.length) { return; }
+
+            var originals = Array.prototype.slice.call(track.children);
+            var count = originals.length;
+
+            // 复制两份同款卡片接在后面，位移到一组末尾时无缝回到开头
+            for (var r = 0; r < 2; r++) {
+                originals.forEach(function (card) {
+                    var clone = card.cloneNode(true);
+                    clone.className = 'sc-card sc-clone';
+                    clone.setAttribute('aria-hidden', 'true');
+                    var links = clone.querySelectorAll('a');
+                    for (var i = 0; i < links.length; i++) { links[i].setAttribute('tabindex', '-1'); }
+                    track.appendChild(clone);
+                });
+            }
+
+            var GAP = 20;
+            var wrap = 0;        // 一组卡片的宽度（含间隙），用于循环取模
+            var x = 0;           // 当前横向位移
+            var speed = 22;      // px / 秒：约 14 秒走完一张
+            var dragging = false, startX = 0, startOffset = 0, moved = 0, captured = false;
+            var hoverPaused = false;
+            var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+            var visible = true;
+            var last = 0;
+
+            function layout() {
+                var cols = window.innerWidth <= 640 ? 2 : (window.innerWidth <= 1024 ? 3 : 4);
+                var w = Math.max(140, (rail.clientWidth - GAP * (cols - 1)) / cols);
+                for (var i = 0; i < track.children.length; i++) { track.children[i].style.width = w + 'px'; }
+                wrap = count * (w + GAP);
+                x = ((x % wrap) + wrap) % wrap;
+                apply();
+            }
+
+            function apply() { track.style.transform = 'translate3d(' + (-x) + 'px,0,0)'; }
+
+            function tick(now) {
+                if (!last) { last = now; }
+                var dt = Math.min(0.05, (now - last) / 1000);
+                last = now;
+                if (!dragging && !hoverPaused && !reduced && visible) {
+                    x += speed * dt;
+                    if (x >= wrap) { x -= wrap; }
+                    apply();
+                }
+                window.requestAnimationFrame(tick);
+            }
+
+            // 鼠标悬停 / 键盘聚焦时暂停
+            rail.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { hoverPaused = true; } });
+            rail.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { hoverPaused = false; } });
+            // 后退回来（bfcache）时鼠标可能已经停在轮播上、不会再触发 pointerenter，这里按移动补一次判断
+            rail.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' && !dragging) { hoverPaused = true; } });
+            rail.addEventListener('focusin', function () { hoverPaused = true; });
+            rail.addEventListener('focusout', function () { hoverPaused = false; });
+
+            // 手动拖动，松手后回到自动流动，两个方向都能无边界循环
+            track.addEventListener('pointerdown', function (e) {
+                if (e.button && e.button !== 0) { return; }
+                dragging = true;
+                startX = e.clientX;
+                startOffset = x;
+                moved = 0;
+                captured = false;
+                track.classList.add('sc-dragging');
+            });
+            rail.addEventListener('pointermove', function (e) {
+                if (!dragging) { return; }
+                moved = Math.max(moved, Math.abs(e.clientX - startX));
+                // 只有真正拖动（超过 6px）后才捕获指针：捕获会把随后的 click 重定向到轨道本身，
+                // 那样单纯的点击就跳不到型号详情页了
+                if (moved > 6 && !captured) {
+                    captured = true;
+                    if (track.setPointerCapture) { try { track.setPointerCapture(e.pointerId); } catch (err) {} }
+                }
+                x = ((startOffset - (e.clientX - startX)) % wrap + wrap) % wrap;
+                apply();
+            });
+            function endDrag() {
+                if (!dragging) { return; }
+                dragging = false;
+                track.classList.remove('sc-dragging');
+            }
+            rail.addEventListener('pointerup', endDrag);
+            rail.addEventListener('pointercancel', endDrag);
+            window.addEventListener('pointerup', endDrag);
+
+            // 拖动之后松手不触发卡片里的链接
+            track.addEventListener('click', function (e) {
+                if (moved > 6) { e.preventDefault(); e.stopPropagation(); }
+            }, true);
+
+            // 不在视口内时停止移动，省 CPU / 电量
+            if (window.IntersectionObserver) {
+                new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; }, { threshold: 0 }).observe(rail);
+            }
+            document.addEventListener('visibilitychange', function () { visible = !document.hidden; });
+
+            var rt = null;
+            window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(layout, 150); });
+
+            layout();
+            window.requestAnimationFrame(tick);
+        })();
+    </script>
+<script src="/assets/inquiry.js?v=9"></script>
+</body>
+</html>
