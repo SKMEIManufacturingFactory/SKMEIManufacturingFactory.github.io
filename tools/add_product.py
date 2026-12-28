@@ -398,7 +398,8 @@ def sync_index_count(n):
     """首页的型号总数静态文字同步（data-catalogue-count 的默认值）"""
     p = os.path.join(ROOT, 'index.html')
     s = open(p, encoding='utf-8').read()
-    s2 = re.sub(r'(data-catalogue-count>)\d+(<)', lambda m: m.group(1) + str(n) + m.group(2), s)
+    shown = (str(n // 100) + '00+') if n >= 100 else str(n)
+    s2 = re.sub(r'(data-catalogue-count>)[^<]+(<)', lambda m: m.group(1) + shown + m.group(2), s)
     if s2 != s:
         open(p, 'w', encoding='utf-8').write(s2)
 
