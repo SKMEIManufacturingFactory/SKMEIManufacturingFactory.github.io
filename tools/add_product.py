@@ -216,12 +216,29 @@ def build_detail(p, spec, images):
                       for c in (p.get('colours') or []))
     t = re.sub(r'<div class="colors">.*?</div>', '<div class="colors">\n%s\n                    </div>' % chips, t, count=1, flags=re.S)
 
-    # --- 定制卡 ---
-    # 模板里已带站点标准的批发卡 + 定制阶梯表，这里不动阶梯表，只把 pd-note 末句补成本型号的起订量说明
-    old_note = '<p class="pd-note">Custom quantities are counted per colour and per model \u2014 they cannot be mixed across models.</p>'
-    if old_note not in t:
-        raise SystemExit('custom moq note not found in template')
-    t = t.replace(old_note, '<p class="pd-note">%s</p>' % esc(custom_note(p, spec)), 1)
+        # --- 定制卡 ---
+    # 电子表（cat 以 digital 开头）沿用站点既有规则：定制卡为「现货批发」说明卡，不列阶梯表；其余品类仍是阶梯表
+    if (p.get('cat') or '').startswith('digital'):
+        m_custom = re.search(r'<div class="moq-card custom">.*?</div>', t, re.S)
+        if not m_custom:
+            raise SystemExit('custom moq card not found in template')
+        stock_card = ('<div class="moq-card custom">\n'
+                      '                            <h3>Customisation</h3>\n'
+                      '                            <ul>\n'
+                      '                                <li>This range runs on stock wholesale</li>\n'
+                      '                                <li>Send your target quantity and the customisation you need</li>\n'
+                      '                                <li>We check it against your requirement and come back with the minimum order and the price</li>\n'
+                      '                            </ul>\n'
+                      '                            <p class="pd-note">Custom quantities are counted per colour and per model \u2014 they cannot be mixed across models.</p>\n'
+                      '                        </div>')
+        t = t[:m_custom.start()] + stock_card + t[m_custom.end():]
+        t = t.replace('>Customise this model</a>', '>Ask about customisation</a>')
+    else:
+        # 模板里已带站点标准的批发卡 + 定制阶梯表，这里不动阶梯表，只把 pd-note 末句补成本型号的起订量说明
+        old_note = '<p class="pd-note">Custom quantities are counted per colour and per model \u2014 they cannot be mixed across models.</p>'
+        if old_note not in t:
+            raise SystemExit('custom moq note not found in template')
+        t = t.replace(old_note, '<p class="pd-note">%s</p>' % esc(custom_note(p, spec)), 1)
 
     # 模板里残留的旧型号（面包屑、询价链接、加入清单按钮）一并换成新型号
     from urllib.parse import quote
