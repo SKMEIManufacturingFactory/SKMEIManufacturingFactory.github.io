@@ -805,7 +805,7 @@
         <h1>The <span>SKMEI</span> Watch Factory</h1>
         <p>Our own factory &middot; 13,000 m&sup2; &middot; 300+ staff &middot; 1,000,000 watches a month &middot; Making SKMEI watches since 2009</p>
         <div class="hero-cta">
-            <a class="hbtn hbtn-solid" href="products.html">Browse 500+ models</a>
+            <a class="hbtn hbtn-solid" href="products.html">Browse <span data-catalogue-count>612</span> models</a>
         </div>
     </section>
 
@@ -846,7 +846,7 @@
     <section class="showcase" id="showcase">
         <p class="sec-eyebrow">The range</p>
         <h2>Twelve models from several watch families</h2>
-        <p class="sec-lead">Men&rsquo;s quartz, women&rsquo;s quartz, mechanical, dual-movement and prayer watches &mdash; twelve examples from a catalogue of 500+ models that spans several watch families. Individual models and colours are discontinued or replaced over time, so confirm current availability before you plan an order.</p>
+        <p class="sec-lead">Men&rsquo;s quartz, women&rsquo;s quartz, mechanical, dual-movement and prayer watches &mdash; twelve examples from a catalogue of <span data-catalogue-count>612</span> models that spans several watch families. Individual models and colours are discontinued or replaced over time, so confirm current availability before you plan an order.</p>
         <div class="sc-rail" id="scRail" role="region" aria-label="Selected SKMEI models">
             <div class="sc-track" id="scTrack">
             <div class="sc-card">
@@ -900,7 +900,7 @@
         
             </div>
         </div>
-        <div class="sc-foot"><a class="btn" href="products.html">See all 500+ models &rarr;</a></div>
+        <div class="sc-foot"><a class="btn" href="products.html">See all <span data-catalogue-count>612</span> models &rarr;</a></div>
     </section>
 
     <!-- ============================================================ 定制能力（墨蓝底，六层可定制） ============================================================ -->
@@ -1244,6 +1244,17 @@
             window.requestAnimationFrame(tick);
         })();
     </script>
+<script>
+/* 首页型号总数：以 assets/products.json 的型号条数为准，产品新增或减少后自动跟着变 */
+(function () {
+    var els = document.querySelectorAll("[data-catalogue-count]");
+    if (!els.length || !window.fetch) { return; }
+    fetch("/assets/products.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+        if (!d || !d.products || !d.products.length) { return; }
+        for (var i = 0; i < els.length; i++) { els[i].textContent = d.products.length; }
+    }).catch(function () {});
+})();
+</script>
 <script src="/assets/inquiry.js?v=9"></script>
 </body>
 </html>

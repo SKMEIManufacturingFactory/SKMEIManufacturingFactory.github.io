@@ -384,6 +384,7 @@ def main():
         print('%d/%d  %s -> products/%s.html  |  %s' % (i, len(plan), r['model'], slug, add_sitemap(slug, r['added'])))
 
     json.dump(data, open(DATA, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    sync_index_count(len(data['products']))
     print('products.json: +%d（本批共 %d 个型号）' % (len(plan), len(plan)))
 
     # v31：顺便把新品写进 products.html 源码的 DETAIL_SLUGS 与 customNameMap
@@ -391,6 +392,15 @@ def main():
     print('products.html: DETAIL_SLUGS +%d %s | customNameMap +%d %s'
           % (len(a_slug), a_slug, len(a_name), a_name))
     print('done. 本地预览确认后，自己 push 或让 Agent push。')
+
+
+def sync_index_count(n):
+    """首页的型号总数静态文字同步（data-catalogue-count 的默认值）"""
+    p = os.path.join(ROOT, 'index.html')
+    s = open(p, encoding='utf-8').read()
+    s2 = re.sub(r'(data-catalogue-count>)\d+(<)', lambda m: m.group(1) + str(n) + m.group(2), s)
+    if s2 != s:
+        open(p, 'w', encoding='utf-8').write(s2)
 
 
 if __name__ == '__main__':
