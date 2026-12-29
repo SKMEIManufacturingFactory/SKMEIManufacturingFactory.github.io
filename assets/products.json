@@ -23,6 +23,7 @@
   "kids",
   "prayer",
   "couple",
+  "led",
   "multi-function-barometer",
   "multi-function-compass",
   "multi-function-pedometer",
@@ -695,17 +696,6 @@
    "model": "SKMEI 9389",
    "cat": "men-quartz-leather",
    "images": [
-    "images_webp/products/men-quartz-leather/13-1.webp",
-    "images_webp/products/men-quartz-leather/13-2.webp",
-    "images_webp/products/men-quartz-leather/13-3.webp",
-    "images_webp/products/men-quartz-leather/13-4.webp"
-   ],
-   "added": ""
-  },
-  {
-   "model": "SKMEI 9390",
-   "cat": "men-quartz-leather",
-   "images": [
     "images_webp/products/men-quartz-leather/14-1.webp",
     "images_webp/products/men-quartz-leather/14-2.webp",
     "images_webp/products/men-quartz-leather/14-3.webp",
@@ -714,7 +704,7 @@
    "added": ""
   },
   {
-   "model": "SKMEI 2586",
+   "model": "SKMEI 9390",
    "cat": "men-quartz-leather",
    "images": [
     "images_webp/products/men-quartz-leather/15-1.webp",
@@ -725,7 +715,7 @@
    "added": ""
   },
   {
-   "model": "SKMEI 2512",
+   "model": "SKMEI 2586",
    "cat": "men-quartz-leather",
    "images": [
     "images_webp/products/men-quartz-leather/16-1.webp",
@@ -736,7 +726,7 @@
    "added": ""
   },
   {
-   "model": "SKMEI 2115",
+   "model": "SKMEI 2512",
    "cat": "men-quartz-leather",
    "images": [
     "images_webp/products/men-quartz-leather/17-1.webp",
@@ -747,7 +737,7 @@
    "added": ""
   },
   {
-   "model": "SKMEI 9336",
+   "model": "SKMEI 2115",
    "cat": "men-quartz-leather",
    "images": [
     "images_webp/products/men-quartz-leather/18-1.webp",
@@ -758,7 +748,7 @@
    "added": ""
   },
   {
-   "model": "SKMEI 9327",
+   "model": "SKMEI 9336",
    "cat": "men-quartz-leather",
    "images": [
     "images_webp/products/men-quartz-leather/19-1.webp",
@@ -769,7 +759,7 @@
    "added": ""
   },
   {
-   "model": "SKMEI 9322",
+   "model": "SKMEI 9327",
    "cat": "men-quartz-leather",
    "images": [
     "images_webp/products/men-quartz-leather/20-1.webp",
@@ -780,7 +770,7 @@
    "added": ""
   },
   {
-   "model": "SKMEI 9282",
+   "model": "SKMEI 9322",
    "cat": "men-quartz-leather",
    "images": [
     "images_webp/products/men-quartz-leather/21-1.webp",
@@ -791,7 +781,7 @@
    "added": ""
   },
   {
-   "model": "SKMEI 9298",
+   "model": "SKMEI 9282",
    "cat": "men-quartz-leather",
    "images": [
     "images_webp/products/men-quartz-leather/22-1.webp",
@@ -802,7 +792,7 @@
    "added": ""
   },
   {
-   "model": "SKMEI 9300",
+   "model": "SKMEI 9298",
    "cat": "men-quartz-leather",
    "images": [
     "images_webp/products/men-quartz-leather/23-1.webp",
@@ -813,7 +803,7 @@
    "added": ""
   },
   {
-   "model": "SKMEI 9236",
+   "model": "SKMEI 9300",
    "cat": "men-quartz-leather",
    "images": [
     "images_webp/products/men-quartz-leather/24-1.webp",
@@ -824,7 +814,7 @@
    "added": ""
   },
   {
-   "model": "SKMEI 9213",
+   "model": "SKMEI 9236",
    "cat": "men-quartz-leather",
    "images": [
     "images_webp/products/men-quartz-leather/25-1.webp",
@@ -1630,17 +1620,6 @@
    "model": "SKMEI 9369/9370",
    "cat": "couple",
    "images": [
-    "images_webp/products/couple/02-1.webp",
-    "images_webp/products/couple/02-2.webp",
-    "images_webp/products/couple/02-3.webp",
-    "images_webp/products/couple/02-4.webp"
-   ],
-   "added": ""
-  },
-  {
-   "model": "SKMEI 9268/9264",
-   "cat": "couple",
-   "images": [
     "images_webp/products/couple/03-1.webp",
     "images_webp/products/couple/03-2.webp",
     "images_webp/products/couple/03-3.webp",
@@ -1649,13 +1628,24 @@
    "added": ""
   },
   {
-   "model": "SKMEI 9058",
+   "model": "SKMEI 9268/9264",
    "cat": "couple",
    "images": [
     "images_webp/products/couple/04-1.webp",
     "images_webp/products/couple/04-2.webp",
     "images_webp/products/couple/04-3.webp",
     "images_webp/products/couple/04-4.webp"
+   ],
+   "added": ""
+  },
+  {
+   "model": "SKMEI 9058",
+   "cat": "couple",
+   "images": [
+    "images_webp/products/couple/02-1.webp",
+    "images_webp/products/couple/02-2.webp",
+    "images_webp/products/couple/02-3.webp",
+    "images_webp/products/couple/02-4.webp"
    ],
    "added": ""
   },
@@ -12822,6 +12812,824 @@
     "Army Green",
     "Black / White",
     "Black / Black"
+   ]
+  },
+  {
+   "model": "SKMEI 2312",
+   "cat": "led",
+   "images": [
+    "images_webp/products/led/01-1.webp",
+    "images_webp/products/led/01-2.webp",
+    "images_webp/products/led/01-3.webp",
+    "images_webp/products/led/01-4.webp"
+   ],
+   "added": "2026-12-29",
+   "slug": "skmei-2312",
+   "type": "Digital watch",
+   "title": "SKMEI 2312 Digital Watch &ndash; Zinc alloy Case, 3 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Quartz"
+    ],
+    [
+     "Case material",
+     "Zinc alloy"
+    ],
+    [
+     "Case size",
+     "46.6 mm × 39.2 mm, 9 mm thick"
+    ],
+    [
+     "Total length",
+     "230 mm (steel strap) / 255 mm (leather strap)"
+    ],
+    [
+     "Watch window",
+     "Glass"
+    ],
+    [
+     "Strap",
+     "Stainless steel / leather, 24 mm wide"
+    ],
+    [
+     "Weight",
+     "111.2 g (steel strap) / 57.2 g (leather strap)"
+    ],
+    [
+     "Water resistance",
+     "3 ATM"
+    ],
+    [
+     "Functions",
+     "Time, date, LED light"
+    ]
+   ],
+   "colours": [
+    "Gold - Steel",
+    "Silver - Steel",
+    "Black - Steel",
+    "Gold - Leather",
+    "Silver - Leather",
+    "Black - Leather"
+   ]
+  },
+  {
+   "model": "SKMEI 2388",
+   "cat": "led",
+   "images": [
+    "images_webp/products/led/02-1.webp",
+    "images_webp/products/led/02-2.webp",
+    "images_webp/products/led/02-3.webp",
+    "images_webp/products/led/02-4.webp"
+   ],
+   "added": "2026-12-29",
+   "slug": "skmei-2388",
+   "type": "Digital watch",
+   "title": "SKMEI 2388 Digital Watch &ndash; Zinc alloy Case, 3 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Quartz"
+    ],
+    [
+     "Case material",
+     "Zinc alloy"
+    ],
+    [
+     "Case size",
+     "43.2 mm × 36 mm, 9 mm thick"
+    ],
+    [
+     "Total length",
+     "220 mm (steel strap) / 245 mm (leather strap)"
+    ],
+    [
+     "Watch window",
+     "Glass"
+    ],
+    [
+     "Strap",
+     "Stainless steel / leather, 22 mm wide"
+    ],
+    [
+     "Weight",
+     "106.5 g (steel strap) / 50.2 g (leather strap)"
+    ],
+    [
+     "Water resistance",
+     "3 ATM"
+    ],
+    [
+     "Functions",
+     "Time, date, LED light"
+    ]
+   ],
+   "colours": [
+    "Rose Gold - Steel",
+    "Gold - Steel",
+    "Silver - Steel",
+    "Black - Steel",
+    "Rose Gold - Leather",
+    "Gold - Leather",
+    "Silver - Leather",
+    "Black - Leather"
+   ]
+  },
+  {
+   "model": "SKMEI 0926",
+   "cat": "led",
+   "images": [
+    "images_webp/products/led/03-1.webp",
+    "images_webp/products/led/03-2.webp",
+    "images_webp/products/led/03-3.webp"
+   ],
+   "added": "2026-12-29",
+   "slug": "skmei-0926",
+   "type": "Digital watch",
+   "title": "SKMEI 0926 Digital Watch &ndash; Zinc alloy Case, 3 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "LED"
+    ],
+    [
+     "Case material",
+     "Zinc alloy"
+    ],
+    [
+     "Case size",
+     "51 mm × 30 mm"
+    ],
+    [
+     "Total length",
+     "230 mm"
+    ],
+    [
+     "Watch window",
+     "Not specified"
+    ],
+    [
+     "Strap",
+     "Zinc alloy"
+    ],
+    [
+     "Weight",
+     "145 g"
+    ],
+    [
+     "Water resistance",
+     "3 ATM"
+    ],
+    [
+     "Functions",
+     "Time, night light, date"
+    ]
+   ],
+   "colours": [
+    "Black",
+    "Silver"
+   ]
+  },
+  {
+   "model": "SKMEI 1179",
+   "cat": "led",
+   "images": [
+    "images_webp/products/led/04-1.webp",
+    "images_webp/products/led/04-2.webp",
+    "images_webp/products/led/04-3.webp"
+   ],
+   "added": "2026-12-29",
+   "slug": "skmei-1179",
+   "type": "Digital watch",
+   "title": "SKMEI 1179 Digital Watch &ndash; Zinc alloy Case, 5 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Digital"
+    ],
+    [
+     "Case material",
+     "Zinc alloy"
+    ],
+    [
+     "Case size",
+     "51 mm × 32 mm, 15 mm thick"
+    ],
+    [
+     "Total length",
+     "195 mm (adjustable)"
+    ],
+    [
+     "Watch window",
+     "Not specified"
+    ],
+    [
+     "Strap",
+     "Zinc alloy"
+    ],
+    [
+     "Weight",
+     "145 g"
+    ],
+    [
+     "Water resistance",
+     "5 ATM"
+    ],
+    [
+     "Functions",
+     "Time, boot animation"
+    ]
+   ],
+   "colours": [
+    "Silver",
+    "Black"
+   ]
+  },
+  {
+   "model": "SKMEI 1579",
+   "cat": "led",
+   "images": [
+    "images_webp/products/led/05-1.webp",
+    "images_webp/products/led/05-2.webp",
+    "images_webp/products/led/05-3.webp",
+    "images_webp/products/led/05-4.webp"
+   ],
+   "added": "2026-12-29",
+   "slug": "skmei-1579",
+   "type": "Digital watch",
+   "title": "SKMEI 1579 Digital Watch &ndash; Zinc alloy Case, 3 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Digital"
+    ],
+    [
+     "Case material",
+     "Zinc alloy"
+    ],
+    [
+     "Case size",
+     "42 mm wide × 9 mm thick"
+    ],
+    [
+     "Total length",
+     "220 mm"
+    ],
+    [
+     "Watch window",
+     "Glass"
+    ],
+    [
+     "Strap",
+     "Stainless steel, 18 mm wide"
+    ],
+    [
+     "Weight",
+     "95 g"
+    ],
+    [
+     "Water resistance",
+     "3 ATM"
+    ],
+    [
+     "Functions",
+     "Time, date, LED light"
+    ]
+   ],
+   "colours": [
+    "Rose Gold",
+    "Gold",
+    "Silver",
+    "Black"
+   ]
+  },
+  {
+   "model": "SKMEI 1550",
+   "cat": "led",
+   "images": [
+    "images_webp/products/led/06-1.webp",
+    "images_webp/products/led/06-2.webp",
+    "images_webp/products/led/06-3.webp",
+    "images_webp/products/led/06-4.webp"
+   ],
+   "added": "2026-12-29",
+   "slug": "skmei-1550",
+   "type": "Digital watch",
+   "title": "SKMEI 1550 Digital Watch &ndash; Zinc alloy Case, 3 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Digital"
+    ],
+    [
+     "Case material",
+     "Zinc alloy"
+    ],
+    [
+     "Case size",
+     "42 mm wide × 9 mm thick"
+    ],
+    [
+     "Total length",
+     "220 mm"
+    ],
+    [
+     "Watch window",
+     "Glass"
+    ],
+    [
+     "Strap",
+     "Stainless steel, 20 mm wide"
+    ],
+    [
+     "Weight",
+     "93 g"
+    ],
+    [
+     "Water resistance",
+     "3 ATM"
+    ],
+    [
+     "Functions",
+     "Time, date, LED light"
+    ]
+   ],
+   "colours": [
+    "Rose Gold",
+    "Gold",
+    "Silver",
+    "Black"
+   ]
+  },
+  {
+   "model": "SKMEI 1589",
+   "cat": "led",
+   "images": [
+    "images_webp/products/led/07-1.webp",
+    "images_webp/products/led/07-2.webp",
+    "images_webp/products/led/07-3.webp",
+    "images_webp/products/led/07-4.webp"
+   ],
+   "added": "2026-12-29",
+   "slug": "skmei-1589",
+   "type": "Digital watch",
+   "title": "SKMEI 1589 Digital Watch &ndash; Zinc alloy Case, 3 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Digital"
+    ],
+    [
+     "Case material",
+     "Zinc alloy"
+    ],
+    [
+     "Case size",
+     "36 mm wide × 9 mm thick"
+    ],
+    [
+     "Total length",
+     "265 mm"
+    ],
+    [
+     "Watch window",
+     "Glass"
+    ],
+    [
+     "Strap",
+     "Stainless steel, 16 mm wide"
+    ],
+    [
+     "Weight",
+     "58 g"
+    ],
+    [
+     "Water resistance",
+     "3 ATM"
+    ],
+    [
+     "Functions",
+     "Time, date, LED light"
+    ]
+   ],
+   "colours": [
+    "Rose Gold",
+    "Silver",
+    "Black"
+   ]
+  },
+  {
+   "model": "SKMEI 1669",
+   "cat": "led",
+   "images": [
+    "images_webp/products/led/08-1.webp",
+    "images_webp/products/led/08-2.webp",
+    "images_webp/products/led/08-3.webp",
+    "images_webp/products/led/08-4.webp"
+   ],
+   "added": "2026-12-29",
+   "slug": "skmei-1669",
+   "type": "Digital watch",
+   "title": "SKMEI 1669 Digital Watch &ndash; Zinc alloy Case, 3 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Digital"
+    ],
+    [
+     "Case material",
+     "Zinc alloy"
+    ],
+    [
+     "Case size",
+     "32 mm wide × 9 mm thick"
+    ],
+    [
+     "Total length",
+     "210 mm"
+    ],
+    [
+     "Watch window",
+     "Glass"
+    ],
+    [
+     "Strap",
+     "Stainless steel, 12 mm wide"
+    ],
+    [
+     "Weight",
+     "59 g"
+    ],
+    [
+     "Water resistance",
+     "3 ATM"
+    ],
+    [
+     "Functions",
+     "Time, date, LED light"
+    ]
+   ],
+   "colours": [
+    "Rose Gold",
+    "Gold",
+    "Silver",
+    "Black"
+   ]
+  },
+  {
+   "model": "SKMEI 1697",
+   "cat": "led",
+   "images": [
+    "images_webp/products/led/09-1.webp",
+    "images_webp/products/led/09-2.webp",
+    "images_webp/products/led/09-3.webp",
+    "images_webp/products/led/09-4.webp"
+   ],
+   "added": "2026-12-29",
+   "slug": "skmei-1697",
+   "type": "Digital watch",
+   "title": "SKMEI 1697 Digital Watch &ndash; Zinc alloy Case, 3 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Electronic"
+    ],
+    [
+     "Case material",
+     "Zinc alloy"
+    ],
+    [
+     "Case size",
+     "52 mm × 20 mm, 9 mm thick"
+    ],
+    [
+     "Total length",
+     "270 mm"
+    ],
+    [
+     "Watch window",
+     "Glass"
+    ],
+    [
+     "Strap",
+     "Stainless steel, 13 mm wide"
+    ],
+    [
+     "Weight",
+     "43 g"
+    ],
+    [
+     "Water resistance",
+     "3 ATM"
+    ],
+    [
+     "Functions",
+     "Time, date"
+    ]
+   ],
+   "colours": [
+    "Rose Gold",
+    "Gold",
+    "Silver",
+    "Black"
+   ]
+  },
+  {
+   "model": "SKMEI 2728",
+   "cat": "multi-function-pedometer",
+   "images": [
+    "images_webp/products/multi-function-pedometer/03-1.webp",
+    "images_webp/products/multi-function-pedometer/03-2.webp",
+    "images_webp/products/multi-function-pedometer/03-3.webp",
+    "images_webp/products/multi-function-pedometer/03-4.webp"
+   ],
+   "added": "2026-12-29",
+   "slug": "skmei-2728",
+   "type": "Digital watch",
+   "title": "SKMEI 2728 Digital Watch &ndash; ABS Case, 5 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Digital"
+    ],
+    [
+     "Case material",
+     "ABS"
+    ],
+    [
+     "Case size",
+     "43.7 mm wide × 12.2 mm thick"
+    ],
+    [
+     "Total length",
+     "245 mm"
+    ],
+    [
+     "Watch window",
+     "Resin"
+    ],
+    [
+     "Strap",
+     "Silica gel, 27 mm wide"
+    ],
+    [
+     "Weight",
+     "49 g"
+    ],
+    [
+     "Water resistance",
+     "5 ATM"
+    ],
+    [
+     "Functions",
+     "Time, week, date, data, pedometer, calorie, mileage, distance, stop watch, countdown, EL light, metronome, 12/24 hour clock"
+    ]
+   ],
+   "colours": [
+    "White - Transparent",
+    "Green - Transparent",
+    "Orange - Transparent",
+    "Apricot - Transparent",
+    "White",
+    "Black / Blue",
+    "Black / Army Green",
+    "Black"
+   ]
+  },
+  {
+   "model": "SKMEI 2750",
+   "cat": "multi-function-solar",
+   "images": [
+    "images_webp/products/multi-function-solar/06-1.webp",
+    "images_webp/products/multi-function-solar/06-2.webp",
+    "images_webp/products/multi-function-solar/06-3.webp",
+    "images_webp/products/multi-function-solar/06-4.webp"
+   ],
+   "added": "2026-12-29",
+   "slug": "skmei-2750",
+   "type": "Digital watch",
+   "title": "SKMEI 2750 Digital Watch &ndash; ABS Case, 5 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Digital"
+    ],
+    [
+     "Case material",
+     "ABS"
+    ],
+    [
+     "Case size",
+     "47.8 mm wide × 16.8 mm thick"
+    ],
+    [
+     "Total length",
+     "240 mm"
+    ],
+    [
+     "Watch window",
+     "Resin"
+    ],
+    [
+     "Strap",
+     "Silica gel, 30 mm wide"
+    ],
+    [
+     "Weight",
+     "57.6 g"
+    ],
+    [
+     "Water resistance",
+     "5 ATM"
+    ],
+    [
+     "Functions",
+     "Time, chrono, alarm, date, week, EL light, 12/24 hour clock, solar energy"
+    ]
+   ],
+   "colours": [
+    "Green - Transparent",
+    "Red - Transparent",
+    "Blue - Transparent",
+    "Black / Silver",
+    "Black / Orange",
+    "Black / Blue",
+    "Black / Green",
+    "Black - White",
+    "Black - Black"
+   ]
+  },
+  {
+   "model": "SKMEI 2563",
+   "cat": "multi-function-solar",
+   "images": [
+    "images_webp/products/multi-function-solar/07-1.webp",
+    "images_webp/products/multi-function-solar/07-2.webp",
+    "images_webp/products/multi-function-solar/07-3.webp",
+    "images_webp/products/multi-function-solar/07-4.webp"
+   ],
+   "added": "2026-12-29",
+   "slug": "skmei-2563",
+   "type": "Digital watch",
+   "title": "SKMEI 2563 Digital Watch &ndash; Zinc alloy Case, 3 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Digital"
+    ],
+    [
+     "Case material",
+     "Zinc alloy"
+    ],
+    [
+     "Case size",
+     "37.8 mm wide × 13 mm thick"
+    ],
+    [
+     "Total length",
+     "255 mm"
+    ],
+    [
+     "Watch window",
+     "Glass"
+    ],
+    [
+     "Strap",
+     "Silica gel, 21.8 mm wide"
+    ],
+    [
+     "Weight",
+     "78.3 g"
+    ],
+    [
+     "Water resistance",
+     "3 ATM"
+    ],
+    [
+     "Functions",
+     "Solar power, time, stopwatch, alarm, date, week, EL light, 12/24 hour clock"
+    ]
+   ],
+   "colours": [
+    "Gold",
+    "Silver",
+    "Black"
+   ]
+  },
+  {
+   "model": "SKMEI 2277",
+   "cat": "prayer",
+   "images": [
+    "images_webp/products/prayer/18-1.webp",
+    "images_webp/products/prayer/18-2.webp",
+    "images_webp/products/prayer/18-3.webp",
+    "images_webp/products/prayer/18-4.webp"
+   ],
+   "added": "2026-12-29",
+   "slug": "skmei-2277",
+   "type": "Digital watch",
+   "title": "SKMEI 2277 Digital Watch &ndash; Zinc alloy Case, 3 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Digital"
+    ],
+    [
+     "Case material",
+     "Zinc alloy"
+    ],
+    [
+     "Case size",
+     "40.7 mm × 33 mm, 11.9 mm thick"
+    ],
+    [
+     "Total length",
+     "220 mm"
+    ],
+    [
+     "Watch window",
+     "Glass"
+    ],
+    [
+     "Strap",
+     "Stainless steel, 20 mm wide"
+    ],
+    [
+     "Weight",
+     "112.1 g"
+    ],
+    [
+     "Water resistance",
+     "3 ATM"
+    ],
+    [
+     "Functions",
+     "Pilgrimage time reminder, Qibla name display, Qibla direction, religious month, religious day, Gregorian calendar, Hijri calendar, city data, summer time, bookmark, language selection, volume adjustment, remaining battery time, chrono, alarm, date, week, EL light, 12/24 hour clock"
+    ]
+   ],
+   "colours": [
+    "Gold",
+    "Silver",
+    "Black"
+   ]
+  },
+  {
+   "model": "SKMEI 2200",
+   "cat": "prayer",
+   "images": [
+    "images_webp/products/prayer/19-1.webp",
+    "images_webp/products/prayer/19-2.webp",
+    "images_webp/products/prayer/19-3.webp",
+    "images_webp/products/prayer/19-4.webp"
+   ],
+   "added": "2026-12-29",
+   "slug": "skmei-2200",
+   "type": "Digital watch",
+   "title": "SKMEI 2200 Digital Watch &ndash; Zinc alloy Case, 3 ATM Water Resistant",
+   "specs": [
+    [
+     "Movement",
+     "Digital"
+    ],
+    [
+     "Case material",
+     "Zinc alloy"
+    ],
+    [
+     "Case size",
+     "38.7 mm wide × 10 mm thick"
+    ],
+    [
+     "Total length",
+     "235 mm"
+    ],
+    [
+     "Watch window",
+     "Glass"
+    ],
+    [
+     "Strap",
+     "Stainless steel, 21 mm wide"
+    ],
+    [
+     "Weight",
+     "79.2 g"
+    ],
+    [
+     "Water resistance",
+     "3 ATM"
+    ],
+    [
+     "Functions",
+     "Pilgrimage time reminder, Qibla name display, Qibla direction, religious month, religious day, Gregorian calendar, Hijri calendar, city data, summer time, bookmark, language selection, volume adjustment, remaining battery time, chrono, alarm, date, week, EL light, 12/24 hour clock"
+    ]
+   ],
+   "colours": [
+    "Rose Gold",
+    "Gold",
+    "Silver",
+    "Black"
    ]
   }
  ]

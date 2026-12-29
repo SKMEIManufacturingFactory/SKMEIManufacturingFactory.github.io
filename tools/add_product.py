@@ -71,6 +71,12 @@ def build_desc(p, spec):
     win = spec.get('Watch window', '')
     strap = spec.get('Strap', '').split(',')[0].strip().split(',')[0].strip()
     wr = spec.get('Water resistance', '')
+    # 参数图没写的项（写作 Not specified）不进 meta description，避免出现 "Not specified window" 这类句子
+    _skip = ('not specified', 'n/a', '-', 'none')
+    case = '' if case.strip().lower() in _skip else case
+    win = '' if win.strip().lower() in _skip else win
+    strap = '' if strap.strip().lower() in _skip else strap
+    wr = '' if wr.strip().lower() in _skip else wr
     cols = len(p.get('colours') or [])
     bits = []
     if case:
@@ -90,7 +96,10 @@ def build_desc(p, spec):
         custom_rule = 'customisation from 200 pcs per colour'
     else:
         custom_rule = 'customisation quoted per requirement'
-    tail = 'Wholesale from 20 pcs, %s.' % custom_rule
+    if (p.get('cat') or '') == 'led':
+        tail = 'Wholesale from 20 pcs.'
+    else:
+        tail = 'Wholesale from 20 pcs, %s.' % custom_rule
     if cols:
         tail = '%d colours. %s' % (cols, tail)
     head = '%s %s' % (p['model'], p.get('type', '').strip() or 'watch')
@@ -217,8 +226,32 @@ def build_detail(p, spec, images):
     t = re.sub(r'<div class="colors">.*?</div>', '<div class="colors">\n%s\n                    </div>' % chips, t, count=1, flags=re.S)
 
         # --- 定制卡 ---
-    # 电子表（cat 以 digital 开头）沿用站点既有规则：定制卡为「现货批发」说明卡，不列阶梯表；其余品类仍是阶梯表
-    if (p.get('cat') or '').startswith('digital'):
+    # 电子表（digital*）与多功能（multi-function*）沿用站点既有规则：定制卡为「现货批发」说明卡，不列阶梯表；其余品类仍是阶梯表
+    cat = (p.get('cat') or '')
+    if cat == 'led':
+        # LED 不做定制：去掉定制阶梯卡和「Ask about customisation」按钮，询价区只留批发卡（单列铺满）
+        t, n1 = re.subn(r'\r?\n\s*<div class="moq-card custom">.*?</div>', '', t, count=1, flags=re.S)
+        t, n2 = re.subn(r'\r?\n\s*<a class="pd-cta pd-cta-alt"[^>]*>[^<]*</a>', '', t, count=1)
+        if n1 != 1 or n2 != 1:
+            raise SystemExit('led: custom card / custom button not found in template (%d/%d)' % (n1, n2))
+        t = t.replace('<div class="moq-two">', '<div class="moq-two" style="grid-template-columns: 1fr;">', 1)
+    elif cat == 'prayer':
+        # 朝拜表沿用站点既有规则：定制卡为「Customisation enquiry」逐案询价卡，不列阶梯表
+        m_custom = re.search(r'<div class="moq-card custom">.*?</div>', t, re.S)
+        if not m_custom:
+            raise SystemExit('custom moq card not found in template')
+        prayer_card = ('<div class="moq-card custom">\n'
+                       '                            <h3>Customisation enquiry</h3>\n'
+                       '                            <ul>\n'
+                       '                                <li>Functions, dial, logo, packing &mdash; tell us what you need</li>\n'
+                       '                                <li>We review every request individually</li>\n'
+                       '                                <li>We come back with what we can produce and the minimum quantity for your case</li>\n'
+                       '                            </ul>\n'
+                       '                            <p class="pd-note">Minimum quantities on this range depend on the change you ask for, so we quote them per project rather than publishing one number.</p>\n'
+                       '                        </div>')
+        t = t[:m_custom.start()] + prayer_card + t[m_custom.end():]
+        t = t.replace('>Customise this model</a>', '>Customisation enquiry</a>')
+    elif cat.startswith('digital') or cat.startswith('multi-function'):
         m_custom = re.search(r'<div class="moq-card custom">.*?</div>', t, re.S)
         if not m_custom:
             raise SystemExit('custom moq card not found in template')
