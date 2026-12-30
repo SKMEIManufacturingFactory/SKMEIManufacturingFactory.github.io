@@ -13,6 +13,56 @@
     var KEY = 'skmei_inquiry_v1';
     var MAX = 40;
 
+    /* ---------- 界面提示按页面语种显示（EN / ES / AR） ---------- */
+    var LANG = (document.documentElement.getAttribute('lang') || 'en').toLowerCase().slice(0, 2);
+    var DICT = {
+        en: {
+            listFull: 'List is full (max {n} models).',
+            pickOne: 'Please select at least one colour first.',
+            pickOnProduct: 'Please select a colour on the product page first.',
+            added: '{model} added',
+            qtyUp: '{model} — quantity increased',
+            hasOther: '{model} — already in the list in other colours; choose a colour on its product page',
+            mixed: '{model} — {a} colour(s) added, {u} quantity increased',
+            coloursAdded: '{model} · {n} colours added',
+            oneAdded: '{model} · {c} added',
+            bar: 'Inquiry list',
+            barAria: 'Open inquiry list'
+        },
+        es: {
+            listFull: 'La lista está llena (máximo {n} modelos).',
+            pickOne: 'Selecciona al menos un color primero.',
+            pickOnProduct: 'Selecciona un color en la página del producto primero.',
+            added: '{model} añadido',
+            qtyUp: '{model} — cantidad aumentada',
+            hasOther: '{model} — ya está en la lista con otros colores; elige un color en su página de producto',
+            mixed: '{model} — {a} color(es) añadido(s), {u} cantidad aumentada',
+            coloursAdded: '{model} · {n} colores añadidos',
+            oneAdded: '{model} · {c} añadido',
+            bar: 'Lista de consulta',
+            barAria: 'Abrir lista de consulta'
+        },
+        ar: {
+            listFull: 'القائمة ممتلئة (الحد الأقصى {n} طراز).',
+            pickOne: 'يرجى اختيار لون واحد على الأقل أولاً.',
+            pickOnProduct: 'يرجى اختيار اللون في صفحة المنتج أولاً.',
+            added: '{model} تمت الإضافة',
+            qtyUp: '{model} — تمت زيادة الكمية',
+            hasOther: '{model} — مضاف في القائمة بألوان أخرى؛ اختر اللون من صفحة المنتج',
+            mixed: '{model} — تمت إضافة {a} لون وزيادة كمية {u}',
+            coloursAdded: '{model} · تمت إضافة {n} ألوان',
+            oneAdded: '{model} · تمت إضافة {c}',
+            bar: 'قائمة الاستفسار',
+            barAria: 'فتح قائمة الاستفسار'
+        }
+    };
+    var TXT = DICT[LANG] || DICT.en;
+    function T(key, map) {
+        var s = TXT[key] || DICT.en[key] || '';
+        if (!map) return s;
+        return s.replace(/\{(\w+)\}/g, function (m, k) { return map[k] !== undefined ? map[k] : m; });
+    }
+
     /* 颜色/数量规整：清单里一行 = 型号 + 一个颜色（或空颜色）。
        只有 同型号 + 同颜色 才合并成一行（数量相加）；不同颜色各占一行，各自填数量。 */
     function normColour(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
@@ -96,7 +146,7 @@
             }
             if (same.length) { return 'needcolour'; }
         }
-        if (list.length >= MAX) { toast('List is full (max ' + MAX + ' models).'); return false; }
+        if (list.length >= MAX) { toast(T('listFull', { n: MAX })); return false; }
         list.push({ model: name, colour: colour, qty: Number(qty) || 0 });
         write(list);
         return 'added';
@@ -135,10 +185,10 @@
             bar = document.createElement('a');
             bar.className = 'sk-cart';
             bar.href = '/inquiry.html';
-            bar.setAttribute('aria-label', 'Open inquiry list');
+            bar.setAttribute('aria-label', T('barAria'));
             document.body.appendChild(bar);
         }
-        bar.innerHTML = '<span class="sk-cart-icon">&#128203;</span><span class="sk-cart-text">Inquiry list</span><span class="sk-cart-n">' + n + '</span>';
+        bar.innerHTML = '<span class="sk-cart-icon">&#128203;</span><span class="sk-cart-text">' + T('bar') + '</span><span class="sk-cart-n">' + n + '</span>';
         bar.classList.toggle('on', n > 0);
         bar.setAttribute('data-count', String(n));
         avoidContactBar();
@@ -163,7 +213,7 @@
 
     /* ---------- 未选颜色提示 ---------- */
     function needColour() {
-        toast('Please select at least one colour first.');
+        toast(T('pickOne'));
         var box = document.querySelector('.colors');
         if (box) {
             box.classList.remove('need-colour');
@@ -193,14 +243,14 @@
             if (document.querySelector('.color-chip')) { needColour(); return; }
             // 列表页卡片上的 +Inquiry 没有颜色可选：提示去产品页选颜色
             if (!(btn.closest && btn.closest('.pd-info'))) {
-                toast('Please select a colour on the product page first.');
+                toast(T('pickOnProduct'));
                 return;
             }
             // 没有颜色可选的详情页（如不锈钢旧模板）：允许不带颜色加入
             var r0 = add(model, '', 0);
-            if (r0 === 'added') { toast(model + ' added'); }
-            else if (r0 === 'updated') { toast(model + ' — quantity increased'); }
-            else if (r0 === 'needcolour') { toast(model + ' — already in the list in other colours; choose a colour on its product page'); }
+            if (r0 === 'added') { toast(T('added', { model: model })); }
+            else if (r0 === 'updated') { toast(T('qtyUp', { model: model })); }
+            else if (r0 === 'needcolour') { toast(T('hasOther', { model: model })); }
             return;
         }
 
@@ -210,9 +260,9 @@
             if (r === 'added') { added++; } else if (r === 'updated' || r === 'colours') { updated++; }
         });
         if (!added && !updated) { return; }
-        if (added && updated) { toast(model + ' — ' + added + ' colour(s) added, ' + updated + ' quantity increased'); }
-        else if (added) { toast(picked.length > 1 ? model + ' · ' + picked.length + ' colours added' : model + ' · ' + picked[0] + ' added'); }
-        else { toast(model + ' — quantity increased'); }
+        if (added && updated) { toast(T('mixed', { model: model, a: added, u: updated })); }
+        else if (added) { toast(picked.length > 1 ? T('coloursAdded', { model: model, n: picked.length }) : T('oneAdded', { model: model, c: picked[0] })); }
+        else { toast(T('qtyUp', { model: model })); }
     });
 
     /* ---------- 样式 ---------- */

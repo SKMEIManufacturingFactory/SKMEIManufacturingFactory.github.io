@@ -1262,7 +1262,7 @@
             var target = el.querySelector('[data-copy-label]') || el;
             function done() {
                 var old = target.textContent;
-                target.textContent = 'تم النسخ';
+                target.textContent = (document.documentElement.lang || 'en').toLowerCase().indexOf('es') === 0 ? 'Copiado' : ((document.documentElement.lang || '').toLowerCase().indexOf('ar') === 0 ? 'تم النسخ' : 'تم النسخ');
                 setTimeout(function() { target.textContent = old; }, 1500);
             }
             if (navigator.clipboard && navigator.clipboard.writeText) {

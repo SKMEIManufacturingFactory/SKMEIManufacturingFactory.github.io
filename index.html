@@ -1103,7 +1103,7 @@
             var text = el.getAttribute('data-copy');
             function done() {
                 var old = el.textContent;
-                el.textContent = 'Copied';
+                el.textContent = (document.documentElement.lang || 'en').toLowerCase().indexOf('es') === 0 ? 'Copiado' : ((document.documentElement.lang || '').toLowerCase().indexOf('ar') === 0 ? 'تم النسخ' : 'Copied');
                 setTimeout(function() { el.textContent = old; }, 1500);
             }
             if (navigator.clipboard && navigator.clipboard.writeText) {

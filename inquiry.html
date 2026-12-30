@@ -433,7 +433,7 @@
             var target = el.querySelector('[data-copy-label]') || el;
             function done() {
                 var old = target.textContent;
-                target.textContent = 'Copied';
+                target.textContent = (document.documentElement.lang || 'en').toLowerCase().indexOf('es') === 0 ? 'Copiado' : ((document.documentElement.lang || '').toLowerCase().indexOf('ar') === 0 ? 'تم النسخ' : 'Copied');
                 setTimeout(function() { target.textContent = old; }, 1500);
             }
             if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -576,6 +576,12 @@
             var field = document.getElementById('modelsField');
             var clearBtn = document.getElementById('selClear');
             var form = document.getElementById('inquiryForm');
+            var PAGE_LANG = (document.documentElement.lang || 'en').toLowerCase().slice(0, 2);
+            var LBL = {
+                en: { qty: 'Qty (pcs)', rm: 'Remove' },
+                es: { qty: 'Cant. (uds)', rm: 'Quitar' },
+                ar: { qty: 'الكمية (قطعة)', rm: 'إزالة' }
+            }[PAGE_LANG] || { qty: 'Qty (pcs)', rm: 'Remove' };
 
             function money() { return; }
 
@@ -598,8 +604,8 @@
                     var row = document.createElement('div');
                     row.className = 'sel-row';
                     row.innerHTML = '<span class="m"></span><span class="c"></span>' +
-                        '<span class="q"><input type="number" min="0" step="1" placeholder="Qty (pcs)" />' +
-                        '<button type="button" class="rm" title="Remove">&times;</button></span>';
+                        '<span class="q"><input type="number" min="1" step="1" required placeholder="' + LBL.qty + '" />' +
+                        '<button type="button" class="rm" title="' + LBL.rm + '">&times;</button></span>';
                     row.querySelector('.m').textContent = item.model;
                     row.querySelector('.c').textContent = item.colour || '';
                     var input = row.querySelector('input');

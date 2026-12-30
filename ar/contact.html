@@ -286,6 +286,10 @@
 </div>
 <div class="field"><label for="email">بريد إلكتروني <span class="req">*</span></label><input autocomplete="email" id="email" name="Email" placeholder="you@company.com" required="" type="email"/></div>
 <div class="field"><label for="whatsapp">واتساب</label><input autocomplete="tel" id="whatsapp" name="WhatsApp" placeholder="+971 50 000 0000" type="tel"/></div>
+<div class="field f-full" hidden="" id="colourRowsWrap">
+<label>الألوان - الكمية لكل لون (قطعة)</label>
+<div id="colourRows"></div>
+</div>
 <div class="field"><label for="model">نموذج المنتج</label><input id="model" name="Product Model" placeholder="على سبيل المثال SKMEI 9410" type="text"/></div>
 <div class="field f-full"><label for="quantity">الكمية المقدرة (قطعة)</label><input id="quantity" min="1" name="Quantity" placeholder="e.g. 500" step="1" type="number"/></div>
 <div class="field f-full"><label for="message">رسالة</label><textarea id="message" name="Message" placeholder="السوق المستهدف، النطاق السعري، احتياجات الشعار أو التغليف، تاريخ التسليم..."></textarea></div>
@@ -400,7 +404,7 @@
             var target = el.querySelector('[data-copy-label]') || el;
             function done() {
                 var old = target.textContent;
-                target.textContent = 'Copied';
+                target.textContent = (document.documentElement.lang || 'en').toLowerCase().indexOf('es') === 0 ? 'Copiado' : ((document.documentElement.lang || '').toLowerCase().indexOf('ar') === 0 ? 'تم النسخ' : 'Copied');
                 setTimeout(function() { target.textContent = old; }, 1500);
             }
             if (navigator.clipboard && navigator.clipboard.writeText) {

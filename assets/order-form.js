@@ -17,6 +17,14 @@
     var directIds = ['address', 'city', 'state', 'postcode'];
     var fwdIds = ['fwCity', 'fwName', 'fwAddr'];
 
+    /* 界面提示按页面语种（EN / ES / AR） */
+    var PL = (document.documentElement.getAttribute('lang') || 'en').toLowerCase().slice(0, 2);
+    var QTY_TXT = {
+        en: { msg: 'Please enter a quantity for each colour.', ph: 'pcs' },
+        es: { msg: 'Introduce una cantidad para cada color.', ph: 'uds' },
+        ar: { msg: 'يرجى إدخال الكمية لكل لون.', ph: 'قطعة' }
+    }[PL] || { msg: 'Please enter a quantity for each colour.', ph: 'pcs' };
+
     function isFwd() { return !!(fwd && fwd.checked); }
 
     function setBox(box, on) { if (box) box.style.display = on ? 'contents' : 'none'; }
@@ -122,11 +130,89 @@
             }
             return;
         }
+        /* 每个款式/颜色都要填数量（大于 0）才能进入确认与提交 */
+        var emptyQty = null;
+        var qBoxes = document.querySelectorAll('#selList .sel-row, #colourRows > div');
+        for (var i = 0; i < qBoxes.length; i++) {
+            var qi = qBoxes[i].querySelector('input');
+            if (qi && !qi.disabled && !(Number(qi.value) > 0)) { emptyQty = qi; break; }
+        }
+        if (emptyQty) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            try { emptyQty.focus(); } catch (err) {}
+            emptyQty.style.borderColor = '#d9534f';
+            if (emptyQty.scrollIntoView) {
+                try { emptyQty.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (err2) {}
+            }
+            if (window.SKMEICart && window.SKMEICart.toast) { window.SKMEICart.toast(QTY_TXT.msg); }
+            return;
+        }
         if (t.getAttribute('data-confirmed') === '1') { return; }
         e.preventDefault();
         e.stopImmediatePropagation();
         openModal();
     }, true);
+
+    /* ---------- 从产品页带多个颜色过来时：每个颜色单独一行 + 各自填数量 ---------- */
+    (function initColourRows() {
+        var cf = document.getElementById('colourField');
+        var wrap = document.getElementById('colourRowsWrap');
+        var box = document.getElementById('colourRows');
+        if (!cf || !wrap || !box) return;
+        var raw = (cf.value || '').replace(/^\s+|\s+$/g, '');
+        if (!raw) return;
+        var parts = raw.indexOf('|') >= 0 ? raw.split('|') : raw.split(/,\s*/);
+        var list = [];
+        parts.forEach(function (p) { p = p.replace(/^\s+|\s+$/g, ''); if (p) list.push(p); });
+        if (!list.length) return;
+
+        var cc = document.getElementById('chipColour');
+        if (cc) cc.textContent = '';
+
+        function sync() {
+            var arr = [];
+            box.querySelectorAll('input[data-colour]').forEach(function (inp) {
+                var c = inp.getAttribute('data-colour');
+                var q = (inp.value || '').replace(/^\s+|\s+$/g, '');
+                arr.push(q ? (c + ' \u2014 ' + q + ' pcs') : c);
+            });
+            cf.value = arr.join(' | ');
+        }
+
+        box.innerHTML = '';
+        list.forEach(function (c) {
+            var row = document.createElement('div');
+            row.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #e7edf4';
+            var name = document.createElement('span');
+            name.style.cssText = 'flex:1;font-size:14px;color:#1d3244';
+            name.textContent = c;
+            var input = document.createElement('input');
+            input.type = 'number';
+            input.min = '1';
+            input.step = '1';
+            input.required = true;
+            input.placeholder = QTY_TXT.ph;
+            input.setAttribute('data-colour', c);
+            input.style.cssText = 'width:120px;padding:8px 10px;border:1px solid #c9d5e1;border-radius:8px;font-size:14px;text-align:center';
+            input.addEventListener('input', function () {
+                this.style.borderColor = '#c9d5e1';
+                sync();
+            });
+            row.appendChild(name);
+            row.appendChild(input);
+            box.appendChild(row);
+        });
+        wrap.hidden = false;
+
+        // 单色数量由上面各行填写，原来的「Estimated Quantity」总数量字段隐藏并停用
+        var qEl = document.getElementById('quantity');
+        if (qEl) {
+            var qfw = qEl.closest ? qEl.closest('.field') : null;
+            if (qfw) qfw.style.display = 'none';
+            qEl.disabled = true;
+        }
+    })();
 
     applyMode();
     updateNotice();
