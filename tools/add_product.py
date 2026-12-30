@@ -96,10 +96,8 @@ def build_desc(p, spec):
         custom_rule = 'customisation from 200 pcs per colour'
     else:
         custom_rule = 'customisation quoted per requirement'
-    if (p.get('cat') or '') == 'led':
-        tail = 'Wholesale from 20 pcs.'
-    else:
-        tail = 'Wholesale from 20 pcs, %s.' % custom_rule
+    # 描述统一只写批发起订，定制起订量留给详情页，避免 meta 超过 160 字符
+    tail = 'Wholesale from 20 pcs.'
     if cols:
         tail = '%d colours. %s' % (cols, tail)
     head = '%s %s' % (p['model'], p.get('type', '').strip() or 'watch')
@@ -124,16 +122,16 @@ def build_title(p, spec):
         return p['title']
     bits = []
     if spec.get('Case material'):
-        bits.append('%s Case' % spec['Case material'].split(',')[0].strip())
+        bits.append(spec['Case material'].split(',')[0].strip())
     if spec.get('Water resistance'):
-        bits.append('%s Water Resistant' % spec['Water resistance'])
+        bits.append(spec['Water resistance'])
     return '%s %s &ndash; %s' % (p['model'], p.get('type', 'watch').strip().capitalize(), ', '.join(bits))
 
 
 def build_og_title(p):
     if p.get('og_title'):
         return p['og_title']
-    return '%s %s &ndash; Specifications &amp; Wholesale' % (p['model'], p.get('type', 'watch').strip().capitalize())
+    return '%s %s – Specifications & Wholesale' % (p['model'], p.get('type', 'watch').strip().capitalize())
 
 
 def custom_note(p, spec):
