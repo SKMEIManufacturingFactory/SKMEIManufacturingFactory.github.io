@@ -251,12 +251,38 @@
 </div>
 </div>
 <div class="f-grid">
+<div style="font-size:13px;color:#5b6b7b;line-height:1.6;margin:-2px 0 14px">Los relojes de la marca SKMEI comienzan en USD 3,00 por pieza; el precio exacto depende del modelo y la cantidad, por lo que puede decidir si la marca SKMEI se adapta a su mercado. El logotipo personalizado (OEM/ODM) se cotiza por separado.</div>
 <div class="field"><label for="name">Nombre <span class="req">*</span></label><input autocomplete="name" id="name" name="Name" placeholder="Tu nombre completo" required="" type="text"/></div>
 <div class="field"><label for="company">Compañía <span class="req">*</span></label><input autocomplete="organization" id="company" name="Company" placeholder="Nombre de empresa" required="" type="text"/></div>
 <div class="field"><label for="country">País <span class="req">*</span></label><input autocomplete="country-name" id="country" list="countryList" name="Country" placeholder="p.ej. Emiratos Árabes Unidos" required="" type="text"/>
 <datalist id="countryList">
 <option value="United Arab Emirates"></option><option value="Saudi Arabia"></option><option value="Qatar"></option><option value="Kuwait"></option><option value="Oman"></option><option value="Bahrain"></option><option value="Egypt"></option><option value="Algeria"></option><option value="Morocco"></option><option value="Tunisia"></option><option value="Nigeria"></option><option value="Kenya"></option><option value="South Africa"></option><option value="Ghana"></option><option value="United States"></option><option value="Canada"></option><option value="Mexico"></option><option value="Brazil"></option><option value="Chile"></option><option value="Colombia"></option><option value="Peru"></option><option value="Argentina"></option><option value="United Kingdom"></option><option value="Germany"></option><option value="France"></option><option value="Italy"></option><option value="Spain"></option><option value="Netherlands"></option><option value="Poland"></option><option value="Portugal"></option><option value="Romania"></option><option value="Greece"></option><option value="Russia"></option><option value="Ukraine"></option><option value="Turkey"></option><option value="Kazakhstan"></option><option value="India"></option><option value="Pakistan"></option><option value="Bangladesh"></option><option value="Indonesia"></option><option value="Malaysia"></option><option value="Thailand"></option><option value="Vietnam"></option><option value="Philippines"></option><option value="Singapore"></option><option value="Japan"></option><option value="South Korea"></option><option value="Australia"></option><option value="New Zealand"></option><option value="Other"></option>
 </datalist>
+</div>
+<p hidden="" id="msgEgypt" style="grid-column:1/-1;background:#fff6e6;border:1px solid #f0c36d;color:#7a4b00;border-radius:10px;padding:10px 14px;font-size:13.5px;line-height:1.55;margin:0 0 6px">Egipto: Los relojes de la marca SKMEI se venden a través de nuestro distribuidor exclusivo allí, por lo que todavía no podemos aceptar pedidos (mayoristas) de la marca SKMEI para Egipto. Se aceptan pedidos con logotipos personalizados (OEM/ODM); elija "OEM/ODM personalizado".</p>
+<p hidden="" id="msgIndia" style="grid-column:1/-1;background:#fff6e6;border:1px solid #f0c36d;color:#7a4b00;border-radius:10px;padding:10px 14px;font-size:13.5px;line-height:1.55;margin:0 0 6px">India: los relojes de la marca SKMEI se venden a través de nuestro distribuidor exclusivo allí, por lo que todavía no podemos aceptar pedidos (al por mayor) de la marca SKMEI para la India. Se aceptan pedidos con logotipos personalizados (OEM/ODM); elija "OEM/ODM personalizado".</p>
+<p hidden="" id="msgTurkey" style="grid-column:1/-1;background:#fff6e6;border:1px solid #f0c36d;color:#7a4b00;border-radius:10px;padding:10px 14px;font-size:13.5px;line-height:1.55;margin:0 0 6px">Turquía: para el despacho de aduana necesitamos un agente de carga en China. Elija "agente de carga de China" arriba y seleccione la ciudad del transportista.</p>
+<div class="svc-label">Entrega a <span class="req">*</span></div>
+<div class="svc-grid">
+<div class="svc">
+<input checked="" id="addrDirect" name="Delivery To" type="radio" value="Customer address"/>
+<label for="addrDirect"><strong>Mi dirección</strong><span>Entrega en puerta. El código postal se puede dejar en blanco cuando su país no lo tenga.</span></label>
+</div>
+<div class="svc">
+<input id="addrForwarder" name="Delivery To" type="radio" value="China freight forwarder"/>
+<label for="addrForwarder"><strong>Agente de carga en China</strong><span>Enviamos a su transportista en China. Seleccione la ciudad del transportista.</span></label>
+</div>
+</div>
+<div id="directFields" style="display:contents">
+<div class="field f-full"><label for="address">Dirección <span class="req">*</span></label><input autocomplete="street-address" id="address" name="Address" placeholder="Calle, edificio, número de unidad" required="" type="text"/></div>
+<div class="field"><label for="city">Ciudad <span class="req">*</span></label><input autocomplete="address-level2" id="city" name="City" placeholder="Nombre de la ciudad" required="" type="text"/></div>
+<div class="field"><label for="state">Estado / Provincia</label><input autocomplete="address-level1" id="state" name="State" placeholder="Estado, provincia o región" type="text"/></div>
+<div class="field"><label for="postcode">Código Postal</label><input autocomplete="postal-code" id="postcode" name="Postal Code" placeholder="Déjelo en blanco si su país no tiene código postal" type="text"/></div>
+</div>
+<div id="forwarderFields" style="display:none">
+<div class="field"><label for="fwCity">Ciudad del promotor en China <span class="req">*</span></label><select id="fwCity" name="Forwarder City"><option value="">Selecciona ciudad</option><option value="Guangzhou">Cantón</option><option value="Yiwu">Yiwu</option><option value="Shenzhen">Shénzhen</option><option value="Shanghai">Llevar a la fuerza</option><option value="Ningbo">Ningbó</option><option value="Xiamen">Xiamén</option><option value="Other">Otro (ver dirección a continuación)</option></select></div>
+<div class="field"><label for="fwName">Nombre del transportista</label><input id="fwName" name="Forwarder Name" placeholder="p.ej. Logística ABC" type="text"/></div>
+<div class="field f-full"><label for="fwAddr">Dirección del transportista en China</label><input id="fwAddr" name="Forwarder Address" placeholder="Dirección de almacén que le dio su transportista" type="text"/></div>
 </div>
 <div class="field"><label for="email">Correo electrónico <span class="req">*</span></label><input autocomplete="email" id="email" name="Email" placeholder="usted@empresa.com" required="" type="email"/></div>
 <div class="field"><label for="whatsapp">WhatsApp</label><input autocomplete="tel" id="whatsapp" name="WhatsApp" placeholder="+971 50 000 0000" type="tel"/></div>
@@ -271,6 +297,17 @@
 <button class="submit-btn" id="submitBtn" type="submit">Enviar consulta</button>
 <div aria-live="polite" class="form-msg" id="formMsg" role="status"></div>
 </form>
+<div aria-labelledby="confirmTitle" aria-modal="true" id="submitConfirm" role="dialog" style="position:fixed;inset:0;z-index:9999;background:rgba(8,20,32,.5);display:none;align-items:center;justify-content:center;padding:18px">
+<div style="background:#fff;border-radius:16px;max-width:480px;width:100%;padding:26px 26px 20px;box-shadow:0 24px 60px rgba(4,20,36,.28)">
+<h3 id="confirmTitle" style="margin:0 0 12px;font-size:19px;line-height:1.35;color:#0f2a44">¿Has terminado de seleccionar?</h3>
+<p style="margin:0 0 10px;font-size:14.5px;line-height:1.65;color:#3a5064">Puede mezclar varios modelos y varios colores en una sola solicitud: cada color tiene su propia línea y su propia cantidad.</p>
+<p style="margin:0 0 20px;font-size:14.5px;line-height:1.65;color:#3a5064">Por favor verifique que todos los modelos y colores que necesita ya estén en este formulario. Cada formulario se envía una vez; cualquier cosa agregada más tarde significa enviar una segunda consulta.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end">
+<button id="confirmCancel" style="border:1px solid #0f2a44;background:#fff;color:#0f2a44;border-radius:999px;padding:11px 20px;font-size:14px;font-weight:600;cursor:pointer" type="button">Regresar y agregar más</button>
+<button id="confirmSend" style="border:1px solid #0f2a44;background:#0f2a44;color:#fff;border-radius:999px;padding:11px 22px;font-size:14px;font-weight:600;cursor:pointer" type="button">Si, enviar mi consulta</button>
+</div>
+</div>
+</div>
 </section>
 <aside class="side-card">
 <h2>¿Por qué comprar en SKMEI?</h2>
@@ -498,6 +535,7 @@
         })();
     </script>
 <script src="/assets/inquiry.js?v=9"></script>
+<script src="/assets/order-form.js?v=1"></script>
 
 <div class="lang-switch" style="position:fixed;left:14px;bottom:14px;z-index:99999;background:#fff;border:1px solid #d5d5d5;border-radius:999px;padding:6px 12px;font:600 12px/1.2 Arial,sans-serif;color:#222;box-shadow:0 2px 10px rgba(0,0,0,.12);direction:ltr;display:flex;gap:8px;align-items:center;"><a href="/contact.html" hreflang="en" style="text-decoration:none;color:#222;padding:0 2px;">EN</a><a href="/es/contact.html" hreflang="es" style="text-decoration:none;color:#c00;padding:0 2px;font-weight:700;">ES</a><a href="/ar/contact.html" hreflang="ar" style="text-decoration:none;color:#222;padding:0 2px;">AR</a></div></body>
 </html>

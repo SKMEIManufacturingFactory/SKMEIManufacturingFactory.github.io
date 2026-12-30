@@ -63,8 +63,8 @@
         if (!model) return false;
         var name = String(model).trim();
         if (!name) return false;
-        var list = read();
         colour = normColour(colour);
+        var list = read();
         var ck = colour.toLowerCase();
         var same = [];
         for (var i = 0; i < list.length; i++) {
@@ -161,7 +161,19 @@
 
     function render() { paint(count()); }
 
-    /* ---------- 点击加入 ---------- */
+    /* ---------- 未选颜色提示 ---------- */
+    function needColour() {
+        toast('Please select at least one colour first.');
+        var box = document.querySelector('.colors');
+        if (box) {
+            box.classList.remove('need-colour');
+            void box.offsetWidth;
+            box.classList.add('need-colour');
+            try { box.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (err) {}
+        }
+    }
+
+    /* ---------- 点击加入（颜色可多选，每个颜色单独一行进入表单） ---------- */
     document.addEventListener('click', function (e) {
         var btn = e.target.closest ? e.target.closest('.js-add-inquiry') : null;
         if (!btn) return;
@@ -170,14 +182,37 @@
 
         var model = btn.getAttribute('data-model') || '';
         var box = btn.closest('.pd-info') || document;
-        var chip = box.querySelector ? box.querySelector('.color-chip.on') : null;
-        var colour = chip ? chip.getAttribute('data-colour') : (btn.getAttribute('data-colour') || '');
+        var picked = [];
+        if (box.querySelectorAll) {
+            var on = box.querySelectorAll('.color-chip.on');
+            for (var i = 0; i < on.length; i++) { picked.push(on[i].getAttribute('data-colour')); }
+        }
+        if (!picked.length && btn.getAttribute('data-colour')) { picked.push(btn.getAttribute('data-colour')); }
 
-        var res = add(model, colour, 0);
-        if (res === 'updated') toast(model + ' — quantity increased');
-        else if (res === 'colours') toast(model + ' — colour updated');
-        else if (res === 'added') toast(model + (colour ? ' · ' + colour : '') + ' added');
-        else if (res === 'needcolour') toast(model + ' — already in the list in other colours; choose a colour on its product page');
+        if (!picked.length) {
+            if (document.querySelector('.color-chip')) { needColour(); return; }
+            // 列表页卡片上的 +Inquiry 没有颜色可选：提示去产品页选颜色
+            if (!(btn.closest && btn.closest('.pd-info'))) {
+                toast('Please select a colour on the product page first.');
+                return;
+            }
+            // 没有颜色可选的详情页（如不锈钢旧模板）：允许不带颜色加入
+            var r0 = add(model, '', 0);
+            if (r0 === 'added') { toast(model + ' added'); }
+            else if (r0 === 'updated') { toast(model + ' — quantity increased'); }
+            else if (r0 === 'needcolour') { toast(model + ' — already in the list in other colours; choose a colour on its product page'); }
+            return;
+        }
+
+        var added = 0, updated = 0;
+        picked.forEach(function (c) {
+            var r = add(model, c, 0);
+            if (r === 'added') { added++; } else if (r === 'updated' || r === 'colours') { updated++; }
+        });
+        if (!added && !updated) { return; }
+        if (added && updated) { toast(model + ' — ' + added + ' colour(s) added, ' + updated + ' quantity increased'); }
+        else if (added) { toast(picked.length > 1 ? model + ' · ' + picked.length + ' colours added' : model + ' · ' + picked[0] + ' added'); }
+        else { toast(model + ' — quantity increased'); }
     });
 
     /* ---------- 样式 ---------- */
@@ -206,6 +241,8 @@
         + '@media(max-width:900px){.pcard-add{opacity:1}}'
         + '.pd-cta-add{background:#fff;color:#0E1A2B;border:2px solid #0E1A2B;border-radius:2px;cursor:pointer}'
         + '.pd-cta-add:hover{background:#9A7846;border-color:#9A7846;color:#fff}'
+        + '.colors.need-colour{animation:sk-shake .38s}'
+        + '@keyframes sk-shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}'
         + '.sk-cart-icon{font-size:15px}'
         + '@media(max-width:600px){.sk-cart{padding:10px 14px;font-size:13px;right:12px;bottom:12px}'
         + '.sk-cart-text{display:none}}';
@@ -223,5 +260,5 @@
     window.addEventListener('load', avoidContactBar);
 
     window.SKMEICart = { add: add, remove: remove, list: read, count: count, clear: clear, refresh: render,
-                         keyOf: keyOf, toast: toast };
+                         keyOf: keyOf, toast: toast, needColour: needColour };
 })();

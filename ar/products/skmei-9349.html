@@ -381,7 +381,7 @@
 <a class="pd-cta pd-cta-alt" data-service="custom" href="/ar/contact.html?model=SKMEI%209349&amp;service=custom">تخصيص هذا النموذج</a>
 <button class="pd-cta pd-cta-add js-add-inquiry" data-model="SKMEI 9349" type="button">إضافة إلى قائمة الاستفسار</button>
 </div>
-<p class="pd-note">اختر لونًا أعلاه إذا كان لديك لونًا - فهو يدخل في النموذج مع النموذج.</p>
+<p class="pd-note">حدد لونًا واحدًا أو أكثر أعلاه — يتم إدراج كل لون في سطر خاص به في نموذج الاستفسار، حتى تتمكن من تحديد الكمية لكل منها.</p>
 </div>
 </div>
 </main>
@@ -443,31 +443,43 @@
             });
         })();
 
-        // 颜色选择 → 带入询价表单
+        // 颜色选择（可多选）→ 带入询价表单；未选颜色不允许进入表单 / 加入询价
         (function () {
             var chips = document.querySelectorAll('.color-chip');
-            var ctas = document.querySelectorAll('.pd-cta');
-            if (!ctas.length) return;
+            var links = document.querySelectorAll('a.pd-cta');
+            if (!chips.length) return;
 
-            function apply(colour) {
-                ctas.forEach(function (a) {
+            function picked() {
+                var out = [];
+                chips.forEach(function (c) {
+                    if (c.classList.contains('on')) { out.push(c.getAttribute('data-colour')); }
+                });
+                return out;
+            }
+
+            function apply() {
+                var col = picked().join(', ');
+                links.forEach(function (a) {
                     var href = a.getAttribute('href');
                     if (!href) { return; }
                     var url = href.split('&colour=')[0];
-                    if (colour) { url += '&colour=' + encodeURIComponent(colour); }
+                    if (col) { url += '&colour=' + encodeURIComponent(col); }
                     a.href = url;
                 });
             }
 
             chips.forEach(function (chip) {
                 chip.addEventListener('click', function () {
-                    var wasOn = chip.classList.contains('on');
-                    chips.forEach(function (c) { c.classList.remove('on'); });
-                    if (wasOn) {
-                        apply('');
-                    } else {
-                        chip.classList.add('on');
-                        apply(chip.getAttribute('data-colour'));
+                    chip.classList.toggle('on');
+                    apply();
+                });
+            });
+
+            links.forEach(function (a) {
+                a.addEventListener('click', function (e) {
+                    if (!picked().length) {
+                        e.preventDefault();
+                        if (window.SKMEICart && window.SKMEICart.needColour) { window.SKMEICart.needColour(); }
                     }
                 });
             });
