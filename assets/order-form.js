@@ -25,6 +25,37 @@
         ar: { msg: 'يرجى إدخال الكمية لكل لون.', ph: 'قطعة' }
     }[PL] || { msg: 'Please enter a quantity for each colour.', ph: 'pcs' };
 
+    /* 浏览器原生的“请填写此字段”跟随浏览器语言，这里改成按页面语言的提示 */
+    var VAL_TXT = {
+        en: { missing: 'Please fill in this field.', check: 'Please tick this box to continue.', qty: 'Please enter a quantity (at least 1).', email: 'Please enter a valid email address.' },
+        es: { missing: 'Rellena este campo.', check: 'Marca esta casilla para continuar.', qty: 'Introduce una cantidad (al menos 1).', email: 'Introduce un correo electrónico válido.' },
+        ar: { missing: 'يرجى تعبئة هذا الحقل.', check: 'يرجى تحديد هذا المربع للمتابعة.', qty: 'يرجى إدخال الكمية (1 على الأقل).', email: 'يرجى إدخال بريد إلكتروني صحيح.' }
+    }[PL] || { missing: 'Please fill in this field.', check: 'Please tick this box to continue.', qty: 'Please enter a quantity (at least 1).', email: 'Please enter a valid email address.' };
+
+    function isQtyField(el) {
+        return !!(el && el.type === 'number' && (el.hasAttribute('data-colour') || (el.closest && el.closest('.sel-row'))));
+    }
+
+    form.addEventListener('invalid', function (e) {
+        var el = e.target;
+        if (!el || !el.setCustomValidity) return;
+        var msg = '';
+        if (isQtyField(el)) {
+            msg = VAL_TXT.qty;
+        } else if (el.validity && el.validity.valueMissing) {
+            msg = el.type === 'checkbox' ? VAL_TXT.check : VAL_TXT.missing;
+        } else if (el.validity && el.validity.typeMismatch && el.type === 'email') {
+            msg = VAL_TXT.email;
+        }
+        el.setCustomValidity(msg);
+    }, true);
+    form.addEventListener('input', function (e) {
+        if (e.target && e.target.setCustomValidity) e.target.setCustomValidity('');
+    }, true);
+    form.addEventListener('change', function (e) {
+        if (e.target && e.target.setCustomValidity) e.target.setCustomValidity('');
+    }, true);
+
     function isFwd() { return !!(fwd && fwd.checked); }
 
     function setBox(box, on) { if (box) box.style.display = on ? 'contents' : 'none'; }
