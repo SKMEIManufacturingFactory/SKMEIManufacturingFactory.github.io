@@ -98,14 +98,39 @@ def main():
         cols = re.findall(r'data-colour="([^"]+)"', s)
         if not cols:
             continue
-        m = re.search(r'images_webp/products/([^/"]+)/(\d+)-2\.webp', s)
-        if not m:
-            continue
-        p = os.path.join(ROOT, "images_webp", "products", m.group(1), m.group(2) + "-2.webp")
-        rects = detect(p, len(cols))
+        # 色卡不一定在第 2 张（有的款第 2 张是细节拼图）：对 1–4 槽逐张检测，取格数与颜色按钮数一致的槽
+        found = re.findall(r'images_webp/products/([^/"]+)/(\d+)-(\d)\.webp', s)
+        seen = []
+        for c, n, k in found:
+            key = (c, n, k)
+            if key not in seen:
+                seen.append(key)
+        rects = []; card = ""
+        for c, n, k in seen:
+            if k == "1":
+                continue
+            p = os.path.join(ROOT, "images_webp", "products", c, "%s-%s.webp" % (n, k))
+            if not os.path.exists(p):
+                continue
+            r = detect(p, len(cols))
+            if len(r) != len(cols):
+                continue
+            if k == "2":
+                # 第 2 张是最常见的色卡位置：命中即用
+                rects = r; card = "/images_webp/products/%s/%s-%s.webp" % (c, n, k); break
+            try:
+                im = cv2.imdecode(np.fromfile(p, dtype=np.uint8), cv2.IMREAD_GRAYSCALE)
+                wh = float((im > 245).mean())
+            except Exception:
+                wh = 0.0
+            # 第 3/4 张必须是白底（色卡），避免把白底参数表/细节拼图误当色卡
+            if wh >= 0.55:
+                rects = r; card = "/images_webp/products/%s/%s-%s.webp" % (c, n, k); break
+        if not card and seen:
+            c, n, k = seen[1] if len(seen) > 1 else seen[0]
+            card = "/images_webp/products/%s/%s-%s.webp" % (c, n, k)
         slug = f[:-5]
-        res[slug] = {"card": "/images_webp/products/%s/%s-2.webp" % (m.group(1), m.group(2)),
-                     "auto": len(rects) == len(cols), "tiles": rects, "n": len(cols)}
+        res[slug] = {"card": card, "auto": len(rects) == len(cols), "tiles": rects, "n": len(cols)}
         if rects:
             ok += 1
         else:

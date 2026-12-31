@@ -397,8 +397,13 @@
             var idx = Array.prototype.indexOf.call(chips, chip);
             var t = rec.auto && rec.tiles && rec.tiles[idx];
             if (t) {
-                var s = Math.min(t[2], t[3]);
-                ctx.drawImage(cardImg, t[0] + (t[2] - s) / 2, t[1] + (t[3] - s) / 2, s, s, 0, 0, 800, 800);
+                // 整格显示（含表带），四周留 6% 余量，按比例缩放居中，不裁头尾
+                var pad = Math.max(t[2], t[3]) * 0.03;
+                var sx = Math.max(0, t[0] - pad), sy = Math.max(0, t[1] - pad);
+                var sw = Math.min(1200 - sx, t[2] + pad * 2), sh = Math.min(1200 - sy, t[3] + pad * 2);
+                var sc = 800 / Math.max(sw, sh);
+                var dw = sw * sc, dh = sh * sc;
+                ctx.drawImage(cardImg, sx, sy, sw, sh, (800 - dw) / 2, (800 - dh) / 2, dw, dh);
             } else {
                 ctx.drawImage(cardImg, 0, 0, 1200, 1200, 0, 0, 800, 800);
             }

@@ -37,18 +37,26 @@ def num(fn):
     return int(m.group(1)) if m else 0
 
 
+STYLE = ('<style>.pd-related .rel-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}'
+         '.pd-related .rel-grid a{display:block;text-decoration:none;color:inherit}'
+         '.pd-related .rel-grid img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block;background:#f3f5f7}'
+         '.pd-related .rel-grid .rel-name{font-size:13px;font-weight:600;padding:7px 2px 0}'
+         '@media(max-width:640px){.pd-related .rel-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}'
+         '</style>\n')
+
+
 def block(items, nbrs):
     cards = []
     for nf in nbrs:
         it = items[nf]
         cards.append(
-            '<a href="%s" style="display:block;text-decoration:none;color:inherit">'
-            '<img src="%s" alt="%s" width="300" height="300" loading="lazy" style="width:100%%;height:auto;border-radius:10px;display:block" />'
-            '<div style="font-size:13px;font-weight:600;padding:7px 2px 0">%s</div></a>' % (nf, it["img"], it["model"], it["model"])
+            '<a href="%s"><img src="%s" alt="%s" width="300" height="300" loading="lazy" /><span class="rel-name">%s</span></a>'
+            % (nf, it["img"], it["model"], it["model"])
         )
     return ('\n        <section class="pd-related" aria-label="Related SKMEI models" style="max-width:1100px;margin:34px auto 10px;padding:0 18px">\n'
+            '            ' + STYLE +
             '            <h2 style="font-size:22px;margin:0 0 14px">Related SKMEI models</h2>\n'
-            '            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px">\n'
+            '            <div class="rel-grid">\n'
             '                ' + "\n                ".join(cards) + '\n'
             '            </div>\n'
             '        </section>\n')
@@ -67,14 +75,20 @@ def run():
         g = groups[it["cat"]]
         idx = g.index(f)
         others = g[idx + 1:] + g[:idx]
-        if len(others) < 6:
+        if len(others) < 12:
             pre = it["cat"].split("-")[0]
             for c2, g2 in groups.items():
                 if c2 != it["cat"] and c2.startswith(pre):
                     for x in g2:
                         if x != f and x not in others:
                             others.append(x)
-        picks = others[:8]
+        if len(others) < 12:
+            for x in items:
+                if x != f and x not in others:
+                    others.append(x)
+                if len(others) >= 12:
+                    break
+        picks = others[:12]
         if not picks:
             continue
         p = os.path.join(D, f)
