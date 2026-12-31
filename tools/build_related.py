@@ -5,7 +5,7 @@
     python tools/build_related.py            # 只统计
     python tools/build_related.py --apply    # 写入 products/*.html
 
-规则：同分类相邻 8 款（按文件名数字排序，循环取，排除自己）；分类不足 6 款时从同前缀兄弟分类补足。
+规则：同分类相邻 20 款（按文件名数字排序，循环取，排除自己）；分类不足 20 款时从同前缀兄弟分类补足，仍不足则全站补足。每页卡片数由 RELATED_N 控制。
 每次上新品或改分类后跑一次即可；幂等（先删旧块再重建）。
 """
 import os, io, re, sys
@@ -13,6 +13,7 @@ import os, io, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = os.path.join(ROOT, "products")
 apply = "--apply" in sys.argv
+RELATED_N = 20  # 每页相关款式数量（4 列网格，建议 16/20/24）
 
 
 def scan():
@@ -75,20 +76,20 @@ def run():
         g = groups[it["cat"]]
         idx = g.index(f)
         others = g[idx + 1:] + g[:idx]
-        if len(others) < 12:
+        if len(others) < RELATED_N:
             pre = it["cat"].split("-")[0]
             for c2, g2 in groups.items():
                 if c2 != it["cat"] and c2.startswith(pre):
                     for x in g2:
                         if x != f and x not in others:
                             others.append(x)
-        if len(others) < 12:
+        if len(others) < RELATED_N:
             for x in items:
                 if x != f and x not in others:
                     others.append(x)
-                if len(others) >= 12:
+                if len(others) >= RELATED_N:
                     break
-        picks = others[:12]
+        picks = others[:RELATED_N]
         if not picks:
             continue
         p = os.path.join(D, f)
