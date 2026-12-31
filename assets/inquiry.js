@@ -312,3 +312,52 @@
     window.SKMEICart = { add: add, remove: remove, list: read, count: count, clear: clear, refresh: render,
                          keyOf: keyOf, toast: toast, needColour: needColour };
 })();
+
+/* ============================================================
+   手机端：语言切换（EN / ES / AR）从屏幕左下移到页头，
+   避免固定浮条遮挡正文；桌面端仍保持左下角悬浮。
+   ============================================================ */
+(function () {
+    function setupLangSwitch() {
+        var sw = document.querySelector('.lang-switch');
+        if (!sw) return;
+        var bar = document.querySelector('header.top-bar') || document.querySelector('header');
+        if (!bar) return;
+        var orig = sw.getAttribute('style') || '';
+        var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+
+        function mobile() { return !!(mq && mq.matches); }
+
+        function place() {
+            if (mobile()) {
+                if (sw.parentNode !== bar) { bar.appendChild(sw); }
+                sw.style.position = 'static';
+                sw.style.left = 'auto';
+                sw.style.bottom = 'auto';
+                sw.style.margin = '2px auto 6px';
+                sw.style.order = '9';
+                sw.style.boxShadow = 'none';
+                sw.style.fontSize = '12px';
+            } else if (sw.parentNode !== document.body) {
+                document.body.appendChild(sw);
+                sw.setAttribute('style', orig);
+            }
+        }
+
+        place();
+        if (mq) {
+            if (mq.addEventListener) { mq.addEventListener('change', place); }
+            else if (mq.addListener) { mq.addListener(place); }
+        }
+        window.addEventListener('resize', function () {
+            // 旧浏览器没有 matchMedia 变化事件时的兜底
+            if (mobile() !== (sw.parentNode === bar)) { place(); }
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', setupLangSwitch);
+    } else {
+        setupLangSwitch();
+    }
+})();

@@ -113,7 +113,7 @@
         .consent { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: #5a6a7a; line-height: 1.6; margin-top: 4px; }
         .consent input[type="checkbox"] { width: 18px; height: 18px; flex: 0 0 auto; margin-top: 3px; accent-color: #d4a017; }
         .consent a { color: #b8860b; }
-        .hp { position: absolute !important; left: -9999px !important; top: auto; width: 1px; height: 1px; overflow: hidden; }
+        .hp { position: absolute !important; left: 0 !important; top: 0 !important; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
         .submit-btn { width: 100%; margin-top: 22px; padding: 15px 24px; border: none; border-radius: 50px; background: linear-gradient(135deg, #f1c40f, #d4a017); color: #1a2a3a; font-size: 16px; font-weight: 700; letter-spacing: .5px; cursor: pointer; transition: transform .25s, box-shadow .25s, background .25s; box-shadow: 0 8px 24px rgba(241,196,15,.28); }
         .submit-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(241,196,15,.38); }
         .submit-btn:disabled { opacity: .7; cursor: default; }
@@ -222,10 +222,10 @@
 
 <link href="https://www.skmeiglobal.com/inquiry.html" hreflang="en" rel="alternate"/><link href="https://www.skmeiglobal.com/es/inquiry.html" hreflang="es" rel="alternate"/><link href="https://www.skmeiglobal.com/ar/inquiry.html" hreflang="ar" rel="alternate"/><link href="https://www.skmeiglobal.com/inquiry.html" hreflang="x-default" rel="alternate"/></head>
 <body>
- ========================= HEADER ========================= 
+<!-- ========================= HEADER ========================= -->
 <header class="top-bar">
 <button aria-label="قائمة طعام" class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
-<div class="top-left"><span class="icon">💬</span><span class="highlight">واتساب</span><span>+86 18784776243</span></div>
+<div class="top-left"><span class="icon">💬</span><span class="highlight">واتساب</span><span><span dir="ltr">+86 18784776243</span></span></div>
 <div class="top-center">
 <img alt="شعار الشركة المصنعة لساعة SKMEI" class="logo-img" decoding="async" fetchpriority="high" height="64" src="images_webp/LOGO-trim.webp" title="مصنع الساعات الاحترافية SKMEI الصين" width="188"/>
 <nav class="nav-links" id="navLinks">
@@ -298,7 +298,7 @@
 <div class="field f-full"><label for="address">عنوان الشارع <span class="req">*</span></label><input autocomplete="street-address" id="address" name="Address" placeholder="الشارع، المبنى، رقم الوحدة" required="" type="text"/></div>
 <div class="field"><label for="city">مدينة <span class="req">*</span></label><input autocomplete="address-level2" id="city" name="City" placeholder="اسم المدينة" required="" type="text"/></div>
 <div class="field"><label for="state">الولاية/المقاطعة</label><input autocomplete="address-level1" id="state" name="State" placeholder="الولاية أو المقاطعة أو المنطقة" type="text"/></div>
-<div class="field"><label for="postcode">رمز بريدي</label><input autocomplete="postal-code" id="postcode" name="Postal Code" placeholder="اتركه فارغًا إذا لم يكن لبلدك رمز بريدي" type="text"/></div>
+<div class="field"><label for="postcode">رمز بريدي</label><input autocomplete="postal-code" id="postcode" name="Postal Code" placeholder="اختياري" type="text"/></div>
 </div>
 <div id="forwarderFields" style="display:none">
 <div class="field"><label for="fwCity">مدينة وكيل الشحن في الصين <span class="req">*</span></label><select id="fwCity" name="Forwarder City"><option value="">اختر المدينة</option><option value="Guangzhou">قوانغتشو</option><option value="Yiwu">ييوو</option><option value="Shenzhen">شنتشن</option><option value="Shanghai">شنغهاي</option><option value="Ningbo">نينغبو</option><option value="Xiamen">شيامن</option><option value="Other">أخرى (انظر العنوان أدناه)</option></select></div>
@@ -340,7 +340,7 @@
 </ul>
 <h2>تفضل التحدث؟</h2>
 <div class="quick">
-<a href="https://wa.me/8618784776243" rel="noopener" target="_blank">💬 واتساب +86 18784776243</a>
+<a href="https://wa.me/8618784776243" rel="noopener" target="_blank">💬 واتساب <span dir="ltr">+86 18784776243</span></a>
 <a data-copy="SKMEI_Briar" href="javascript:void(0)" onclick="copyWeChat(this)" title="انقر لنسخ معرف WeChat">🟢 وي شات SKMEI_Briar</a>
 <a href="mailto:sales08@skmei.com">📧 البريد الإلكتروني sales08@skmei.com</a>
 <a href="https://www.facebook.com/profile.php?id=61578859774396" rel="noopener" target="_blank">🔵 الفيسبوك SKMEI</a>
@@ -348,13 +348,13 @@
 <p class="side-note">ساعات العمل: الإثنين – الجمعة 08:20 – 17:20 بتوقيت الصين.</p>
 </aside>
 </main>
- ========================= CONTACT INFO（与其他页面一致） ========================= 
+<!-- ========================= CONTACT INFO（与其他页面一致） ========================= -->
 <section class="contact-section" id="contact">
 <div class="contact-container">
 <div class="contact-info">
 <h3>📍 الاتصال والعنوان</h3>
 <p><span class="label">عنوان</span> <span>بلوك C6 مجمع وانيانغ تشونغتشوانغ الصناعي، 41 طريق داوانغ، منطقة تشاوتشينغ للتكنولوجيا الفائقة، قوانغدونغ، الصين</span></p>
-<p><span class="label">واتساب</span> <span><a href="https://wa.me/8618784776243" rel="noopener" target="_blank">+86 18784776243</a></span></p>
+<p><span class="label">واتساب</span> <span><a href="https://wa.me/8618784776243" rel="noopener" target="_blank"><span dir="ltr">+86 18784776243</span></a></span></p>
 <p><span class="label">ويشات</span> <span><a data-copy="SKMEI_Briar" href="javascript:void(0)" onclick="copyWeChat(this)" title="点击复制微信号">SKMEI_Briar</a></span></p>
 <p><span class="label">بريد إلكتروني</span> <span><a href="mailto:sales08@skmei.com">sales08@skmei.com</a></span></p>
 <p><span class="label">ساعات</span> <span>من الإثنين إلى الجمعة 08:20 – 17:20 (بتوقيت الصين)</span></p>
@@ -402,7 +402,7 @@
 <h3>تواصل معنا</h3>
 <ul class="sf-contact">
 <li><a href="mailto:sales08@skmei.com">sales08@skmei.com</a></li>
-<li><a href="https://wa.me/8618784776243" rel="noopener" target="_blank">واتساب +86 18784776243</a></li>
+<li><a href="https://wa.me/8618784776243" rel="noopener" target="_blank">واتساب <span dir="ltr">+86 18784776243</span></a></li>
 <li>وي شات: SKMEI_Briar</li>
 <li><a href="https://www.facebook.com/profile.php?id=61578859774396" rel="noopener" target="_blank">فيسبوك</a></li>
 <li><a href="https://www.instagram.com/skmeiwatchriar/" rel="noopener" target="_blank">انستغرام</a></li>

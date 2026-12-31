@@ -113,7 +113,7 @@
         .consent { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: #5a6a7a; line-height: 1.6; margin-top: 4px; }
         .consent input[type="checkbox"] { width: 18px; height: 18px; flex: 0 0 auto; margin-top: 3px; accent-color: #d4a017; }
         .consent a { color: #b8860b; }
-        .hp { position: absolute !important; left: -9999px !important; top: auto; width: 1px; height: 1px; overflow: hidden; }
+        .hp { position: absolute !important; left: 0 !important; top: 0 !important; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
         .submit-btn { width: 100%; margin-top: 22px; padding: 15px 24px; border: none; border-radius: 50px; background: linear-gradient(135deg, #f1c40f, #d4a017); color: #1a2a3a; font-size: 16px; font-weight: 700; letter-spacing: .5px; cursor: pointer; transition: transform .25s, box-shadow .25s, background .25s; box-shadow: 0 8px 24px rgba(241,196,15,.28); }
         .submit-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(241,196,15,.38); }
         .submit-btn:disabled { opacity: .7; cursor: default; }
@@ -222,7 +222,7 @@
 
 <link href="https://www.skmeiglobal.com/inquiry.html" hreflang="en" rel="alternate"/><link href="https://www.skmeiglobal.com/es/inquiry.html" hreflang="es" rel="alternate"/><link href="https://www.skmeiglobal.com/ar/inquiry.html" hreflang="ar" rel="alternate"/><link href="https://www.skmeiglobal.com/inquiry.html" hreflang="x-default" rel="alternate"/></head>
 <body>
- ========================= ENCABEZADO =========================== 
+<!-- ========================= HEADER ========================= -->
 <header class="top-bar">
 <button aria-label="menú" class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
 <div class="top-left"><span class="icon">💬</span><span class="highlight">WhatsApp</span><span>+86 18784776243</span></div>
@@ -298,7 +298,7 @@
 <div class="field f-full"><label for="address">Dirección <span class="req">*</span></label><input autocomplete="street-address" id="address" name="Address" placeholder="Calle, edificio, número de unidad" required="" type="text"/></div>
 <div class="field"><label for="city">Ciudad <span class="req">*</span></label><input autocomplete="address-level2" id="city" name="City" placeholder="Nombre de la ciudad" required="" type="text"/></div>
 <div class="field"><label for="state">Estado / Provincia</label><input autocomplete="address-level1" id="state" name="State" placeholder="Estado, provincia o región" type="text"/></div>
-<div class="field"><label for="postcode">Código Postal</label><input autocomplete="postal-code" id="postcode" name="Postal Code" placeholder="Déjelo en blanco si su país no tiene código postal" type="text"/></div>
+<div class="field"><label for="postcode">Código Postal</label><input autocomplete="postal-code" id="postcode" name="Postal Code" placeholder="Opcional" type="text"/></div>
 </div>
 <div id="forwarderFields" style="display:none">
 <div class="field"><label for="fwCity">Ciudad del promotor en China <span class="req">*</span></label><select id="fwCity" name="Forwarder City"><option value="">Selecciona ciudad</option><option value="Guangzhou">Cantón</option><option value="Yiwu">Yiwu</option><option value="Shenzhen">Shénzhen</option><option value="Shanghai">Llevar a la fuerza</option><option value="Ningbo">Ningbó</option><option value="Xiamen">Xiamén</option><option value="Other">Otro (ver dirección a continuación)</option></select></div>
@@ -348,7 +348,7 @@
 <p class="side-note">Horario comercial: lunes a viernes, de 08:20 a 17:20, hora de China.</p>
 </aside>
 </main>
- ========================= INFORMACIÓN DE CONTACTO（与其他页面一致） ========================== 
+<!-- ========================= CONTACT INFO（与其他页面一致） ========================= -->
 <section class="contact-section" id="contact">
 <div class="contact-container">
 <div class="contact-info">

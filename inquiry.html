@@ -113,7 +113,7 @@
         .consent { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: #5a6a7a; line-height: 1.6; margin-top: 4px; }
         .consent input[type="checkbox"] { width: 18px; height: 18px; flex: 0 0 auto; margin-top: 3px; accent-color: #d4a017; }
         .consent a { color: #b8860b; }
-        .hp { position: absolute !important; left: -9999px !important; top: auto; width: 1px; height: 1px; overflow: hidden; }
+        .hp { position: absolute !important; left: 0 !important; top: 0 !important; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
         .submit-btn { width: 100%; margin-top: 22px; padding: 15px 24px; border: none; border-radius: 50px; background: linear-gradient(135deg, #f1c40f, #d4a017); color: #1a2a3a; font-size: 16px; font-weight: 700; letter-spacing: .5px; cursor: pointer; transition: transform .25s, box-shadow .25s, background .25s; box-shadow: 0 8px 24px rgba(241,196,15,.28); }
         .submit-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(241,196,15,.38); }
         .submit-btn:disabled { opacity: .7; cursor: default; }
@@ -304,7 +304,7 @@
                         <div class="field f-full"><label for="address">Street Address <span class="req">*</span></label><input type="text" id="address" name="Address" required autocomplete="street-address" placeholder="Street, building, unit number" /></div>
                         <div class="field"><label for="city">City <span class="req">*</span></label><input type="text" id="city" name="City" required autocomplete="address-level2" placeholder="City name" /></div>
                         <div class="field"><label for="state">State / Province</label><input type="text" id="state" name="State" autocomplete="address-level1" placeholder="State, province or region" /></div>
-                        <div class="field"><label for="postcode">Postal Code</label><input type="text" id="postcode" name="Postal Code" autocomplete="postal-code" placeholder="Leave blank if your country has no postal code" /></div>
+                        <div class="field"><label for="postcode">Postal Code</label><input type="text" id="postcode" name="Postal Code" autocomplete="postal-code" placeholder="Optional" /></div>
                     </div>
                     <div id="forwarderFields" style="display:none">
                         <div class="field"><label for="fwCity">Forwarder city in China <span class="req">*</span></label><select id="fwCity" name="Forwarder City"><option value="">Select city</option><option value="Guangzhou">Guangzhou</option><option value="Yiwu">Yiwu</option><option value="Shenzhen">Shenzhen</option><option value="Shanghai">Shanghai</option><option value="Ningbo">Ningbo</option><option value="Xiamen">Xiamen</option><option value="Other">Other (see address below)</option></select></div>
