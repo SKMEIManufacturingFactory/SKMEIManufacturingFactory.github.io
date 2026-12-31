@@ -314,8 +314,9 @@
 })();
 
 /* ============================================================
-   手机端：语言切换（EN / ES / AR）从屏幕左下移到页头，
-   避免固定浮条遮挡正文；桌面端仍保持左下角悬浮。
+   语言切换（EN / ES / AR）不再固定悬浮遮挡内容：
+   - 手机端（<=768px）：放到页头（header）里；
+   - 桌面端：放进页头导航 .nav-links 末尾，紧凑胶囊样式。
    ============================================================ */
 (function () {
     function setupLangSwitch() {
@@ -323,8 +324,15 @@
         if (!sw) return;
         var bar = document.querySelector('header.top-bar') || document.querySelector('header');
         if (!bar) return;
-        var orig = sw.getAttribute('style') || '';
         var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+        var isMobile = null;
+        if (!document.getElementById('langSwitchCss')) {
+            var st = document.createElement('style');
+            st.id = 'langSwitchCss';
+            st.textContent = '.nav-links .lang-switch a{font-size:13px!important;padding:0 2px!important;line-height:1.2!important;letter-spacing:0}' +
+                             '.nav-links .lang-switch a::after{display:none!important}';
+            document.head.appendChild(st);
+        }
 
         function mobile() { return !!(mq && mq.matches); }
 
@@ -338,10 +346,25 @@
                 sw.style.order = '9';
                 sw.style.boxShadow = 'none';
                 sw.style.fontSize = '12px';
-            } else if (sw.parentNode !== document.body) {
-                document.body.appendChild(sw);
-                sw.setAttribute('style', orig);
+                sw.style.alignSelf = 'auto';
+                sw.style.display = 'inline-flex';
+            } else {
+                var nav = document.querySelector('.nav-links');
+                var host = nav || bar;
+                if (sw.parentNode !== host) { host.appendChild(sw); }
+                sw.style.position = 'static';
+                sw.style.left = 'auto';
+                sw.style.bottom = 'auto';
+                sw.style.margin = nav ? '0 0 0 6px' : '0 0 0 10px';
+                sw.style.order = '';
+                sw.style.boxShadow = 'none';
+                sw.style.fontSize = '13px';
+                sw.style.padding = '4px 10px';
+                sw.style.alignSelf = 'center';
+                sw.style.display = 'inline-flex';
+                sw.style.flexShrink = '0';
             }
+            isMobile = mobile();
         }
 
         place();
@@ -351,7 +374,7 @@
         }
         window.addEventListener('resize', function () {
             // 旧浏览器没有 matchMedia 变化事件时的兜底
-            if (mobile() !== (sw.parentNode === bar)) { place(); }
+            if (mobile() !== isMobile) { place(); }
         });
     }
 
@@ -374,6 +397,7 @@
     var slug = (location.pathname.split('/').pop() || '').replace('.html', '');
     var data = null, cardImg = null, current = null;
     var canvas = document.createElement('canvas');
+    canvas.id = 'pdColourPreview';
     canvas.width = 800; canvas.height = 800;
     canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:none;background:#fff;border-radius:12px;z-index:5;pointer-events:none';
     try { if (getComputedStyle(wrap).position === 'static') wrap.style.position = 'relative'; } catch (e) {}
@@ -414,6 +438,13 @@
             canvas.style.display = 'block';
         });
     }
+    // 点缩略图切换主图时收起颜色预览，否则 canvas 会盖住新图，看起来像「点不动」
+    document.querySelectorAll('.pd-thumbs img').forEach(function (t) {
+        t.addEventListener('click', function () {
+            canvas.style.display = 'none';
+            current = null;
+        });
+    });
     chips.forEach(function (c) {
         c.addEventListener('click', function () {
             if (c.classList.contains('on')) { current = c; draw(c); return; }
