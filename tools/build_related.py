@@ -5,7 +5,7 @@
     python tools/build_related.py            # 只统计
     python tools/build_related.py --apply    # 写入 products/*.html
 
-规则：同分类相邻 20 款（按文件名数字排序，循环取，排除自己）；分类不足 20 款时从同前缀兄弟分类补足，仍不足则全站补足。每页卡片数由 RELATED_N 控制。
+规则：只在大类家族内推荐（盒子只出盒子；男士石英只出男士石英，可跨钢带/皮带/硅胶/PU/尼龙；女士石英同理；数显、双机芯、多功能各成一族；不锈钢/电子/机械/儿童/情侣/盒子各自独立）。族内按子类顺序轮流取（当前子类取本款之后的款，其余子类从第一张起），轮完再回头继续，取满 RELATED_N 款或族内全部取完即止；永远排除本款，绝不跨族补足，不做重复。每页卡片数由 RELATED_N 控制。
 每次上新品或改分类后跑一次即可；幂等（先删旧块再重建）。
 """
 import os, io, re, sys
@@ -14,6 +14,17 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = os.path.join(ROOT, "products")
 apply = "--apply" in sys.argv
 RELATED_N = 20  # 每页相关款式数量（4 列网格，建议 16/20/24）
+
+
+def family(cat):
+    """返回大类家族 key：只在同族内推荐，不跨大类。"""
+    p = cat.split("-")
+    if len(p) >= 2 and p[0] in ("men", "women"):
+        return p[0] + "-" + p[1]
+    for pre in ("digital", "dual-movement", "multi-function"):
+        if cat.startswith(pre + "-"):
+            return pre
+    return cat
 
 
 def scan():
@@ -36,6 +47,24 @@ def scan():
 def num(fn):
     m = re.search(r"(\d+)", fn)
     return int(m.group(1)) if m else 0
+
+
+# 各大类内部子类的推荐轮转顺序（未列出的子类按名称排在后面）
+FAM_ORDER = {
+    "men-quartz": ["ss", "leather", "silicone", "pu", "nylon"],
+    "women-quartz": ["ss", "leather", "silicone", "pu"],
+    "digital": ["ss", "pu", "silicone", "leather"],
+    "dual-movement": ["ss", "pu", "silicone", "leather"],
+    "multi-function": ["solar", "compass", "barometer", "thermometer", "pedometer"],
+}
+
+
+def cat_order(fam, cats):
+    """返回某个大类下子类的轮转顺序。"""
+    pref = FAM_ORDER.get(fam, [])
+    known = [c for c in pref if c in cats]
+    rest = sorted(c for c in cats if c not in pref)
+    return known + rest
 
 
 STYLE = ('<style>.pd-related .rel-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}'
@@ -67,31 +96,45 @@ def run():
     items = scan()
     groups = {}
     for f, it in items.items():
+        it["fam"] = family(it["cat"])
         groups.setdefault(it["cat"], []).append(f)
     for c in groups:
         groups[c].sort(key=lambda fn: (num(fn), fn))
 
+    fams = {}  # family -> {cat: [files]}
+    for c, g in groups.items():
+        fams[family(c)] = {it2: g2 for it2, g2 in groups.items() if family(it2) == family(c)}
+
     done = 0
+    short = []
     for f, it in items.items():
-        g = groups[it["cat"]]
-        idx = g.index(f)
-        others = g[idx + 1:] + g[:idx]
-        if len(others) < RELATED_N:
-            pre = it["cat"].split("-")[0]
-            for c2, g2 in groups.items():
-                if c2 != it["cat"] and c2.startswith(pre):
-                    for x in g2:
-                        if x != f and x not in others:
-                            others.append(x)
-        if len(others) < RELATED_N:
-            for x in items:
-                if x != f and x not in others:
-                    others.append(x)
-                if len(others) >= RELATED_N:
+        fam = it["fam"]
+        by_cat = fams[fam]
+        cats = cat_order(fam, by_cat.keys())
+        cur = it["cat"]
+        if cur in cats:
+            cats = [cur] + [c for c in cats if c != cur]
+        # 当前子类：只取本款之后的款（循环回本款即停，所以不含本款）；其余子类：从第一张起
+        queues = {}
+        for c in cats:
+            lst = by_cat[c]
+            if c == cur:
+                i = lst.index(f)
+                queues[c] = lst[i + 1:] + lst[:i]
+            else:
+                queues[c] = list(lst)
+        picks = []
+        while len(picks) < RELATED_N and any(queues[c] for c in cats):
+            for c in cats:
+                if not queues[c]:
+                    continue
+                picks.append(queues[c].pop(0))
+                if len(picks) >= RELATED_N:
                     break
-        picks = others[:RELATED_N]
         if not picks:
             continue
+        if len(picks) < RELATED_N:
+            short.append((fam, len(picks)))
         p = os.path.join(D, f)
         s = io.open(p, encoding="utf-8", newline="").read()
         s = re.sub(r'\n?[ \t]*<section class="pd-related".*?</section>\n?', '\n', s, flags=re.S)
@@ -104,7 +147,12 @@ def run():
         if apply and s2 != s:
             io.open(p, "w", encoding="utf-8", newline="").write(s2)
         done += 1
-    print("[related] %s pages, %d categories" % (done, len(groups)))
+    print("[related] %s pages, %d families" % (done, len(fams)))
+    agg = {}
+    for fam, n in short:
+        agg[fam] = n
+    for fam in sorted(agg):
+        print("  exhausted family: %s -> all %d other models shown" % (fam, agg[fam]))
 
 
 if __name__ == "__main__":
