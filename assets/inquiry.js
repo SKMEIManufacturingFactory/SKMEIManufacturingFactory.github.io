@@ -361,3 +361,56 @@
         setupLangSwitch();
     }
 })();
+
+/* ============================================================
+   产品页颜色预览：点颜色块时，主图区显示该颜色在色卡里的那一格；
+   色卡自动检测失败的款（auto:false）显示整张色卡。
+   ============================================================ */
+(function () {
+    var chips = document.querySelectorAll('.color-chip');
+    var mainImg = document.getElementById('pdMain');
+    if (!chips.length || !mainImg) return;
+    var wrap = mainImg.parentElement;
+    var slug = (location.pathname.split('/').pop() || '').replace('.html', '');
+    var data = null, cardImg = null, current = null;
+    var canvas = document.createElement('canvas');
+    canvas.width = 800; canvas.height = 800;
+    canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:none;background:#fff;border-radius:12px;z-index:5;pointer-events:none';
+    try { if (getComputedStyle(wrap).position === 'static') wrap.style.position = 'relative'; } catch (e) {}
+    wrap.appendChild(canvas);
+    function load() {
+        if (data) return Promise.resolve();
+        return fetch('/assets/colour_tiles.json').then(function (r) { return r.json(); }).then(function (j) { data = j; }).catch(function () {});
+    }
+    function draw(chip) {
+        load().then(function () {
+            var rec = data && data[slug];
+            if (!rec) { canvas.style.display = 'none'; return; }
+            if (!cardImg) {
+                cardImg = new Image();
+                cardImg.onload = function () { if (current) draw(current); };
+                cardImg.src = rec.card;
+            }
+            if (!cardImg.complete || !cardImg.naturalWidth) return;
+            var ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 800, 800);
+            var idx = Array.prototype.indexOf.call(chips, chip);
+            var t = rec.auto && rec.tiles && rec.tiles[idx];
+            if (t) {
+                var s = Math.min(t[2], t[3]);
+                ctx.drawImage(cardImg, t[0] + (t[2] - s) / 2, t[1] + (t[3] - s) / 2, s, s, 0, 0, 800, 800);
+            } else {
+                ctx.drawImage(cardImg, 0, 0, 1200, 1200, 0, 0, 800, 800);
+            }
+            canvas.style.display = 'block';
+        });
+    }
+    chips.forEach(function (c) {
+        c.addEventListener('click', function () {
+            if (c.classList.contains('on')) { current = c; draw(c); return; }
+            var on = document.querySelectorAll('.color-chip.on');
+            if (on.length) { current = on[on.length - 1]; draw(current); }
+            else { current = null; canvas.style.display = 'none'; }
+        });
+    });
+})();
