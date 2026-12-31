@@ -88,6 +88,10 @@ def detect(path, n):
     return []
 
 
+# 点颜色不做预览/放大的型号（无可用的逐色色卡）
+NO_PREVIEW = {"skmei-0926", "skmei-1179"}
+
+
 def main():
     res = {}
     ok = miss = 0
@@ -130,6 +134,10 @@ def main():
             c, n, k = seen[1] if len(seen) > 1 else seen[0]
             card = "/images_webp/products/%s/%s-%s.webp" % (c, n, k)
         slug = f[:-5]
+        if slug in NO_PREVIEW:
+            # 这些款没有可用的逐色色卡，点颜色不做图片预览/放大
+            res[slug] = {"card": card, "auto": False, "no_preview": True, "tiles": [], "n": len(cols)}
+            continue
         res[slug] = {"card": card, "auto": len(rects) == len(cols), "tiles": rects, "n": len(cols)}
         if rects:
             ok += 1

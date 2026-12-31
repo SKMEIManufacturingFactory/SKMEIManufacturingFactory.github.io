@@ -409,7 +409,7 @@
     function draw(chip) {
         load().then(function () {
             var rec = data && data[slug];
-            if (!rec) { canvas.style.display = 'none'; return; }
+            if (!rec || rec.no_preview) { canvas.style.display = 'none'; return; }
             if (!cardImg) {
                 cardImg = new Image();
                 cardImg.onload = function () { if (current) draw(current); };
